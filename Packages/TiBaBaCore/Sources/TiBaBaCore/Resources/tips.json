@@ -1,0 +1,182 @@
+[
+{
+"from": "1",
+"to": "14",
+"text": "Un verre d’eau au réveil, un autre à chaque pause : de petits rituels suffisent pour bien s’hydrater.",
+"ref": "alimentation"
+},
+{
+"from": "1",
+"to": "14",
+"text": "Fatiguée ? Votre corps construit un placenta entier. Vous reposer, c’est aussi avancer.",
+"ref": "suivi"
+},
+{
+"from": "1",
+"to": "14",
+"text": "Avant de prendre un médicament, même courant, posez la question à votre pharmacien.",
+"ref": "has2005"
+},
+{
+"from": "1",
+"to": "14",
+"text": "Manger peu mais souvent aide à garder les nausées à distance.",
+"ref": "nausees"
+},
+{
+"from": "1",
+"to": "14",
+"text": "Notez vos questions au fil des jours dans la boîte à outils : elles seront prêtes pour la consultation.",
+"ref": "suivi"
+},
+{
+"from": "1",
+"to": "14",
+"text": "Mains lavées, viande bien cuite, crudités rincées : trois gestes contre la toxoplasmose.",
+"ref": "toxo"
+},
+{
+"from": "1",
+"to": "14",
+"text": "Vous avez le droit de garder la nouvelle pour vous, ou de la partager tout de suite.",
+"ref": "premiersjours"
+},
+{
+"from": "1",
+"to": "42",
+"text": "Aucune quantité d’alcool n’est reconnue sans risque pendant la grossesse.",
+"ref": "bienetre"
+},
+{
+"from": "1",
+"to": "42",
+"text": "Cinq minutes de respiration lente, une main sur le ventre : une pause simple, à tout moment.",
+"ref": "bienetre"
+},
+{
+"from": "1",
+"to": "42",
+"text": "Une inquiétude qui revient mérite d’être dite. Votre sage-femme est là pour l’entendre.",
+"ref": "psy"
+},
+{
+"from": "1",
+"to": "42",
+"text": "Levez-vous et marchez cinq minutes pour chaque demi-heure passée assise.",
+"ref": "bienetre"
+},
+{
+"from": "1",
+"to": "42",
+"text": "Tabac : arrêter est bénéfique à tout moment de la grossesse. Tabac info service répond au 39 89.",
+"ref": "bienetre"
+},
+{
+"from": "12",
+"to": "27",
+"text": "Le deuxième trimestre est souvent le bon moment pour bouger : essayez une marche de trente minutes.",
+"ref": "bienetre"
+},
+{
+"from": "12",
+"to": "27",
+"text": "L’entretien prénatal précoce peut se faire en couple. Y avez-vous pensé ?",
+"ref": "parentalite"
+},
+{
+"from": "12",
+"to": "27",
+"text": "Pliez les genoux, pas le dos, quand vous soulevez quelque chose.",
+"ref": "has2005"
+},
+{
+"from": "14",
+"to": "30",
+"text": "Une photo de profil chaque semaine, au même endroit, raconte joliment le chemin parcouru.",
+"ref": "premiersjours"
+},
+{
+"from": "15",
+"to": "30",
+"text": "Des lentilles et un fruit riche en vitamine C : un duo gagnant pour le fer.",
+"ref": "alimentation"
+},
+{
+"from": "16",
+"to": "27",
+"text": "Pas encore de coups ? Entre 18 et 22 SA, chaque grossesse a son rythme.",
+"ref": "mensuel"
+},
+{
+"from": "18",
+"to": "42",
+"text": "Parlez, lisez, chantez : votre bébé apprend à reconnaître votre voix.",
+"ref": "premiersjours"
+},
+{
+"from": "20",
+"to": "36",
+"text": "Le vaccin contre la coqueluche, entre 20 et 36 SA, protège votre bébé dès sa naissance.",
+"ref": "vaccins"
+},
+{
+"from": "20",
+"to": "42",
+"text": "Dormez sur le côté si cela vous soulage, un coussin entre les genoux.",
+"ref": "bienetre"
+},
+{
+"from": "24",
+"to": "42",
+"text": "Vous connaissez les habitudes de votre bébé. S’il bouge nettement moins, appelez la maternité sans attendre.",
+"ref": "has2005"
+},
+{
+"from": "24",
+"to": "42",
+"text": "Maux de tête forts, vision trouble, visage gonflé : appelez votre maternité tout de suite.",
+"ref": "preeclampsie"
+},
+{
+"from": "28",
+"to": "42",
+"text": "Les séances de préparation sont prises en charge à 100 %. Réservez-les tôt.",
+"ref": "parentalite"
+},
+{
+"from": "28",
+"to": "42",
+"text": "Surélevez vos jambes quelques minutes en fin de journée.",
+"ref": "has2005"
+},
+{
+"from": "30",
+"to": "42",
+"text": "Cuisinez en double et congelez : un cadeau pour vos premiers jours à trois.",
+"ref": "premiersjours"
+},
+{
+"from": "32",
+"to": "42",
+"text": "Enregistrez le numéro de la maternité dans votre téléphone et dans celui de votre accompagnant.",
+"ref": "guide"
+},
+{
+"from": "34",
+"to": "42",
+"text": "Bébé dort sur le dos, dans son lit, sans oreiller ni couverture.",
+"ref": "guide"
+},
+{
+"from": "35",
+"to": "42",
+"text": "Si vous perdez les eaux, partez à la maternité, même sans contraction.",
+"ref": "accouchement"
+},
+{
+"from": "37",
+"to": "42",
+"text": "Vous pouvez éteindre le téléphone. Les nouvelles attendront.",
+"ref": "premiersjours"
+}
+]

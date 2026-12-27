@@ -130,8 +130,9 @@ def fetus(week,h=.0075):
         F.ell(P(q*.095,-.155,-.90),np.array((.112,.125,.125))*B*w,.045)  # fesses
         F.cap(P(q*.09,-.11,-.13),P(q*.225,-.04,-.17),.085*th*B,.080*th*B,.10) # épaules
     # jambes repliées, chevilles croisées
+    kz=np.array([0,.02,.055])*np.sin(week*1.1); kn2=np.array([0,-.02,-.05])*np.cos(week*.8)
     for q,kn,an,fd in [(-1,P(-.265,.43*lb,-.60),P(.030,.42*lb,-.93),(.38,.70,-.30)),(1,P(.258,.46*lb,-.56),P(-.055,.57*lb,-.86),(-.42,.72,-.18))]:
-        hp=P(q*.135,-.02,-.89)
+        kn=kn+(kz if q>0 else kn2); an=an+(kz if q>0 else kn2)*.6; hp=P(q*.135,-.02,-.89)
         F.cap(hp,kn,.128*th*B,.086*th*B,.06); F.ell(kn,np.array([.082]*3)*th*B,.03)
         mid=kn*.62+an*.38+np.array([0,-.03,-.02])*B
         F.path([kn,mid,an],[.080*th*B,.079*th*B,.047*th*B],.03)
@@ -144,7 +145,7 @@ def fetus(week,h=.0075):
         m=el*.6+wr*.4; F.path([el,m,wr],[.064*th*B,.063*th*B,.040*th*B],.025)
         hand(F,wr,hd,up,B*.95*(.92+.08*th),cu,q,th)
     hs=lerp(.93,1.0,t)
-    head(F,P(0,.06,.0)+np.array([0,.125,.285])*hs,rot('x',-30),p,hs)
+    head(F,P(0,.06,.0)+np.array([0,.125,.285])*hs,rot('x',-26-4*t+5*np.sin(week*1.3))@rot('y',4*np.cos(week*.9)),p,hs)
     return F.mesh()
 
 def embryo(week,h=.005):

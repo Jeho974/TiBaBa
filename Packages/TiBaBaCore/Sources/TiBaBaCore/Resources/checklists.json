@@ -1,0 +1,492 @@
+[
+{
+"list": "bag",
+"group": "Pour la maman",
+"title": "Dossier médical et résultats d’examens"
+},
+{
+"list": "bag",
+"group": "Pour la maman",
+"title": "Pièce d’identité, carte Vitale et mutuelle"
+},
+{
+"list": "bag",
+"group": "Pour la maman",
+"title": "Carte de groupe sanguin"
+},
+{
+"list": "bag",
+"group": "Pour la maman",
+"title": "Projet de naissance"
+},
+{
+"list": "bag",
+"group": "Pour la maman",
+"title": "Chemises ou t-shirts amples"
+},
+{
+"list": "bag",
+"group": "Pour la maman",
+"title": "Soutien-gorge adapté à l’allaitement"
+},
+{
+"list": "bag",
+"group": "Pour la maman",
+"title": "Culottes confortables ou jetables"
+},
+{
+"list": "bag",
+"group": "Pour la maman",
+"title": "Serviettes de maternité"
+},
+{
+"list": "bag",
+"group": "Pour la maman",
+"title": "Trousse de toilette et brumisateur"
+},
+{
+"list": "bag",
+"group": "Pour la maman",
+"title": "Chaussons et gilet"
+},
+{
+"list": "bag",
+"group": "Pour la maman",
+"title": "Chargeur avec un long câble"
+},
+{
+"list": "bag",
+"group": "Pour la maman",
+"title": "Tenue de sortie confortable"
+},
+{
+"list": "bag",
+"group": "Pour le bébé",
+"title": "Bodies, taille naissance et un mois"
+},
+{
+"list": "bag",
+"group": "Pour le bébé",
+"title": "Pyjamas qui s’ouvrent devant"
+},
+{
+"list": "bag",
+"group": "Pour le bébé",
+"title": "Bonnet et chaussettes"
+},
+{
+"list": "bag",
+"group": "Pour le bébé",
+"title": "Gigoteuse adaptée à la saison"
+},
+{
+"list": "bag",
+"group": "Pour le bébé",
+"title": "Couches nouveau-né"
+},
+{
+"list": "bag",
+"group": "Pour le bébé",
+"title": "Serviettes de toilette et langes"
+},
+{
+"list": "bag",
+"group": "Pour le bébé",
+"title": "Tenue de sortie"
+},
+{
+"list": "bag",
+"group": "Pour l’accompagnant",
+"title": "Encas et bouteille d’eau"
+},
+{
+"list": "bag",
+"group": "Pour l’accompagnant",
+"title": "Tenue de rechange"
+},
+{
+"list": "bag",
+"group": "Pour l’accompagnant",
+"title": "Pièces pour le parking"
+},
+{
+"list": "bag",
+"group": "Pour l’accompagnant",
+"title": "Livret de famille ou acte de reconnaissance"
+},
+{
+"list": "shopping",
+"group": "Dormir",
+"title": "Lit aux normes et matelas ferme bien ajusté"
+},
+{
+"list": "shopping",
+"group": "Dormir",
+"title": "Deux gigoteuses"
+},
+{
+"list": "shopping",
+"group": "Dormir",
+"title": "Draps-housses"
+},
+{
+"list": "shopping",
+"group": "Dormir",
+"title": "Moustiquaire de lit"
+},
+{
+"list": "shopping",
+"group": "Se déplacer",
+"title": "Siège auto homologué"
+},
+{
+"list": "shopping",
+"group": "Se déplacer",
+"title": "Poussette"
+},
+{
+"list": "shopping",
+"group": "Se déplacer",
+"title": "Porte-bébé physiologique"
+},
+{
+"list": "shopping",
+"group": "Manger",
+"title": "Coussin d’allaitement"
+},
+{
+"list": "shopping",
+"group": "Manger",
+"title": "Biberons et goupillon"
+},
+{
+"list": "shopping",
+"group": "Manger",
+"title": "Bavoirs et langes"
+},
+{
+"list": "shopping",
+"group": "Se laver",
+"title": "Baignoire et thermomètre de bain"
+},
+{
+"list": "shopping",
+"group": "Se laver",
+"title": "Liniment, coton, sérum physiologique"
+},
+{
+"list": "shopping",
+"group": "Se laver",
+"title": "Thermomètre médical"
+},
+{
+"list": "shopping",
+"group": "S’habiller",
+"title": "Six bodies par taille"
+},
+{
+"list": "shopping",
+"group": "S’habiller",
+"title": "Six pyjamas par taille"
+},
+{
+"list": "shopping",
+"group": "S’habiller",
+"title": "Gilets et bonnets"
+},
+{
+"list": "room",
+"group": "Préparer la pièce",
+"title": "Aérer la chambre chaque jour"
+},
+{
+"list": "room",
+"group": "Préparer la pièce",
+"title": "Terminer peinture et bricolage plusieurs semaines avant la naissance"
+},
+{
+"list": "room",
+"group": "Préparer la pièce",
+"title": "Laisser aérer les meubles neufs"
+},
+{
+"list": "room",
+"group": "Préparer la pièce",
+"title": "Fixer au mur les meubles hauts"
+},
+{
+"list": "room",
+"group": "Installer",
+"title": "Monter le lit loin de la fenêtre et des cordons"
+},
+{
+"list": "room",
+"group": "Installer",
+"title": "Retirer oreiller, couverture, tour de lit et peluches du lit"
+},
+{
+"list": "room",
+"group": "Installer",
+"title": "Installer un plan à langer stable, tout à portée de main"
+},
+{
+"list": "room",
+"group": "Installer",
+"title": "Prévoir une lumière douce pour la nuit"
+},
+{
+"list": "room",
+"group": "Installer",
+"title": "Laver le linge sans parfum"
+},
+{
+"list": "birthplan",
+"group": "Accompagnement",
+"title": "La personne que je souhaite à mes côtés"
+},
+{
+"list": "birthplan",
+"group": "Accompagnement",
+"title": "Être informée avant chaque geste"
+},
+{
+"list": "birthplan",
+"group": "Pendant le travail",
+"title": "Pouvoir bouger et changer de position"
+},
+{
+"list": "birthplan",
+"group": "Pendant le travail",
+"title": "Lumière tamisée et musique"
+},
+{
+"list": "birthplan",
+"group": "Pendant le travail",
+"title": "Utiliser la douche ou le bain si possible"
+},
+{
+"list": "birthplan",
+"group": "Pendant le travail",
+"title": "Mon souhait sur la péridurale"
+},
+{
+"list": "birthplan",
+"group": "À la naissance",
+"title": "Peau à peau immédiat"
+},
+{
+"list": "birthplan",
+"group": "À la naissance",
+"title": "Qui coupe le cordon"
+},
+{
+"list": "birthplan",
+"group": "À la naissance",
+"title": "Première tétée ou premier biberon"
+},
+{
+"list": "birthplan",
+"group": "En cas de césarienne",
+"title": "Présence de l’accompagnant si possible"
+},
+{
+"list": "birthplan",
+"group": "En cas de césarienne",
+"title": "Peau à peau dès que possible, avec moi ou l’autre parent"
+},
+{
+"list": "admin",
+"group": "Pendant la grossesse",
+"title": "Déclarer la grossesse à l’assurance maladie et à la CAF"
+},
+{
+"list": "admin",
+"group": "Pendant la grossesse",
+"title": "Mettre à jour la carte Vitale"
+},
+{
+"list": "admin",
+"group": "Pendant la grossesse",
+"title": "S’inscrire à la maternité"
+},
+{
+"list": "admin",
+"group": "Pendant la grossesse",
+"title": "Informer l’employeur"
+},
+{
+"list": "admin",
+"group": "Pendant la grossesse",
+"title": "Vérifier les garanties de la mutuelle"
+},
+{
+"list": "admin",
+"group": "Pendant la grossesse",
+"title": "Reconnaissance anticipée si vous n’êtes pas mariés"
+},
+{
+"list": "admin",
+"group": "Pendant la grossesse",
+"title": "Chercher un mode de garde"
+},
+{
+"list": "admin",
+"group": "Pendant la grossesse",
+"title": "Annoncer les dates du congé paternité"
+},
+{
+"list": "admin",
+"group": "Après la naissance",
+"title": "Déclarer la naissance à la mairie dans les 5 jours"
+},
+{
+"list": "admin",
+"group": "Après la naissance",
+"title": "Rattacher le bébé à l’assurance maladie de chaque parent"
+},
+{
+"list": "admin",
+"group": "Après la naissance",
+"title": "Ajouter le bébé à la mutuelle"
+},
+{
+"list": "admin",
+"group": "Après la naissance",
+"title": "Envoyer l’acte de naissance à la CAF"
+},
+{
+"list": "questions",
+"group": "Suivi",
+"title": "Quels examens sont prévus d’ici la prochaine visite ?"
+},
+{
+"list": "questions",
+"group": "Suivi",
+"title": "Mes traitements sont-ils compatibles avec la grossesse ?"
+},
+{
+"list": "questions",
+"group": "Suivi",
+"title": "Quels vaccins me sont recommandés ?"
+},
+{
+"list": "questions",
+"group": "Suivi",
+"title": "Quels signes doivent me faire appeler, et quel numéro composer ?"
+},
+{
+"list": "questions",
+"group": "Accouchement",
+"title": "Quand dois-je partir à la maternité ?"
+},
+{
+"list": "questions",
+"group": "Accouchement",
+"title": "Comment se passe un déclenchement ici ?"
+},
+{
+"list": "questions",
+"group": "Accouchement",
+"title": "L’accompagnant peut-il rester la nuit ?"
+},
+{
+"list": "questions",
+"group": "Après",
+"title": "Qui viendra me voir à la maison ?"
+},
+{
+"list": "people",
+"group": "Tout de suite",
+"title": "Les grands-parents"
+},
+{
+"list": "people",
+"group": "Tout de suite",
+"title": "La personne qui garde les aînés"
+},
+{
+"list": "people",
+"group": "Tout de suite",
+"title": "La sage-femme pour le retour à domicile"
+},
+{
+"list": "people",
+"group": "Dans la semaine",
+"title": "Les frères, sœurs et amis proches"
+},
+{
+"list": "people",
+"group": "Dans la semaine",
+"title": "Les employeurs"
+},
+{
+"list": "people",
+"group": "Dans la semaine",
+"title": "La mutuelle"
+},
+{
+"list": "partner",
+"group": "Avant la naissance",
+"title": "Assister à une échographie"
+},
+{
+"list": "partner",
+"group": "Avant la naissance",
+"title": "Participer à l’entretien prénatal précoce"
+},
+{
+"list": "partner",
+"group": "Avant la naissance",
+"title": "Suivre une séance de préparation"
+},
+{
+"list": "partner",
+"group": "Avant la naissance",
+"title": "Poser les dates du congé paternité"
+},
+{
+"list": "partner",
+"group": "Avant la naissance",
+"title": "Installer et tester le siège auto"
+},
+{
+"list": "partner",
+"group": "Avant la naissance",
+"title": "Faire le trajet vers la maternité"
+},
+{
+"list": "partner",
+"group": "Avant la naissance",
+"title": "Mettre à jour le vaccin contre la coqueluche"
+},
+{
+"list": "partner",
+"group": "Le jour J",
+"title": "Prendre la valise et les papiers"
+},
+{
+"list": "partner",
+"group": "Le jour J",
+"title": "Rappeler le projet de naissance à l’équipe"
+},
+{
+"list": "partner",
+"group": "Le jour J",
+"title": "Penser à boire et à manger"
+},
+{
+"list": "partner",
+"group": "Au retour",
+"title": "Déclarer la naissance à la mairie"
+},
+{
+"list": "partner",
+"group": "Au retour",
+"title": "Gérer les visites et les messages"
+},
+{
+"list": "partner",
+"group": "Au retour",
+"title": "Assurer une partie des nuits"
+}
+]

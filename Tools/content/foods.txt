@@ -1,0 +1,53 @@
+# nom | groupe | niveau (ok, care, avoid) | conseil | source | synonymes
+Fromage à pâte pressée cuite | Laitages | ok | Comté, emmental, beaufort, gruyère : possibles, même au lait cru. Retirez la croûte. | manger | comte emmental beaufort gruyere abondance fromage
+Fromage à croûte fleurie | Laitages | avoid | Camembert, brie, coulommiers : à écarter à cause de la listeria, surtout au lait cru. | manger | camembert brie coulommiers chaource fromage
+Fromage à croûte lavée | Laitages | avoid | Munster, reblochon, pont-l’évêque, maroilles : à écarter à cause de la listeria. | manger | munster reblochon livarot maroilles epoisses fromage raclette tartiflette
+Fromage au lait cru à pâte molle | Laitages | avoid | Le lait cru peut contenir des bactéries dangereuses pendant la grossesse. | aliments | roquefort bleu chevre fromage lait cru
+Fromage frais pasteurisé | Laitages | ok | Fromage blanc, petits-suisses, fromage à tartiner pasteurisé : possibles s’ils sont conservés au froid. | alimentation | saint moret kiri philadelphia fromage blanc
+Fromage râpé | Laitages | avoid | Déconseillé quand il est vendu déjà râpé. Râpez vous-même un fromage à pâte dure. | aliments | gruyere rape emmental rape parmesan
+Substitut végétal de fromage | Laitages | avoid | Déconseillé : ces produits peuvent être contaminés par la listeria. | manger | vegan fauxmage vegetal
+Lait cru | Laitages | avoid | Choisissez un lait pasteurisé ou stérilisé UHT. | aliments | lait ferme
+Lait pasteurisé ou UHT | Laitages | ok | Une bonne source de calcium. Refermez et gardez au froid après ouverture. | alimentation | lait
+Yaourt | Laitages | ok | Au lait pasteurisé, il convient très bien : calcium et protéines. | alimentation | yaourt yogourt skyr
+Œufs bien cuits | Œufs | ok | Durs, en omelette bien prise ou au plat avec le jaune cuit. | alimentation | oeuf omelette dur
+Œufs crus ou peu cuits | Œufs | avoid | Mayonnaise maison, mousse au chocolat, tiramisu, œufs à la coque : risque de salmonelle. | aliments | mayonnaise mousse chocolat tiramisu coque mollet
+Viande bien cuite | Viandes | ok | Cuite à cœur, sans partie rosée : bonne source de fer et de protéines. | toxo | boeuf porc agneau steak poulet volaille
+Viande crue ou saignante | Viandes | avoid | Tartare, carpaccio, viande rosée : risque de toxoplasmose et d’autres infections. | toxo | tartare carpaccio saignant bleu rose steak
+Viande fumée, marinée ou salée | Viandes | avoid | Fumer, saler ou mariner ne suffit pas à éliminer le parasite de la toxoplasmose. | toxo | bacon viande sechee boucane
+Boucané | Viandes | care | Comme toute viande fumée, il doit être cuit à cœur et longtemps, par exemple en cari bien mijoté. | toxo | reunion cari boucane fume
+Saucisses et rougail saucisses | Viandes | ok | Possibles si les saucisses sont cuites à cœur et longuement mijotées. | toxo | reunion rougail saucisse merguez chipolata
+Jambon blanc | Charcuterie | care | Préférez-le préemballé, consommez-le vite après ouverture, bien avant la date limite. | aliments | jambon blanc cuit
+Jambon cru et saucisson | Charcuterie | avoid | Produits crus : risque de toxoplasmose et de listériose. | aliments | jambon cru parme bayonne saucisson chorizo coppa
+Rillettes, pâté, foie gras | Charcuterie | avoid | Ces charcuteries et les produits en gelée sont des sources connues de listeria. | aliments | pate rillettes foie gras gelee terrine
+Foie et produits à base de foie | Viandes | avoid | Très riche en vitamine A : à éviter pendant la grossesse. | aliments | foie de veau foie de volaille
+Poisson bien cuit | Poissons | ok | Deux fois par semaine, dont un gras, en variant les espèces et les lieux de pêche. | alimentation | saumon cabillaud colin sardine maquereau truite
+Poisson cru ou fumé | Poissons | avoid | Sushi, ceviche, saumon fumé, poisson mariné, tarama : risque infectieux. La congélation ne détruit pas la listeria. | manger | sushi sashimi saumon fume tarama ceviche poke maki
+Thon | Poissons | care | À limiter à cause du mercure. Variez avec des poissons plus petits. | manger | thon conserve albacore
+Espadon, marlin, requin | Poissons | avoid | Grands prédateurs riches en mercure : à éviter. | manger | espadon marlin requin siki lamproie
+Coquillages crus | Poissons | avoid | Huîtres et autres coquillages crus : risque infectieux. | manger | huitre moules palourdes
+Coquillages et crevettes bien cuits | Poissons | ok | Possibles s’ils sont bien cuits et mangés rapidement. | manger | moules crevettes gambas camaron crabe surimi
+Fruits | Fruits et légumes | ok | Lavez-les soigneusement, épluchez-les si possible. | toxo | pomme poire mangue letchi ananas papaye banane goyavier fraise
+Crudités | Fruits et légumes | care | Bien lavées à grande eau pour enlever toute trace de terre. Au restaurant, préférez les légumes cuits si vous n’êtes pas immunisée contre la toxoplasmose. | toxo | salade carotte tomate concombre radis
+Légumes cuits | Fruits et légumes | ok | À volonté : fibres, vitamines et folates, sans risque de toxoplasmose. | alimentation | brocoli epinard haricot vert chouchou brede bredes
+Graines germées crues | Fruits et légumes | avoid | Pousses de soja, d’alfalfa, de radis : à éviter crues. | aliments | soja germe pousse alfalfa
+Herbes aromatiques fraîches | Fruits et légumes | care | À laver très soigneusement ou à cuire. | toxo | persil coriandre menthe basilic
+Légumes secs | Féculents | ok | Lentilles, pois chiches, haricots rouges : fer, fibres et protéines végétales. | alimentation | lentilles pois chiches haricots grains cilaos
+Riz, pâtes et pain | Féculents | ok | Une source d’énergie à chaque repas. Préférez les versions complètes. | alimentation | riz pates pain semoule pomme de terre manioc patate douce
+Noix, amandes et arachides | Féculents | ok | Une petite poignée par jour, sauf allergie de votre part. | alimentation | noix amande noisette cacahuete arachide
+Soja et produits à base de soja | Divers | avoid | Tofu, boissons et desserts au soja : déconseillés par précaution à cause des phyto-œstrogènes. La sauce soja reste possible à l’occasion. | manger | tofu tonyu lait soja miso edamame
+Réglisse | Divers | avoid | Contre-indiquée sous toutes ses formes, y compris en boisson sans alcool. | aliments | reglisse antesite
+Miel | Divers | ok | Possible pendant la grossesse. En revanche, jamais pour un bébé de moins d’un an. | premiersjours | miel
+Épices et piment | Divers | ok | Sans danger, mais ils peuvent accentuer les brûlures d’estomac. | nausees | piment curry massale curcuma gingembre
+Chocolat | Divers | care | Possible avec modération : il contient un peu de caféine et beaucoup de sucre. | alimentation | chocolat cacao
+Eau | Boissons | ok | La seule boisson indispensable. Buvez régulièrement, davantage s’il fait chaud. | alimentation | eau robinet hydratation
+Café | Boissons | care | Pas plus de 200 mg de caféine par jour au total, soit une à deux tasses selon leur force. | alimentation | cafe cafeine expresso
+Thé | Boissons | care | Il contient de la caféine et réduit l’absorption du fer : buvez-le à distance des repas. | alimentation | the vert noir matcha
+Tisanes | Boissons | care | Toutes les plantes ne sont pas sans risque. Demandez conseil à votre pharmacien. | complements | tisane infusion plante zerbaz zerbage
+Boissons énergisantes | Boissons | avoid | Trop riches en caféine : à éviter pendant la grossesse. | complements | red bull monster energy
+Sodas et jus | Boissons | care | Très sucrés, et parfois caféinés. Un fruit entier rassasie mieux. | alimentation | coca soda jus limonade
+Alcool | Boissons | avoid | Zéro alcool, de la première à la dernière semaine. Aucune quantité n’est reconnue sans risque. | bienetre | vin biere champagne rhum punch alcool cocktail
+Produits enrichis en phytostérols | Divers | avoid | Certaines margarines anticholestérol : déconseillées pendant la grossesse. | aliments | margarine phytosterols cholesterol
+Compléments alimentaires | Divers | care | Uniquement sur conseil d’un professionnel : cumuler les produits peut provoquer un surdosage. | complements | vitamine complement fer iode omega
+Édulcorants | Divers | care | Sans bénéfice démontré. Mieux vaut réduire peu à peu le goût sucré. | complements | aspartame stevia sucrette light zero
+Plats à emporter et buffets | Divers | care | Préférez les plats servis très chauds, préparés à la demande. Évitez ce qui est resté à température ambiante. | aliments | samoussa bouchon traiteur buffet camion bar
+Restes | Divers | care | Au réfrigérateur sans tarder, puis réchauffés jusqu’à être brûlants. | aliments | restes rechauffer

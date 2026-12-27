@@ -5,10 +5,10 @@ import sculpt; from preview import reset,obj,light,cam,world
 from sculpt import spline
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=ROOT+'/App/Resources/Baby'; ASSETS=ROOT+'/Shared/Resources/BabyArt.xcassets'
-def cord(week):
-    if week<10: P=[(0,.10,-.26),(-.02,.30,-.32),(-.14,.42,-.40),(-.32,.32,-.58),(-.34,.04,-.76),(-.16,-.22,-.82),(.10,-.34,-.76)]; R=.030
+def cord(week,hero=False):
+    if week<10: P=[(0,.10,-.26),(-.02,.30,-.32),(-.14,.42,-.40),(-.32,.32,-.58),(-.34,.04,-.70)]+([(-.10,-.10,-.52)] if hero else [(-.62,-.06,-.62),(-.92,-.04,-.42)]); R=.030
     else:
-        B=sculpt.params(week)['body']; P=[np.array(p)*[1,1,B] for p in [(0,.16,-.58),(-.02,.42,-.50),(-.10,.64,-.46),(-.36,.72,-.62),(-.52,.40,-.92),(-.42,-.02,-1.12),(-.12,-.34,-1.16),(.20,-.46,-1.02)]]; R=.036
+        B=sculpt.params(week)['body']; P=[np.array(p)*[1,1,B] for p in [(0,.16,-.58),(-.02,.42,-.50),(-.10,.64,-.46),(-.36,.72,-.62),(-.52,.40,-.88)]+([(-.44,.05,-.98),(-.08,-.04,-.84)] if hero else [(-.66,.12,-.92),(-1.0,.0,-.66),(-1.22,-.02,-.42)])]; R=.036
     c=spline(P,150); T=np.gradient(c,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]
     N=np.cross(T,[0.3,.2,1.]); N/=np.linalg.norm(N,axis=1)[:,None]; Bn=np.cross(T,N); V=[];F=[]; m=18
     s=np.linspace(0,1,150)
@@ -18,10 +18,16 @@ def cord(week):
     for i in range(149):
         for j in range(m): F.append([i*m+j,(i+1)*m+j,(i+1)*m+(j+1)%m,i*m+(j+1)%m])
     return np.array(V),np.array(F)
+def placenta(week):
+    F=sculpt.Field((-1.75,-.75,-1.15),(-.6,.75,.45),.016); c=np.array([-1.32,0,-.36]) if week>=10 else np.array([-1.02,0,-.38]); k=1 if week>=10 else .72
+    F.ell(c,np.array([.13,.54,.58])*k,.05); rng=np.random.RandomState(3)
+    for i in range(34):
+        a=i*2.4; r=.50*k*math.sqrt(i/34); F.ell(c+[-.06*k,r*math.cos(a),r*math.sin(a)*1.05],np.array([.10,.115,.115])*k*rng.uniform(.8,1.1),.035)
+    return F.mesh()
 def skinmat(week,hero):
     """Peau : teinte + translucidité simulée (épaisseur) + occlusion."""
     m=bpy.data.materials.new('peau'); m.use_nodes=True; nt=m.node_tree; N=nt.nodes; L=nt.links; b=N['Principled BSDF']
-    y=np.clip((week-6)/26,0,1); base=np.array((.80,.36,.29))*(1-y)+np.array((.86,.50,.40))*y
+    y=np.clip((week-6)/26,0,1); base=np.array((.84,.45,.38))*(1-y)+np.array((.90,.60,.50))*y
     def n(t,**k):
         x=N.new(t); [setattr(x,a,v) for a,v in k.items()]; return x
     noise=n('ShaderNodeTexNoise'); noise.inputs['Scale'].default_value=5; noise.inputs['Detail'].default_value=6
@@ -30,26 +36,26 @@ def skinmat(week,hero):
     r.color_ramp.elements[0].color=(*(base*[.94,.74,.72]),1); r.color_ramp.elements[1].color=(*(base*[1.05,1.10,1.10]).clip(0,1),1)
     L.new(noise.outputs['Fac'],r.inputs[0]); col=r.outputs[0]
     thin=n('ShaderNodeAmbientOcclusion',inside=True,samples=12); thin.inputs['Distance'].default_value=.16
-    mx=n('ShaderNodeMix',data_type='RGBA'); inv=n('ShaderNodeMath',operation='MULTIPLY'); inv.inputs[1].default_value=.55
-    L.new(thin.outputs['AO'],inv.inputs[0]); L.new(inv.outputs[0],mx.inputs['Factor']); L.new(col,mx.inputs['A']); mx.inputs['B'].default_value=(.86,.24,.17,1); col=mx.outputs['Result']
+    mx=n('ShaderNodeMix',data_type='RGBA'); inv=n('ShaderNodeMath',operation='MULTIPLY'); inv.inputs[1].default_value=.42
+    L.new(thin.outputs['AO'],inv.inputs[0]); L.new(inv.outputs[0],mx.inputs['Factor']); L.new(col,mx.inputs['A']); mx.inputs['B'].default_value=(.90,.34,.26,1); col=mx.outputs['Result']
     if not hero:
         ao=n('ShaderNodeAmbientOcclusion',samples=16); ao.inputs['Distance'].default_value=.45
-        rr=n('ShaderNodeValToRGB'); rr.color_ramp.elements[0].color=(.42,.10,.09,1); rr.color_ramp.elements[1].color=(1,1,1,1); rr.color_ramp.elements[1].position=.85
+        rr=n('ShaderNodeValToRGB'); rr.color_ramp.elements[0].color=(.55,.20,.18,1); rr.color_ramp.elements[1].color=(1,1,1,1); rr.color_ramp.elements[1].position=.85
         L.new(ao.outputs['AO'],rr.inputs[0]); mm=n('ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY'); mm.inputs['Factor'].default_value=.9
         L.new(col,mm.inputs['A']); L.new(rr.outputs[0],mm.inputs['B']); col=mm.outputs['Result']
         e=n('ShaderNodeEmission'); L.new(col,e.inputs[0]); L.new(e.outputs[0],N['Material Output'].inputs[0])
     else:
-        L.new(col,b.inputs['Base Color']); b.inputs['Roughness'].default_value=.40; b.inputs['Coat Weight'].default_value=.12; b.inputs['Coat Roughness'].default_value=.25
-        b.inputs['Subsurface Weight'].default_value=.28; b.inputs['Subsurface Radius'].default_value=(1,.32,.18); b.inputs['Subsurface Scale'].default_value=.07
+        L.new(col,b.inputs['Base Color']); b.inputs['Roughness'].default_value=.50; b.inputs['Coat Weight'].default_value=.05; b.inputs['Coat Roughness'].default_value=.25
+        b.inputs['Subsurface Weight'].default_value=.28; b.inputs['Subsurface Radius'].default_value=(1,.42,.28); b.inputs['Subsurface Scale'].default_value=.06
         bp=n('ShaderNodeBump'); bp.inputs['Strength'].default_value=.05; bp.inputs['Distance'].default_value=.01; L.new(fine.outputs['Fac'],bp.inputs['Height']); L.new(bp.outputs[0],b.inputs['Normal'])
     return m
-def cordmat():
-    m=bpy.data.materials.new('cordon'); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value=(.80,.58,.56,1); b.inputs['Roughness'].default_value=.35; b.inputs['Subsurface Weight'].default_value=.3; b.inputs['Subsurface Radius'].default_value=(.8,.35,.35); b.inputs['Subsurface Scale'].default_value=.05
+def cordmat(name='cordon',col=(.86,.66,.64,1)):
+    m=bpy.data.materials.new(name); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value=col; b.inputs['Roughness'].default_value=.35; b.inputs['Subsurface Weight'].default_value=.3; b.inputs['Subsurface Radius'].default_value=(.8,.35,.35); b.inputs['Subsurface Scale'].default_value=.05
     return m
 def pose(v,c,s): v=(v-c)*s; return np.column_stack([-v[:,0],-v[:,1],v[:,2]])
 def build(week,what):
-    v,f=sculpt.sculpt(week,.0075); C=(v.min(0)+v.max(0))/2; S=1/np.linalg.norm(v-C,axis=1).max(); cv,cf=cord(week)
+    v,f=sculpt.sculpt(week,.0075); C=(v.min(0)+v.max(0))/2; S=1/np.linalg.norm(v-C,axis=1).max(); cv,cf=cord(week,True)
     if 'hero' in what:
         s=reset(); o=obj(pose(v,C,S),f); o.data.materials.append(skinmat(week,True)); c=obj(pose(cv,C,S),cf); c.data.materials.append(cordmat())
         for x in (o,c): x.rotation_euler=(0,0,math.radians(38))
@@ -68,6 +74,7 @@ def build(week,what):
         img.filepath_raw=f'{tmp}/peau{week:02d}.jpg'; img.file_format='JPEG'; img.save()
         m2=bpy.data.materials.new('peau'); m2.use_nodes=True; b=m2.node_tree.nodes['Principled BSDF']; t2=m2.node_tree.nodes.new('ShaderNodeTexImage'); t2.image=bpy.data.images.load(f'{tmp}/peau{week:02d}.jpg'); m2.node_tree.links.new(t2.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.45
         o.data.materials.clear(); o.data.materials.append(m2)
+        cv,cf=cord(week); pv,pf=placenta(week); pl=obj(pose(pv,C,S),pf,'placenta'); pl.data.materials.append(cordmat('placenta',(.62,.20,.20,1))); bpy.context.view_layer.objects.active=pl; dm=pl.modifiers.new('d','DECIMATE'); dm.ratio=.35; bpy.ops.object.modifier_apply(modifier='d')
         c=obj(pose(cv,C,S),cf,'cordon'); c.data.materials.append(cordmat())
         os.makedirs(OUT,exist_ok=True)
         bpy.ops.wm.usd_export(filepath=f'{OUT}/bebe-{week:02d}.usdz',export_animation=False,export_materials=True,generate_preview_surface=True,export_textures_mode='NEW',convert_orientation=True,export_global_forward_selection='NEGATIVE_Z',export_global_up_selection='Y',export_lights=False,export_cameras=False)

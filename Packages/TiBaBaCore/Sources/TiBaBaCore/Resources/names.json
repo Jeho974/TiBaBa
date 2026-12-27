@@ -1,0 +1,1670 @@
+[
+{
+"name": "Aaron",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Abel",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "souffle"
+},
+{
+"name": "Achille",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Adam",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "homme, terre"
+},
+{
+"name": "Adrien",
+"sex": "m",
+"origin": "latin",
+"meaning": "d’Hadria"
+},
+{
+"name": "Adèle",
+"sex": "f",
+"origin": "germanique",
+"meaning": "noble"
+},
+{
+"name": "Agathe",
+"sex": "f",
+"origin": "grec",
+"meaning": "bonne"
+},
+{
+"name": "Alexandre",
+"sex": "m",
+"origin": "grec",
+"meaning": "qui protège les hommes"
+},
+{
+"name": "Alexis",
+"sex": "m",
+"origin": "grec",
+"meaning": "qui défend"
+},
+{
+"name": "Ali",
+"sex": "m",
+"origin": "arabe",
+"meaning": "élevé"
+},
+{
+"name": "Alice",
+"sex": "f",
+"origin": "germanique",
+"meaning": "de noble lignée"
+},
+{
+"name": "Alix",
+"sex": "x",
+"origin": "germanique",
+"meaning": "de noble lignée"
+},
+{
+"name": "Alma",
+"sex": "f",
+"origin": "latin",
+"meaning": "nourricière"
+},
+{
+"name": "Amaury",
+"sex": "m",
+"origin": "germanique",
+"meaning": ""
+},
+{
+"name": "Ambre",
+"sex": "f",
+"origin": "arabe",
+"meaning": "la résine précieuse"
+},
+{
+"name": "Ambroise",
+"sex": "m",
+"origin": "grec",
+"meaning": "immortel"
+},
+{
+"name": "Anatole",
+"sex": "m",
+"origin": "grec",
+"meaning": "de l’orient"
+},
+{
+"name": "Anaïs",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "grâce"
+},
+{
+"name": "André",
+"sex": "m",
+"origin": "grec",
+"meaning": "viril"
+},
+{
+"name": "Andréa",
+"sex": "x",
+"origin": "grec",
+"meaning": "viril"
+},
+{
+"name": "Ange",
+"sex": "x",
+"origin": "grec",
+"meaning": "messager"
+},
+{
+"name": "Anna",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "grâce"
+},
+{
+"name": "Antoine",
+"sex": "m",
+"origin": "latin",
+"meaning": "de la famille des Antonii"
+},
+{
+"name": "Antonin",
+"sex": "m",
+"origin": "latin",
+"meaning": "de la famille des Antonii"
+},
+{
+"name": "Apolline",
+"sex": "f",
+"origin": "grec",
+"meaning": "consacrée à Apollon"
+},
+{
+"name": "Ariane",
+"sex": "f",
+"origin": "grec",
+"meaning": "très sainte"
+},
+{
+"name": "Arthur",
+"sex": "m",
+"origin": "celtique",
+"meaning": ""
+},
+{
+"name": "Auguste",
+"sex": "m",
+"origin": "latin",
+"meaning": "vénérable"
+},
+{
+"name": "Augustin",
+"sex": "m",
+"origin": "latin",
+"meaning": "vénérable"
+},
+{
+"name": "Aurore",
+"sex": "f",
+"origin": "latin",
+"meaning": "lever du jour"
+},
+{
+"name": "Aurélien",
+"sex": "m",
+"origin": "latin",
+"meaning": "doré"
+},
+{
+"name": "Ava",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Axel",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "forme scandinave d’Absalon, père de la paix"
+},
+{
+"name": "Baptiste",
+"sex": "m",
+"origin": "grec",
+"meaning": "qui baptise"
+},
+{
+"name": "Barnabé",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Basile",
+"sex": "m",
+"origin": "grec",
+"meaning": "roi"
+},
+{
+"name": "Bastien",
+"sex": "m",
+"origin": "grec",
+"meaning": "vénérable"
+},
+{
+"name": "Benjamin",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "fils de la droite"
+},
+{
+"name": "Benoît",
+"sex": "m",
+"origin": "latin",
+"meaning": "béni"
+},
+{
+"name": "Blanche",
+"sex": "f",
+"origin": "germanique",
+"meaning": "claire"
+},
+{
+"name": "Bérénice",
+"sex": "f",
+"origin": "grec",
+"meaning": "qui porte la victoire"
+},
+{
+"name": "Camille",
+"sex": "x",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Capucine",
+"sex": "f",
+"origin": "italien",
+"meaning": "la fleur"
+},
+{
+"name": "Charles",
+"sex": "m",
+"origin": "germanique",
+"meaning": "homme libre"
+},
+{
+"name": "Charlie",
+"sex": "x",
+"origin": "germanique",
+"meaning": "diminutif de Charles"
+},
+{
+"name": "Charlotte",
+"sex": "f",
+"origin": "germanique",
+"meaning": "femme libre"
+},
+{
+"name": "Chloé",
+"sex": "f",
+"origin": "grec",
+"meaning": "jeune pousse"
+},
+{
+"name": "Claire",
+"sex": "f",
+"origin": "latin",
+"meaning": "lumineuse"
+},
+{
+"name": "Clara",
+"sex": "f",
+"origin": "latin",
+"meaning": "lumineuse"
+},
+{
+"name": "Clémence",
+"sex": "f",
+"origin": "latin",
+"meaning": "bonté"
+},
+{
+"name": "Clément",
+"sex": "m",
+"origin": "latin",
+"meaning": "bon"
+},
+{
+"name": "Colette",
+"sex": "f",
+"origin": "grec",
+"meaning": "victoire du peuple"
+},
+{
+"name": "Constance",
+"sex": "f",
+"origin": "latin",
+"meaning": "persévérante"
+},
+{
+"name": "Constantin",
+"sex": "m",
+"origin": "latin",
+"meaning": "constant"
+},
+{
+"name": "Cyprien",
+"sex": "m",
+"origin": "latin",
+"meaning": "de Chypre"
+},
+{
+"name": "Cécile",
+"sex": "f",
+"origin": "latin",
+"meaning": "de la famille des Caecilii"
+},
+{
+"name": "Céleste",
+"sex": "f",
+"origin": "latin",
+"meaning": "du ciel"
+},
+{
+"name": "Côme",
+"sex": "m",
+"origin": "grec",
+"meaning": "ordre, univers"
+},
+{
+"name": "Daniel",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "Dieu est mon juge"
+},
+{
+"name": "Daphné",
+"sex": "f",
+"origin": "grec",
+"meaning": "laurier"
+},
+{
+"name": "David",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "aimé"
+},
+{
+"name": "Denis",
+"sex": "m",
+"origin": "grec",
+"meaning": "consacré à Dionysos"
+},
+{
+"name": "Diane",
+"sex": "f",
+"origin": "latin",
+"meaning": "déesse de la chasse"
+},
+{
+"name": "Eden",
+"sex": "x",
+"origin": "hébreu",
+"meaning": "délice"
+},
+{
+"name": "Edgar",
+"sex": "m",
+"origin": "germanique",
+"meaning": ""
+},
+{
+"name": "Eloi",
+"sex": "m",
+"origin": "latin",
+"meaning": "élu"
+},
+{
+"name": "Emma",
+"sex": "f",
+"origin": "germanique",
+"meaning": "entière"
+},
+{
+"name": "Emy",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Ernest",
+"sex": "m",
+"origin": "germanique",
+"meaning": "sérieux"
+},
+{
+"name": "Esther",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Ethan",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "solide"
+},
+{
+"name": "Eugène",
+"sex": "m",
+"origin": "grec",
+"meaning": "bien né"
+},
+{
+"name": "Eugénie",
+"sex": "f",
+"origin": "grec",
+"meaning": "bien née"
+},
+{
+"name": "Eva",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "vivante"
+},
+{
+"name": "Fatima",
+"sex": "f",
+"origin": "arabe",
+"meaning": "prénom de la fille du Prophète"
+},
+{
+"name": "Faustine",
+"sex": "f",
+"origin": "latin",
+"meaning": "chanceuse"
+},
+{
+"name": "Ferdinand",
+"sex": "m",
+"origin": "germanique",
+"meaning": ""
+},
+{
+"name": "Fernand",
+"sex": "m",
+"origin": "germanique",
+"meaning": ""
+},
+{
+"name": "Flora",
+"sex": "f",
+"origin": "latin",
+"meaning": "déesse des fleurs"
+},
+{
+"name": "Florent",
+"sex": "m",
+"origin": "latin",
+"meaning": "florissant"
+},
+{
+"name": "François",
+"sex": "m",
+"origin": "latin",
+"meaning": "du peuple des Francs"
+},
+{
+"name": "Félix",
+"sex": "m",
+"origin": "latin",
+"meaning": "heureux"
+},
+{
+"name": "Gabin",
+"sex": "m",
+"origin": "latin",
+"meaning": "de Gabies"
+},
+{
+"name": "Gabriel",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "force de Dieu"
+},
+{
+"name": "Gabrielle",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "force de Dieu"
+},
+{
+"name": "Garance",
+"sex": "f",
+"origin": "français",
+"meaning": "la plante tinctoriale rouge"
+},
+{
+"name": "Gaspard",
+"sex": "m",
+"origin": "persan",
+"meaning": "trésorier"
+},
+{
+"name": "Gaston",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Georges",
+"sex": "m",
+"origin": "grec",
+"meaning": "travailleur de la terre"
+},
+{
+"name": "Guillaume",
+"sex": "m",
+"origin": "germanique",
+"meaning": "volonté et casque"
+},
+{
+"name": "Gustave",
+"sex": "m",
+"origin": "scandinave",
+"meaning": ""
+},
+{
+"name": "Hector",
+"sex": "m",
+"origin": "grec",
+"meaning": ""
+},
+{
+"name": "Henri",
+"sex": "m",
+"origin": "germanique",
+"meaning": "maître de la maison"
+},
+{
+"name": "Hippolyte",
+"sex": "m",
+"origin": "grec",
+"meaning": "qui délie les chevaux"
+},
+{
+"name": "Hortense",
+"sex": "f",
+"origin": "latin",
+"meaning": "de la famille des Hortensii"
+},
+{
+"name": "Hugo",
+"sex": "m",
+"origin": "germanique",
+"meaning": "esprit"
+},
+{
+"name": "Héloïse",
+"sex": "f",
+"origin": "germanique",
+"meaning": ""
+},
+{
+"name": "Hélène",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Ibrahim",
+"sex": "m",
+"origin": "arabe",
+"meaning": "forme arabe d’Abraham"
+},
+{
+"name": "Ilyes",
+"sex": "m",
+"origin": "arabe",
+"meaning": "forme arabe d’Élie"
+},
+{
+"name": "Inaya",
+"sex": "f",
+"origin": "arabe",
+"meaning": "sollicitude"
+},
+{
+"name": "Inès",
+"sex": "f",
+"origin": "grec",
+"meaning": "pure"
+},
+{
+"name": "Iris",
+"sex": "f",
+"origin": "grec",
+"meaning": "arc-en-ciel"
+},
+{
+"name": "Irène",
+"sex": "f",
+"origin": "grec",
+"meaning": "paix"
+},
+{
+"name": "Isaac",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "il rira"
+},
+{
+"name": "Ismaël",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "Dieu entend"
+},
+{
+"name": "Jacques",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Jade",
+"sex": "f",
+"origin": "espagnol",
+"meaning": "la pierre"
+},
+{
+"name": "Jean",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "Dieu fait grâce"
+},
+{
+"name": "Jeanne",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "Dieu fait grâce"
+},
+{
+"name": "Joachim",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "Dieu établit"
+},
+{
+"name": "Joseph",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "Dieu ajoutera"
+},
+{
+"name": "Joshua",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "Dieu sauve"
+},
+{
+"name": "Joséphine",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "Dieu ajoutera"
+},
+{
+"name": "Judith",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "femme de Judée"
+},
+{
+"name": "Jules",
+"sex": "m",
+"origin": "latin",
+"meaning": "de la famille des Iulii"
+},
+{
+"name": "Julia",
+"sex": "f",
+"origin": "latin",
+"meaning": "de la famille des Iulii"
+},
+{
+"name": "Julien",
+"sex": "m",
+"origin": "latin",
+"meaning": "de la famille des Iulii"
+},
+{
+"name": "Juliette",
+"sex": "f",
+"origin": "latin",
+"meaning": "de la famille des Iulii"
+},
+{
+"name": "Justine",
+"sex": "f",
+"origin": "latin",
+"meaning": "juste"
+},
+{
+"name": "Kaïs",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Kylian",
+"sex": "m",
+"origin": "irlandais",
+"meaning": ""
+},
+{
+"name": "Lana",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Laurent",
+"sex": "m",
+"origin": "latin",
+"meaning": "de Laurentum"
+},
+{
+"name": "Lazare",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "Dieu a secouru"
+},
+{
+"name": "Liam",
+"sex": "m",
+"origin": "germanique",
+"meaning": "forme irlandaise de Guillaume"
+},
+{
+"name": "Lila",
+"sex": "f",
+"origin": "persan",
+"meaning": "la fleur"
+},
+{
+"name": "Lina",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Lola",
+"sex": "f",
+"origin": "espagnol",
+"meaning": "diminutif de Dolores"
+},
+{
+"name": "Lou",
+"sex": "x",
+"origin": "germanique",
+"meaning": "diminutif de Louise"
+},
+{
+"name": "Louis",
+"sex": "m",
+"origin": "germanique",
+"meaning": "illustre au combat"
+},
+{
+"name": "Louise",
+"sex": "f",
+"origin": "germanique",
+"meaning": "illustre au combat"
+},
+{
+"name": "Louison",
+"sex": "x",
+"origin": "germanique",
+"meaning": "diminutif de Louis ou Louise"
+},
+{
+"name": "Louka",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Loïc",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Lucas",
+"sex": "m",
+"origin": "latin",
+"meaning": "de Lucanie"
+},
+{
+"name": "Lucie",
+"sex": "f",
+"origin": "latin",
+"meaning": "lumière"
+},
+{
+"name": "Lucien",
+"sex": "m",
+"origin": "latin",
+"meaning": "lumière"
+},
+{
+"name": "Lya",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Léa",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Léandre",
+"sex": "m",
+"origin": "grec",
+"meaning": ""
+},
+{
+"name": "Léna",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Léo",
+"sex": "m",
+"origin": "latin",
+"meaning": "lion"
+},
+{
+"name": "Léon",
+"sex": "m",
+"origin": "latin",
+"meaning": "lion"
+},
+{
+"name": "Léonard",
+"sex": "m",
+"origin": "germanique",
+"meaning": "fort comme un lion"
+},
+{
+"name": "Léonie",
+"sex": "f",
+"origin": "latin",
+"meaning": "lionne"
+},
+{
+"name": "Madeleine",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "de Magdala"
+},
+{
+"name": "Malo",
+"sex": "m",
+"origin": "breton",
+"meaning": ""
+},
+{
+"name": "Manon",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "diminutif de Marie"
+},
+{
+"name": "Marc",
+"sex": "m",
+"origin": "latin",
+"meaning": "consacré à Mars"
+},
+{
+"name": "Marceau",
+"sex": "m",
+"origin": "latin",
+"meaning": "consacré à Mars"
+},
+{
+"name": "Marcel",
+"sex": "m",
+"origin": "latin",
+"meaning": "consacré à Mars"
+},
+{
+"name": "Margaux",
+"sex": "f",
+"origin": "grec",
+"meaning": "perle"
+},
+{
+"name": "Margot",
+"sex": "f",
+"origin": "grec",
+"meaning": "perle"
+},
+{
+"name": "Marguerite",
+"sex": "f",
+"origin": "grec",
+"meaning": "perle"
+},
+{
+"name": "Maria",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Marie",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Marin",
+"sex": "m",
+"origin": "latin",
+"meaning": "de la mer"
+},
+{
+"name": "Marius",
+"sex": "m",
+"origin": "latin",
+"meaning": "de la famille des Marii"
+},
+{
+"name": "Marley",
+"sex": "x",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Marthe",
+"sex": "f",
+"origin": "araméen",
+"meaning": "maîtresse de maison"
+},
+{
+"name": "Martin",
+"sex": "m",
+"origin": "latin",
+"meaning": "consacré à Mars"
+},
+{
+"name": "Mathieu",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "don de Dieu"
+},
+{
+"name": "Mathilde",
+"sex": "f",
+"origin": "germanique",
+"meaning": "force au combat"
+},
+{
+"name": "Mathis",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "don de Dieu"
+},
+{
+"name": "Mattéo",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "don de Dieu"
+},
+{
+"name": "Maurice",
+"sex": "m",
+"origin": "latin",
+"meaning": "maure"
+},
+{
+"name": "Max",
+"sex": "m",
+"origin": "latin",
+"meaning": "le plus grand"
+},
+{
+"name": "Maxence",
+"sex": "m",
+"origin": "latin",
+"meaning": ""
+},
+{
+"name": "Maxime",
+"sex": "m",
+"origin": "latin",
+"meaning": "le plus grand"
+},
+{
+"name": "Maya",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Maé",
+"sex": "x",
+"origin": "breton",
+"meaning": ""
+},
+{
+"name": "Maël",
+"sex": "m",
+"origin": "breton",
+"meaning": "prince"
+},
+{
+"name": "Maëlle",
+"sex": "f",
+"origin": "breton",
+"meaning": "princesse"
+},
+{
+"name": "Mia",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Mila",
+"sex": "f",
+"origin": "slave",
+"meaning": "chère"
+},
+{
+"name": "Milan",
+"sex": "m",
+"origin": "slave",
+"meaning": "cher"
+},
+{
+"name": "Mohamed",
+"sex": "m",
+"origin": "arabe",
+"meaning": "digne de louanges"
+},
+{
+"name": "Morgan",
+"sex": "x",
+"origin": "celtique",
+"meaning": ""
+},
+{
+"name": "Moïse",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Myriam",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Mélissa",
+"sex": "f",
+"origin": "grec",
+"meaning": "abeille"
+},
+{
+"name": "Naomi",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "douceur"
+},
+{
+"name": "Nathan",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "il a donné"
+},
+{
+"name": "Nicolas",
+"sex": "m",
+"origin": "grec",
+"meaning": "victoire du peuple"
+},
+{
+"name": "Nina",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Nino",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Noa",
+"sex": "x",
+"origin": "hébreu",
+"meaning": ""
+},
+{
+"name": "Noah",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "repos"
+},
+{
+"name": "Nour",
+"sex": "f",
+"origin": "arabe",
+"meaning": "lumière"
+},
+{
+"name": "Noé",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "repos"
+},
+{
+"name": "Noémie",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "douceur"
+},
+{
+"name": "Noël",
+"sex": "m",
+"origin": "latin",
+"meaning": "jour de naissance"
+},
+{
+"name": "Octave",
+"sex": "m",
+"origin": "latin",
+"meaning": "huitième"
+},
+{
+"name": "Océan",
+"sex": "x",
+"origin": "grec",
+"meaning": "le fleuve qui entoure le monde"
+},
+{
+"name": "Olivia",
+"sex": "f",
+"origin": "latin",
+"meaning": "olivier"
+},
+{
+"name": "Olympe",
+"sex": "f",
+"origin": "grec",
+"meaning": "du mont Olympe"
+},
+{
+"name": "Ophélie",
+"sex": "f",
+"origin": "grec",
+"meaning": "secours"
+},
+{
+"name": "Oscar",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Pablo",
+"sex": "m",
+"origin": "latin",
+"meaning": "petit"
+},
+{
+"name": "Pascal",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "de Pâques"
+},
+{
+"name": "Paul",
+"sex": "m",
+"origin": "latin",
+"meaning": "petit"
+},
+{
+"name": "Pauline",
+"sex": "f",
+"origin": "latin",
+"meaning": "petite"
+},
+{
+"name": "Philippe",
+"sex": "m",
+"origin": "grec",
+"meaning": "qui aime les chevaux"
+},
+{
+"name": "Philippine",
+"sex": "f",
+"origin": "grec",
+"meaning": "qui aime les chevaux"
+},
+{
+"name": "Pierre",
+"sex": "m",
+"origin": "grec",
+"meaning": "pierre"
+},
+{
+"name": "Pénélope",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Quentin",
+"sex": "m",
+"origin": "latin",
+"meaning": "cinquième"
+},
+{
+"name": "Rafaël",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "Dieu guérit"
+},
+{
+"name": "Raphaël",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "Dieu guérit"
+},
+{
+"name": "Rayan",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "René",
+"sex": "m",
+"origin": "latin",
+"meaning": "né de nouveau"
+},
+{
+"name": "Robin",
+"sex": "m",
+"origin": "germanique",
+"meaning": "diminutif de Robert"
+},
+{
+"name": "Romain",
+"sex": "m",
+"origin": "latin",
+"meaning": "de Rome"
+},
+{
+"name": "Romane",
+"sex": "f",
+"origin": "latin",
+"meaning": "de Rome"
+},
+{
+"name": "Romy",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Roméo",
+"sex": "m",
+"origin": "italien",
+"meaning": "pèlerin de Rome"
+},
+{
+"name": "Rosalie",
+"sex": "f",
+"origin": "latin",
+"meaning": "rose"
+},
+{
+"name": "Rose",
+"sex": "f",
+"origin": "latin",
+"meaning": "la fleur"
+},
+{
+"name": "Roxane",
+"sex": "f",
+"origin": "persan",
+"meaning": "éclatante"
+},
+{
+"name": "Ruben",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "voici un fils"
+},
+{
+"name": "Rémi",
+"sex": "m",
+"origin": "latin",
+"meaning": "rameur"
+},
+{
+"name": "Sacha",
+"sex": "x",
+"origin": "grec",
+"meaning": "diminutif d’Alexandre ou d’Alexandra, qui protège"
+},
+{
+"name": "Salomé",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "paix"
+},
+{
+"name": "Samuel",
+"sex": "m",
+"origin": "hébreu",
+"meaning": ""
+},
+{
+"name": "Sara",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "princesse"
+},
+{
+"name": "Sarah",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "princesse"
+},
+{
+"name": "Sibylle",
+"sex": "f",
+"origin": "grec",
+"meaning": "prophétesse"
+},
+{
+"name": "Simon",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "qui écoute"
+},
+{
+"name": "Siméon",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "qui écoute"
+},
+{
+"name": "Sixtine",
+"sex": "f",
+"origin": "latin",
+"meaning": ""
+},
+{
+"name": "Sofia",
+"sex": "f",
+"origin": "grec",
+"meaning": "sagesse"
+},
+{
+"name": "Sohan",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Soline",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Solène",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Sophie",
+"sex": "f",
+"origin": "grec",
+"meaning": "sagesse"
+},
+{
+"name": "Soren",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Stella",
+"sex": "f",
+"origin": "latin",
+"meaning": "étoile"
+},
+{
+"name": "Suzanne",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "lys"
+},
+{
+"name": "Swann",
+"sex": "x",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Sylvain",
+"sex": "m",
+"origin": "latin",
+"meaning": "de la forêt"
+},
+{
+"name": "Sébastien",
+"sex": "m",
+"origin": "grec",
+"meaning": "vénérable"
+},
+{
+"name": "Thibault",
+"sex": "m",
+"origin": "germanique",
+"meaning": ""
+},
+{
+"name": "Thomas",
+"sex": "m",
+"origin": "araméen",
+"meaning": "jumeau"
+},
+{
+"name": "Théa",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Théo",
+"sex": "m",
+"origin": "grec",
+"meaning": "Dieu"
+},
+{
+"name": "Théodore",
+"sex": "m",
+"origin": "grec",
+"meaning": "don de Dieu"
+},
+{
+"name": "Théophile",
+"sex": "m",
+"origin": "grec",
+"meaning": "ami de Dieu"
+},
+{
+"name": "Tiago",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Timothée",
+"sex": "m",
+"origin": "grec",
+"meaning": "qui honore Dieu"
+},
+{
+"name": "Titouan",
+"sex": "m",
+"origin": "occitan",
+"meaning": "diminutif d’Antoine"
+},
+{
+"name": "Tom",
+"sex": "m",
+"origin": "araméen",
+"meaning": "jumeau"
+},
+{
+"name": "Tristan",
+"sex": "m",
+"origin": "celtique",
+"meaning": ""
+},
+{
+"name": "Ulysse",
+"sex": "m",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Valentin",
+"sex": "m",
+"origin": "latin",
+"meaning": "vigoureux"
+},
+{
+"name": "Valentine",
+"sex": "f",
+"origin": "latin",
+"meaning": "vigoureuse"
+},
+{
+"name": "Victoire",
+"sex": "f",
+"origin": "latin",
+"meaning": "victoire"
+},
+{
+"name": "Victor",
+"sex": "m",
+"origin": "latin",
+"meaning": "vainqueur"
+},
+{
+"name": "Victoria",
+"sex": "f",
+"origin": "latin",
+"meaning": "victoire"
+},
+{
+"name": "Vincent",
+"sex": "m",
+"origin": "latin",
+"meaning": "vainqueur"
+},
+{
+"name": "Violette",
+"sex": "f",
+"origin": "latin",
+"meaning": "la fleur"
+},
+{
+"name": "Virgile",
+"sex": "m",
+"origin": "latin",
+"meaning": ""
+},
+{
+"name": "William",
+"sex": "m",
+"origin": "germanique",
+"meaning": "volonté et casque"
+},
+{
+"name": "Yanis",
+"sex": "m",
+"origin": "grec",
+"meaning": "forme grecque de Jean"
+},
+{
+"name": "Yasmine",
+"sex": "f",
+"origin": "persan",
+"meaning": "jasmin"
+},
+{
+"name": "Zacharie",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "Dieu s’est souvenu"
+},
+{
+"name": "Zoé",
+"sex": "f",
+"origin": "grec",
+"meaning": "vie"
+},
+{
+"name": "Zélie",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Ève",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "vivante"
+},
+{
+"name": "Édouard",
+"sex": "m",
+"origin": "germanique",
+"meaning": "gardien des richesses"
+},
+{
+"name": "Élie",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "mon Dieu est Yahvé"
+},
+{
+"name": "Éliott",
+"sex": "m",
+"origin": "hébreu",
+"meaning": "forme anglaise d’Élie"
+},
+{
+"name": "Élisabeth",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "promesse de Dieu"
+},
+{
+"name": "Élise",
+"sex": "f",
+"origin": "hébreu",
+"meaning": "promesse de Dieu"
+},
+{
+"name": "Éléonore",
+"sex": "f",
+"origin": "",
+"meaning": ""
+},
+{
+"name": "Émile",
+"sex": "m",
+"origin": "latin",
+"meaning": "de la famille des Aemilii"
+},
+{
+"name": "Émilie",
+"sex": "f",
+"origin": "latin",
+"meaning": "de la famille des Aemilii"
+},
+{
+"name": "Étienne",
+"sex": "m",
+"origin": "grec",
+"meaning": "couronné"
+}
+]

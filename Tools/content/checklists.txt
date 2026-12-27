@@ -1,0 +1,98 @@
+bag | Pour la maman | Dossier médical et résultats d’examens
+bag | Pour la maman | Pièce d’identité, carte Vitale et mutuelle
+bag | Pour la maman | Carte de groupe sanguin
+bag | Pour la maman | Projet de naissance
+bag | Pour la maman | Chemises ou t-shirts amples
+bag | Pour la maman | Soutien-gorge adapté à l’allaitement
+bag | Pour la maman | Culottes confortables ou jetables
+bag | Pour la maman | Serviettes de maternité
+bag | Pour la maman | Trousse de toilette et brumisateur
+bag | Pour la maman | Chaussons et gilet
+bag | Pour la maman | Chargeur avec un long câble
+bag | Pour la maman | Tenue de sortie confortable
+bag | Pour le bébé | Bodies, taille naissance et un mois
+bag | Pour le bébé | Pyjamas qui s’ouvrent devant
+bag | Pour le bébé | Bonnet et chaussettes
+bag | Pour le bébé | Gigoteuse adaptée à la saison
+bag | Pour le bébé | Couches nouveau-né
+bag | Pour le bébé | Serviettes de toilette et langes
+bag | Pour le bébé | Tenue de sortie
+bag | Pour l’accompagnant | Encas et bouteille d’eau
+bag | Pour l’accompagnant | Tenue de rechange
+bag | Pour l’accompagnant | Pièces pour le parking
+bag | Pour l’accompagnant | Livret de famille ou acte de reconnaissance
+shopping | Dormir | Lit aux normes et matelas ferme bien ajusté
+shopping | Dormir | Deux gigoteuses
+shopping | Dormir | Draps-housses
+shopping | Dormir | Moustiquaire de lit
+shopping | Se déplacer | Siège auto homologué
+shopping | Se déplacer | Poussette
+shopping | Se déplacer | Porte-bébé physiologique
+shopping | Manger | Coussin d’allaitement
+shopping | Manger | Biberons et goupillon
+shopping | Manger | Bavoirs et langes
+shopping | Se laver | Baignoire et thermomètre de bain
+shopping | Se laver | Liniment, coton, sérum physiologique
+shopping | Se laver | Thermomètre médical
+shopping | S’habiller | Six bodies par taille
+shopping | S’habiller | Six pyjamas par taille
+shopping | S’habiller | Gilets et bonnets
+room | Préparer la pièce | Aérer la chambre chaque jour
+room | Préparer la pièce | Terminer peinture et bricolage plusieurs semaines avant la naissance
+room | Préparer la pièce | Laisser aérer les meubles neufs
+room | Préparer la pièce | Fixer au mur les meubles hauts
+room | Installer | Monter le lit loin de la fenêtre et des cordons
+room | Installer | Retirer oreiller, couverture, tour de lit et peluches du lit
+room | Installer | Installer un plan à langer stable, tout à portée de main
+room | Installer | Prévoir une lumière douce pour la nuit
+room | Installer | Laver le linge sans parfum
+birthplan | Accompagnement | La personne que je souhaite à mes côtés
+birthplan | Accompagnement | Être informée avant chaque geste
+birthplan | Pendant le travail | Pouvoir bouger et changer de position
+birthplan | Pendant le travail | Lumière tamisée et musique
+birthplan | Pendant le travail | Utiliser la douche ou le bain si possible
+birthplan | Pendant le travail | Mon souhait sur la péridurale
+birthplan | À la naissance | Peau à peau immédiat
+birthplan | À la naissance | Qui coupe le cordon
+birthplan | À la naissance | Première tétée ou premier biberon
+birthplan | En cas de césarienne | Présence de l’accompagnant si possible
+birthplan | En cas de césarienne | Peau à peau dès que possible, avec moi ou l’autre parent
+admin | Pendant la grossesse | Déclarer la grossesse à l’assurance maladie et à la CAF
+admin | Pendant la grossesse | Mettre à jour la carte Vitale
+admin | Pendant la grossesse | S’inscrire à la maternité
+admin | Pendant la grossesse | Informer l’employeur
+admin | Pendant la grossesse | Vérifier les garanties de la mutuelle
+admin | Pendant la grossesse | Reconnaissance anticipée si vous n’êtes pas mariés
+admin | Pendant la grossesse | Chercher un mode de garde
+admin | Pendant la grossesse | Annoncer les dates du congé paternité
+admin | Après la naissance | Déclarer la naissance à la mairie dans les 5 jours
+admin | Après la naissance | Rattacher le bébé à l’assurance maladie de chaque parent
+admin | Après la naissance | Ajouter le bébé à la mutuelle
+admin | Après la naissance | Envoyer l’acte de naissance à la CAF
+questions | Suivi | Quels examens sont prévus d’ici la prochaine visite ?
+questions | Suivi | Mes traitements sont-ils compatibles avec la grossesse ?
+questions | Suivi | Quels vaccins me sont recommandés ?
+questions | Suivi | Quels signes doivent me faire appeler, et quel numéro composer ?
+questions | Accouchement | Quand dois-je partir à la maternité ?
+questions | Accouchement | Comment se passe un déclenchement ici ?
+questions | Accouchement | L’accompagnant peut-il rester la nuit ?
+questions | Après | Qui viendra me voir à la maison ?
+people | Tout de suite | Les grands-parents
+people | Tout de suite | La personne qui garde les aînés
+people | Tout de suite | La sage-femme pour le retour à domicile
+people | Dans la semaine | Les frères, sœurs et amis proches
+people | Dans la semaine | Les employeurs
+people | Dans la semaine | La mutuelle
+partner | Avant la naissance | Assister à une échographie
+partner | Avant la naissance | Participer à l’entretien prénatal précoce
+partner | Avant la naissance | Suivre une séance de préparation
+partner | Avant la naissance | Poser les dates du congé paternité
+partner | Avant la naissance | Installer et tester le siège auto
+partner | Avant la naissance | Faire le trajet vers la maternité
+partner | Avant la naissance | Mettre à jour le vaccin contre la coqueluche
+partner | Le jour J | Prendre la valise et les papiers
+partner | Le jour J | Rappeler le projet de naissance à l’équipe
+partner | Le jour J | Penser à boire et à manger
+partner | Au retour | Déclarer la naissance à la mairie
+partner | Au retour | Gérer les visites et les messages
+partner | Au retour | Assurer une partie des nuits

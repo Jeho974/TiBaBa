@@ -1,0 +1,418 @@
+[
+{
+"name": "Fromage à pâte pressée cuite",
+"group": "Laitages",
+"level": "ok",
+"advice": "Comté, emmental, beaufort, gruyère : possibles, même au lait cru. Retirez la croûte.",
+"ref": "manger",
+"aliases": "comte emmental beaufort gruyere abondance fromage"
+},
+{
+"name": "Fromage à croûte fleurie",
+"group": "Laitages",
+"level": "avoid",
+"advice": "Camembert, brie, coulommiers : à écarter à cause de la listeria, surtout au lait cru.",
+"ref": "manger",
+"aliases": "camembert brie coulommiers chaource fromage"
+},
+{
+"name": "Fromage à croûte lavée",
+"group": "Laitages",
+"level": "avoid",
+"advice": "Munster, reblochon, pont-l’évêque, maroilles : à écarter à cause de la listeria.",
+"ref": "manger",
+"aliases": "munster reblochon livarot maroilles epoisses fromage raclette tartiflette"
+},
+{
+"name": "Fromage au lait cru à pâte molle",
+"group": "Laitages",
+"level": "avoid",
+"advice": "Le lait cru peut contenir des bactéries dangereuses pendant la grossesse.",
+"ref": "aliments",
+"aliases": "roquefort bleu chevre fromage lait cru"
+},
+{
+"name": "Fromage frais pasteurisé",
+"group": "Laitages",
+"level": "ok",
+"advice": "Fromage blanc, petits-suisses, fromage à tartiner pasteurisé : possibles s’ils sont conservés au froid.",
+"ref": "alimentation",
+"aliases": "saint moret kiri philadelphia fromage blanc"
+},
+{
+"name": "Fromage râpé",
+"group": "Laitages",
+"level": "avoid",
+"advice": "Déconseillé quand il est vendu déjà râpé. Râpez vous-même un fromage à pâte dure.",
+"ref": "aliments",
+"aliases": "gruyere rape emmental rape parmesan"
+},
+{
+"name": "Substitut végétal de fromage",
+"group": "Laitages",
+"level": "avoid",
+"advice": "Déconseillé : ces produits peuvent être contaminés par la listeria.",
+"ref": "manger",
+"aliases": "vegan fauxmage vegetal"
+},
+{
+"name": "Lait cru",
+"group": "Laitages",
+"level": "avoid",
+"advice": "Choisissez un lait pasteurisé ou stérilisé UHT.",
+"ref": "aliments",
+"aliases": "lait ferme"
+},
+{
+"name": "Lait pasteurisé ou UHT",
+"group": "Laitages",
+"level": "ok",
+"advice": "Une bonne source de calcium. Refermez et gardez au froid après ouverture.",
+"ref": "alimentation",
+"aliases": "lait"
+},
+{
+"name": "Yaourt",
+"group": "Laitages",
+"level": "ok",
+"advice": "Au lait pasteurisé, il convient très bien : calcium et protéines.",
+"ref": "alimentation",
+"aliases": "yaourt yogourt skyr"
+},
+{
+"name": "Œufs bien cuits",
+"group": "Œufs",
+"level": "ok",
+"advice": "Durs, en omelette bien prise ou au plat avec le jaune cuit.",
+"ref": "alimentation",
+"aliases": "oeuf omelette dur"
+},
+{
+"name": "Œufs crus ou peu cuits",
+"group": "Œufs",
+"level": "avoid",
+"advice": "Mayonnaise maison, mousse au chocolat, tiramisu, œufs à la coque : risque de salmonelle.",
+"ref": "aliments",
+"aliases": "mayonnaise mousse chocolat tiramisu coque mollet"
+},
+{
+"name": "Viande bien cuite",
+"group": "Viandes",
+"level": "ok",
+"advice": "Cuite à cœur, sans partie rosée : bonne source de fer et de protéines.",
+"ref": "toxo",
+"aliases": "boeuf porc agneau steak poulet volaille"
+},
+{
+"name": "Viande crue ou saignante",
+"group": "Viandes",
+"level": "avoid",
+"advice": "Tartare, carpaccio, viande rosée : risque de toxoplasmose et d’autres infections.",
+"ref": "toxo",
+"aliases": "tartare carpaccio saignant bleu rose steak"
+},
+{
+"name": "Viande fumée, marinée ou salée",
+"group": "Viandes",
+"level": "avoid",
+"advice": "Fumer, saler ou mariner ne suffit pas à éliminer le parasite de la toxoplasmose.",
+"ref": "toxo",
+"aliases": "bacon viande sechee boucane"
+},
+{
+"name": "Boucané",
+"group": "Viandes",
+"level": "care",
+"advice": "Comme toute viande fumée, il doit être cuit à cœur et longtemps, par exemple en cari bien mijoté.",
+"ref": "toxo",
+"aliases": "reunion cari boucane fume"
+},
+{
+"name": "Saucisses et rougail saucisses",
+"group": "Viandes",
+"level": "ok",
+"advice": "Possibles si les saucisses sont cuites à cœur et longuement mijotées.",
+"ref": "toxo",
+"aliases": "reunion rougail saucisse merguez chipolata"
+},
+{
+"name": "Jambon blanc",
+"group": "Charcuterie",
+"level": "care",
+"advice": "Préférez-le préemballé, consommez-le vite après ouverture, bien avant la date limite.",
+"ref": "aliments",
+"aliases": "jambon blanc cuit"
+},
+{
+"name": "Jambon cru et saucisson",
+"group": "Charcuterie",
+"level": "avoid",
+"advice": "Produits crus : risque de toxoplasmose et de listériose.",
+"ref": "aliments",
+"aliases": "jambon cru parme bayonne saucisson chorizo coppa"
+},
+{
+"name": "Rillettes, pâté, foie gras",
+"group": "Charcuterie",
+"level": "avoid",
+"advice": "Ces charcuteries et les produits en gelée sont des sources connues de listeria.",
+"ref": "aliments",
+"aliases": "pate rillettes foie gras gelee terrine"
+},
+{
+"name": "Foie et produits à base de foie",
+"group": "Viandes",
+"level": "avoid",
+"advice": "Très riche en vitamine A : à éviter pendant la grossesse.",
+"ref": "aliments",
+"aliases": "foie de veau foie de volaille"
+},
+{
+"name": "Poisson bien cuit",
+"group": "Poissons",
+"level": "ok",
+"advice": "Deux fois par semaine, dont un gras, en variant les espèces et les lieux de pêche.",
+"ref": "alimentation",
+"aliases": "saumon cabillaud colin sardine maquereau truite"
+},
+{
+"name": "Poisson cru ou fumé",
+"group": "Poissons",
+"level": "avoid",
+"advice": "Sushi, ceviche, saumon fumé, poisson mariné, tarama : risque infectieux. La congélation ne détruit pas la listeria.",
+"ref": "manger",
+"aliases": "sushi sashimi saumon fume tarama ceviche poke maki"
+},
+{
+"name": "Thon",
+"group": "Poissons",
+"level": "care",
+"advice": "À limiter à cause du mercure. Variez avec des poissons plus petits.",
+"ref": "manger",
+"aliases": "thon conserve albacore"
+},
+{
+"name": "Espadon, marlin, requin",
+"group": "Poissons",
+"level": "avoid",
+"advice": "Grands prédateurs riches en mercure : à éviter.",
+"ref": "manger",
+"aliases": "espadon marlin requin siki lamproie"
+},
+{
+"name": "Coquillages crus",
+"group": "Poissons",
+"level": "avoid",
+"advice": "Huîtres et autres coquillages crus : risque infectieux.",
+"ref": "manger",
+"aliases": "huitre moules palourdes"
+},
+{
+"name": "Coquillages et crevettes bien cuits",
+"group": "Poissons",
+"level": "ok",
+"advice": "Possibles s’ils sont bien cuits et mangés rapidement.",
+"ref": "manger",
+"aliases": "moules crevettes gambas camaron crabe surimi"
+},
+{
+"name": "Fruits",
+"group": "Fruits et légumes",
+"level": "ok",
+"advice": "Lavez-les soigneusement, épluchez-les si possible.",
+"ref": "toxo",
+"aliases": "pomme poire mangue letchi ananas papaye banane goyavier fraise"
+},
+{
+"name": "Crudités",
+"group": "Fruits et légumes",
+"level": "care",
+"advice": "Bien lavées à grande eau pour enlever toute trace de terre. Au restaurant, préférez les légumes cuits si vous n’êtes pas immunisée contre la toxoplasmose.",
+"ref": "toxo",
+"aliases": "salade carotte tomate concombre radis"
+},
+{
+"name": "Légumes cuits",
+"group": "Fruits et légumes",
+"level": "ok",
+"advice": "À volonté : fibres, vitamines et folates, sans risque de toxoplasmose.",
+"ref": "alimentation",
+"aliases": "brocoli epinard haricot vert chouchou brede bredes"
+},
+{
+"name": "Graines germées crues",
+"group": "Fruits et légumes",
+"level": "avoid",
+"advice": "Pousses de soja, d’alfalfa, de radis : à éviter crues.",
+"ref": "aliments",
+"aliases": "soja germe pousse alfalfa"
+},
+{
+"name": "Herbes aromatiques fraîches",
+"group": "Fruits et légumes",
+"level": "care",
+"advice": "À laver très soigneusement ou à cuire.",
+"ref": "toxo",
+"aliases": "persil coriandre menthe basilic"
+},
+{
+"name": "Légumes secs",
+"group": "Féculents",
+"level": "ok",
+"advice": "Lentilles, pois chiches, haricots rouges : fer, fibres et protéines végétales.",
+"ref": "alimentation",
+"aliases": "lentilles pois chiches haricots grains cilaos"
+},
+{
+"name": "Riz, pâtes et pain",
+"group": "Féculents",
+"level": "ok",
+"advice": "Une source d’énergie à chaque repas. Préférez les versions complètes.",
+"ref": "alimentation",
+"aliases": "riz pates pain semoule pomme de terre manioc patate douce"
+},
+{
+"name": "Noix, amandes et arachides",
+"group": "Féculents",
+"level": "ok",
+"advice": "Une petite poignée par jour, sauf allergie de votre part.",
+"ref": "alimentation",
+"aliases": "noix amande noisette cacahuete arachide"
+},
+{
+"name": "Soja et produits à base de soja",
+"group": "Divers",
+"level": "avoid",
+"advice": "Tofu, boissons et desserts au soja : déconseillés par précaution à cause des phyto-œstrogènes. La sauce soja reste possible à l’occasion.",
+"ref": "manger",
+"aliases": "tofu tonyu lait soja miso edamame"
+},
+{
+"name": "Réglisse",
+"group": "Divers",
+"level": "avoid",
+"advice": "Contre-indiquée sous toutes ses formes, y compris en boisson sans alcool.",
+"ref": "aliments",
+"aliases": "reglisse antesite"
+},
+{
+"name": "Miel",
+"group": "Divers",
+"level": "ok",
+"advice": "Possible pendant la grossesse. En revanche, jamais pour un bébé de moins d’un an.",
+"ref": "premiersjours",
+"aliases": "miel"
+},
+{
+"name": "Épices et piment",
+"group": "Divers",
+"level": "ok",
+"advice": "Sans danger, mais ils peuvent accentuer les brûlures d’estomac.",
+"ref": "nausees",
+"aliases": "piment curry massale curcuma gingembre"
+},
+{
+"name": "Chocolat",
+"group": "Divers",
+"level": "care",
+"advice": "Possible avec modération : il contient un peu de caféine et beaucoup de sucre.",
+"ref": "alimentation",
+"aliases": "chocolat cacao"
+},
+{
+"name": "Eau",
+"group": "Boissons",
+"level": "ok",
+"advice": "La seule boisson indispensable. Buvez régulièrement, davantage s’il fait chaud.",
+"ref": "alimentation",
+"aliases": "eau robinet hydratation"
+},
+{
+"name": "Café",
+"group": "Boissons",
+"level": "care",
+"advice": "Pas plus de 200 mg de caféine par jour au total, soit une à deux tasses selon leur force.",
+"ref": "alimentation",
+"aliases": "cafe cafeine expresso"
+},
+{
+"name": "Thé",
+"group": "Boissons",
+"level": "care",
+"advice": "Il contient de la caféine et réduit l’absorption du fer : buvez-le à distance des repas.",
+"ref": "alimentation",
+"aliases": "the vert noir matcha"
+},
+{
+"name": "Tisanes",
+"group": "Boissons",
+"level": "care",
+"advice": "Toutes les plantes ne sont pas sans risque. Demandez conseil à votre pharmacien.",
+"ref": "complements",
+"aliases": "tisane infusion plante zerbaz zerbage"
+},
+{
+"name": "Boissons énergisantes",
+"group": "Boissons",
+"level": "avoid",
+"advice": "Trop riches en caféine : à éviter pendant la grossesse.",
+"ref": "complements",
+"aliases": "red bull monster energy"
+},
+{
+"name": "Sodas et jus",
+"group": "Boissons",
+"level": "care",
+"advice": "Très sucrés, et parfois caféinés. Un fruit entier rassasie mieux.",
+"ref": "alimentation",
+"aliases": "coca soda jus limonade"
+},
+{
+"name": "Alcool",
+"group": "Boissons",
+"level": "avoid",
+"advice": "Zéro alcool, de la première à la dernière semaine. Aucune quantité n’est reconnue sans risque.",
+"ref": "bienetre",
+"aliases": "vin biere champagne rhum punch alcool cocktail"
+},
+{
+"name": "Produits enrichis en phytostérols",
+"group": "Divers",
+"level": "avoid",
+"advice": "Certaines margarines anticholestérol : déconseillées pendant la grossesse.",
+"ref": "aliments",
+"aliases": "margarine phytosterols cholesterol"
+},
+{
+"name": "Compléments alimentaires",
+"group": "Divers",
+"level": "care",
+"advice": "Uniquement sur conseil d’un professionnel : cumuler les produits peut provoquer un surdosage.",
+"ref": "complements",
+"aliases": "vitamine complement fer iode omega"
+},
+{
+"name": "Édulcorants",
+"group": "Divers",
+"level": "care",
+"advice": "Sans bénéfice démontré. Mieux vaut réduire peu à peu le goût sucré.",
+"ref": "complements",
+"aliases": "aspartame stevia sucrette light zero"
+},
+{
+"name": "Plats à emporter et buffets",
+"group": "Divers",
+"level": "care",
+"advice": "Préférez les plats servis très chauds, préparés à la demande. Évitez ce qui est resté à température ambiante.",
+"ref": "aliments",
+"aliases": "samoussa bouchon traiteur buffet camion bar"
+},
+{
+"name": "Restes",
+"group": "Divers",
+"level": "care",
+"advice": "Au réfrigérateur sans tarder, puis réchauffés jusqu’à être brûlants.",
+"ref": "aliments",
+"aliases": "restes rechauffer"
+}
+]
