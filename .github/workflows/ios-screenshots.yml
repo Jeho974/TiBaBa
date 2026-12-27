@@ -16,6 +16,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
+      max-parallel: 2 # laisse des Mac aux tests : un job en file plus de 15 minutes est abandonné par GitHub
       max-parallel: 2
       matrix:
         include:

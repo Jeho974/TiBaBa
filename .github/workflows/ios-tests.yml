@@ -1,4 +1,5 @@
 name: iOS Tests
+# Si le journal indique « The job was not acquired by Runner », GitHub manquait de Mac : relancer le job, le code n’est pas en cause.
 on:
   push:
     branches: [main, "claude/**"]
