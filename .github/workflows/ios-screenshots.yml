@@ -24,7 +24,7 @@ jobs:
           - { name: petit, device: iPhone 17e, look: light, args: "", only: "test01Onboarding test02Today test03Baby test05Agenda test07Tools" }
           - { name: grand-texte, device: iPhone 17 Pro Max, look: light, args: "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL", only: "test01Onboarding test02Today test05Agenda test06Journal test07Tools" }
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with: { persist-credentials: false }
       - id: setup
         uses: ./.github/actions/setup
@@ -43,7 +43,7 @@ jobs:
           xcodebuild test -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$U" -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- $SEL -parallel-testing-enabled NO -resultBundlePath build/shots.xcresult > build/logs/shots.log 2>&1 || { grep -E "error:|failed" build/logs/shots.log | sort -u | head -40; FAIL=1; }
           [ -d build/shots.xcresult ] && PRINT=1 Tools/ci/shots.sh build/shots.xcresult build/shots
           exit ${FAIL:-0}
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
           name: captures-${{ matrix.name }}-${{ github.run_number }}

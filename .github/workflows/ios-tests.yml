@@ -17,7 +17,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with: { persist-credentials: false }
       - id: setup
         uses: ./.github/actions/setup
@@ -42,7 +42,7 @@ jobs:
             xcrun xcresulttool get test-results summary --path build/$r.xcresult > build/logs/$r-resume.json
             python3 -c "import json,sys;d=json.load(open('build/logs/$r-resume.json'));print('### $r :',d['result'],'—',d['passedTests'],'réussis,',d['failedTests'],'échoués,',d['skippedTests'],'ignorés')" | tee -a "$GITHUB_STEP_SUMMARY"
           done
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
           name: tests-${{ github.run_number }}

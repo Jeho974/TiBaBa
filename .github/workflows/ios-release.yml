@@ -15,7 +15,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with: { persist-credentials: false }
       - uses: ./.github/actions/setup
       - name: Vérifier la version
@@ -36,9 +36,9 @@ jobs:
           test -f build/ipa/Payload/TiBaBa.app/PlugIns/TiBaBaWidgets.appex/Info.plist
           test -f build/ipa/Payload/TiBaBa.app/PrivacyInfo.xcprivacy
           lipo -archs build/ipa/Payload/TiBaBa.app/TiBaBa
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with: { name: livraison, path: dist, retention-days: 30 }
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with: { name: journaux-archive, path: build/logs, retention-days: 14 }
 
@@ -50,9 +50,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with: { persist-credentials: false }
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with: { name: livraison, path: dist }
       - name: Créer ou compléter la release
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -63,7 +63,8 @@ jobs:
           gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 && gh release upload "$GITHUB_REF_NAME" dist/* --clobber || gh release create "$GITHUB_REF_NAME" dist/* --title "TiBaBa $V" --notes-file notes.md --verify-tag
 
   # Signature : ignorée tant que la variable SIGNING_ENABLED n'est pas activée.
-  # Les secrets vivent dans l'environnement protégé « signature-ios ». L'IPA signé reste un artefact privé du run, jamais une release publique.
+  # Les secrets vivent dans l'environnement protégé « signature-ios ». Les artefacts d'un dépôt public sont téléchargeables par tout compte GitHub, et un IPA signé contient les identifiants des appareils :
+  # il est donc chiffré avec IOS_IPA_PASSPHRASE avant dépôt, et jamais publié dans une release.
   signed:
     name: IPA signé
     needs: archive
@@ -72,7 +73,7 @@ jobs:
     timeout-minutes: 45
     environment: signature-ios
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with: { persist-credentials: false }
       - uses: ./.github/actions/setup
       - name: Signer et exporter
@@ -82,9 +83,10 @@ jobs:
           PROFILE_APP: ${{ secrets.IOS_PROFILE_APP }}
           PROFILE_WIDGETS: ${{ secrets.IOS_PROFILE_WIDGETS }}
           TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          PASSPHRASE: ${{ secrets.IOS_IPA_PASSPHRASE }}
         run: |
           set -euo pipefail
-          for v in P12 P12_PASSWORD PROFILE_APP PROFILE_WIDGETS TEAM; do [ -n "${!v}" ] || { echo "Secret manquant : $v"; exit 1; }; done
+          for v in P12 P12_PASSWORD PROFILE_APP PROFILE_WIDGETS TEAM PASSPHRASE; do [ -n "${!v}" ] || { echo "Secret manquant : $v"; exit 1; }; done
           K="$RUNNER_TEMP/s.keychain-db"; KP=$(uuidgen); security create-keychain -p "$KP" "$K"; security set-keychain-settings -lut 3600 "$K"; security unlock-keychain -p "$KP" "$K"
           echo "$P12" | base64 -d > "$RUNNER_TEMP/c.p12"; security import "$RUNNER_TEMP/c.p12" -k "$K" -P "$P12_PASSWORD" -T /usr/bin/codesign; rm "$RUNNER_TEMP/c.p12"
           security set-key-partition-list -S apple-tool:,apple: -s -k "$KP" "$K" > /dev/null; security list-keychains -d user -s "$K" login.keychain-db
@@ -101,9 +103,10 @@ jobs:
           P
           xcodegen generate
           xcodebuild archive -project TiBaBa.xcodeproj -scheme TiBaBa -configuration Release -destination "generic/platform=iOS" -archivePath build/S.xcarchive CODE_SIGN_IDENTITY="Apple Distribution" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" | grep -E "error:|ARCHIVE"
-          xcodebuild -exportArchive -archivePath build/S.xcarchive -exportOptionsPlist build-export.plist -exportPath dist | grep -E "error:|EXPORT"
-      - uses: actions/upload-artifact@v6
-        with: { name: ipa-signe, path: "dist/*.ipa", retention-days: 7 }
+          xcodebuild -exportArchive -archivePath build/S.xcarchive -exportOptionsPlist build-export.plist -exportPath signed | grep -E "error:|EXPORT"
+          mkdir -p dist; openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in signed/*.ipa -out dist/TiBaBa-signe.ipa.enc -pass env:PASSPHRASE; rm -rf signed
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with: { name: ipa-signe-chiffre, path: "dist/*.enc", retention-days: 7 }
       - name: Nettoyer
         if: always()
         run: security delete-keychain "$RUNNER_TEMP/s.keychain-db" || true; rm -rf "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
