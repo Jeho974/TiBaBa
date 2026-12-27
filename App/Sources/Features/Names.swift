@@ -18,7 +18,8 @@ struct NamesView: View {
     private var origins: [String] { Array(Set(Library.names.map(\.origin))).sorted { $0.localizedStandardCompare($1) == .orderedAscending } }
     private var results: [BabyName] {
         (search.isEmpty ? Library.names : Library.searchNames(search)).filter { n in
-            (origin == nil || n.origin == origin) && (switch scope { case .all, .hearts: true; case .girls: n.sex == .f; case .boys: n.sex == .m; case .mixed: n.sex == .x })
+            let match: Bool = switch scope { case .all, .hearts: true; case .girls: n.sex == .f; case .boys: n.sex == .m; case .mixed: n.sex == .x }
+            return match && (origin == nil || n.origin == origin)
         }
     }
     var body: some View {
