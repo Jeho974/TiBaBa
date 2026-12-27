@@ -59,7 +59,7 @@ private struct MoodBar: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Comment vous sentez-vous ?").font(.display(.title2)).ink()
-            HStack(alignment: .top, spacing: 6) { ForEach(1..<6) { i in Button { pick(i) } label: { VStack(spacing: 7) { MoodFace(value: i).frame(maxWidth: 50); Text(MoodFace.names[i - 1]).font(.caption2.weight(.medium)).inkSoft().lineLimit(1).minimumScaleFactor(0.7) }.frame(maxWidth: .infinity) }.buttonStyle(PressStyle()).accessibilityLabel(MoodFace.names[i - 1]).accessibilityIdentifier("mood\(i)") } }
+            HStack(alignment: .top, spacing: 6) { ForEach(1..<6) { i in Button { pick(i) } label: { VStack(spacing: 7) { MoodFace(value: i).frame(maxWidth: 50); Text(MoodFace.names[i - 1]).font(.caption2.weight(.medium)).inkSoft().lineLimit(1).minimumScaleFactor(0.7).dynamicTypeSize(...DynamicTypeSize.xLarge) }.frame(maxWidth: .infinity) }.buttonStyle(PressStyle()).accessibilityLabel(MoodFace.names[i - 1]).accessibilityIdentifier("mood\(i)") } }
         }.padding(.vertical, 6)
     }
 }

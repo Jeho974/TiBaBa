@@ -96,12 +96,13 @@ struct ToolsView: View {
     }
     private func ratio(_ k: ChecklistKind) -> (done: Int, all: Int) { let l = items.filter { $0.list == k.rawValue }; return (l.filter(\.done).count, l.count) }
     private func progressText(_ k: ChecklistKind) -> String { let r = ratio(k); return r.all == 0 ? "À commencer" : "\(r.done) sur \(r.all)" }
+    @ScaledMetric(relativeTo: .footnote) private var dialWidth = 112.0
     private func dial(_ k: ChecklistKind, _ art: String) -> some View {
         let r = ratio(k), f = r.all == 0 ? 0 : Double(r.done) / Double(r.all)
         return NavigationLink(value: ToolRoute.checklist(k)) {
             VStack(spacing: 8) {
                 ZStack { Circle().stroke(Tint.line, lineWidth: 5); Circle().trim(from: 0, to: f).stroke(Tint.rose, style: .init(lineWidth: 5, lineCap: .round)).rotationEffect(.degrees(-90)); Image(art).resizable().scaledToFit().padding(15) }.frame(width: 108, height: 108).padding(3)
-                Text(k.title).font(.footnote.weight(.semibold)).ink().multilineTextAlignment(.center).lineLimit(2, reservesSpace: true).frame(width: 112)
+                Text(k.title).font(.footnote.weight(.semibold)).ink().multilineTextAlignment(.center).lineLimit(2, reservesSpace: true).frame(width: min(dialWidth, 190))
                 Text("\(r.done) sur \(r.all)").font(.caption).inkSoft()
             }
         }.buttonStyle(PressStyle()).accessibilityElement(children: .combine).accessibilityIdentifier(k.rawValue)

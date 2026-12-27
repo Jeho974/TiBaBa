@@ -80,7 +80,7 @@ struct AgendaView: View {
                     VStack(spacing: 2) {
                         Text(["LUN", "MAR", "MER", "JEU", "VEN", "SAM", "DIM"][i]).font(.caption2.weight(.semibold)).foregroundStyle(d == model.today ? .white.opacity(0.9) : Tint.inkSoft)
                         Text("\(d.components.day)").font(.system(.title2, design: .serif, weight: .medium)).foregroundStyle(d == model.today ? .white : Tint.ink)
-                    }.frame(width: 54, height: 62).background(d == model.today ? Tint.roseFill : .clear, in: .rect(cornerRadius: 18, style: .continuous)).accessibilityElement(children: .ignore).accessibilityLabel(d.formatted(.full))
+                    }.frame(width: 54, height: 62).background(d == model.today ? Tint.roseFill : .clear, in: .rect(cornerRadius: 18, style: .continuous)).dynamicTypeSize(...DynamicTypeSize.xLarge).accessibilityElement(children: .ignore).accessibilityLabel(d.formatted(.full))
                     VStack(spacing: 8) {
                         if list.isEmpty { Button { editor = .new(d.date(hour: 9), nil) } label: { Text("Libre").font(.subheadline).inkSoft().frame(maxWidth: .infinity, minHeight: 60, alignment: .leading) }.buttonStyle(PressStyle()).accessibilityLabel("Ajouter un rendez-vous le \(d.formatted(.dayMonth))") }
                         ForEach(list) { a in AppointmentRow(item: a) { editor = .edit(a) } }
@@ -133,7 +133,7 @@ private struct MonthGrid: View {
                 ForEach(0..<rows, id: \.self) { r in
                     GridRow {
                         let w = pregnancy.status(on: start + r * 7)
-                        Text((0...301).contains(w.elapsed) ? "\(w.weeks)" : "").font(.caption.weight(.semibold)).foregroundStyle(Tint.mauve).frame(width: 30, height: 30).background((0...301).contains(w.elapsed) ? Tint.lilac : .clear, in: .circle).accessibilityHidden(true)
+                        Text((0...301).contains(w.elapsed) ? "\(w.weeks)" : "").font(.caption.weight(.semibold)).foregroundStyle(Tint.mauve).frame(width: 30, height: 30).background((0...301).contains(w.elapsed) ? Tint.lilac : .clear, in: .circle).dynamicTypeSize(...DynamicTypeSize.xLarge).accessibilityHidden(true)
                         ForEach(0..<7, id: \.self) { i in cell(start + r * 7 + i, inMonth: (start + r * 7 + i).components.month == c.month, marks: marks) }
                     }
                 }

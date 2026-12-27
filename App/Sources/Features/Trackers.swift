@@ -33,7 +33,7 @@ struct KicksView: View {
                         VStack(spacing: 0) {
                             Image("tool-pieds").resizable().scaledToFit().frame(height: 70)
                             Text("\(live?.times.count ?? 0)").font(.system(size: 70, weight: .medium, design: .serif)).contentTransition(.numericText()).foregroundStyle(.white)
-                            Text(live == nil ? "Toucher au premier coup" : "Toucher à chaque coup").font(.footnote.weight(.semibold)).multilineTextAlignment(.center).frame(width: 150).foregroundStyle(.white)
+                            Text(live == nil ? "Toucher au premier coup" : "Toucher à chaque coup").font(.footnote.weight(.semibold)).multilineTextAlignment(.center).frame(width: 150).dynamicTypeSize(...DynamicTypeSize.xxLarge).foregroundStyle(.white)
                         }.shadow(color: Color(hex: 0x6E2A48).opacity(0.55), radius: 5)
                     }.frame(width: 250, height: 250).padding(.vertical, 34).phaseAnimator([1.0, 1.05, 1.0], trigger: pulse) { v, s in v.scaleEffect(s) } animation: { _ in .spring(duration: 0.22, bounce: 0.5) }
                 }.buttonStyle(PressStyle()).sensoryFeedback(.impact(weight: .medium), trigger: pulse).accessibilityLabel("Compter un mouvement").accessibilityValue("\(live?.times.count ?? 0)").accessibilityIdentifier("kick")
@@ -51,8 +51,7 @@ struct KicksView: View {
                             let k = KickSummary(times: s.times, start: s.start, end: s.end)
                             HStack(spacing: 14) {
                                 Text("\(k.count)").font(.system(.title, design: .serif, weight: .medium)).foregroundStyle(Tint.rose).frame(minWidth: 40)
-                                VStack(alignment: .leading, spacing: 6) { Text("\(s.start.day.formatted(.dayMonth)) à \(s.start.timeText)").font(.subheadline.weight(.semibold)).ink(); KickLine(session: s) }
-                                Text(Format.duration(k.duration)).font(.caption).inkSoft()
+                                VStack(alignment: .leading, spacing: 6) { Text("\(s.start.day.formatted(.dayMonth)) à \(s.start.timeText)").font(.subheadline.weight(.semibold)).ink(); KickLine(session: s); Text(Format.duration(k.duration)).font(.caption).inkSoft() }.frame(maxWidth: .infinity, alignment: .leading)
                                 Button { removing = s } label: { Image(systemName: "trash").imageScale(.small).inkSoft().frame(width: 44, height: 44) }.accessibilityLabel("Supprimer la séance")
                             }.padding(.vertical, 4)
                         }

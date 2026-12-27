@@ -41,7 +41,7 @@ struct JournalEditor: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
-                    HStack(alignment: .top, spacing: 6) { ForEach(1..<6) { i in Button { withAnimation(.bouncy) { mood = mood == i ? nil : i } } label: { VStack(spacing: 6) { MoodFace(value: i, selected: mood == nil || mood == i).scaleEffect(mood == i ? 1.12 : 1); Text(MoodFace.names[i - 1]).font(.caption2.weight(mood == i ? .bold : .regular)).ink().lineLimit(1).minimumScaleFactor(0.7) }.frame(maxWidth: .infinity) }.buttonStyle(PressStyle()).accessibilityLabel(MoodFace.names[i - 1]).accessibilityAddTraits(mood == i ? .isSelected : []) } }.sensoryFeedback(.selection, trigger: mood)
+                    HStack(alignment: .top, spacing: 6) { ForEach(1..<6) { i in Button { withAnimation(.bouncy) { mood = mood == i ? nil : i } } label: { VStack(spacing: 6) { MoodFace(value: i, selected: mood == nil || mood == i).scaleEffect(mood == i ? 1.12 : 1); Text(MoodFace.names[i - 1]).font(.caption2.weight(mood == i ? .bold : .regular)).ink().lineLimit(1).minimumScaleFactor(0.7).dynamicTypeSize(...DynamicTypeSize.xLarge) }.frame(maxWidth: .infinity) }.buttonStyle(PressStyle()).accessibilityLabel(MoodFace.names[i - 1]).accessibilityAddTraits(mood == i ? .isSelected : []) } }.sensoryFeedback(.selection, trigger: mood)
                     VStack(alignment: .leading, spacing: 10) {
                         TextField("Racontez votre journée…", text: $note, axis: .vertical).font(.system(.title3, design: .serif)).lineSpacing(6).lineLimit(4...14).accessibilityIdentifier("entryNote")
                         Divider()
