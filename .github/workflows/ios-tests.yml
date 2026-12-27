@@ -32,10 +32,11 @@ jobs:
           set -o pipefail
           xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData -only-testing:TiBaBaTests -resultBundlePath build/unit.xcresult 2>&1 | tee build/logs/unit.log | grep -E "Test Case.*(passed|failed)|error:|Executed|\*\*"
       - name: Parcours d’interface
+        timeout-minutes: 32 # avant la limite du job, pour garder le rapport
         if: always() && steps.compile.outcome == 'success'
         run: |
           set -o pipefail
-          xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData -only-testing:TiBaBaUITests/FlowTests -parallel-testing-enabled NO -resultBundlePath build/ui.xcresult 2>&1 | tee build/logs/ui.log | grep -E "Test Case.*(passed|failed)|error:|Executed|AUDIT|measured|\*\*"
+          xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData -only-testing:TiBaBaUITests/FlowTests -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 420 -resultBundlePath build/ui.xcresult 2>&1 | tee build/logs/ui.log | grep -E "Test Case.*(passed|failed)|error:|Executed|AUDIT|measured|\*\*"
       - name: Rapport
         if: always()
         run: |
