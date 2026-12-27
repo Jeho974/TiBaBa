@@ -1,0 +1,81 @@
+import XCTest
+
+/// Parcours réels, sur une base vierge en mémoire ou sur les données fictives.
+@MainActor final class FlowTests: XCTestCase {
+    override func setUp() async throws { continueAfterFailure = false }
+    private func launch(_ args: [String]) -> XCUIApplication { let a = XCUIApplication(); a.launchArguments = args + ["-uitest"]; a.launch(); return a }
+    private func demo(_ open: String? = nil) -> XCUIApplication { launch(["-demo"] + (open.map { ["-open", $0] } ?? [])) }
+    private func any(_ a: XCUIApplication, _ id: String) -> XCUIElement { a.descendants(matching: .any).matching(identifier: id).firstMatch }
+
+    func testOnboardingToDashboard() {
+        let a = launch([])
+        XCTAssertTrue(a.buttons["start"].waitForExistence(timeout: 20)); a.buttons["start"].tap()
+        XCTAssertTrue(a.buttons["next1"].waitForExistence(timeout: 5)); a.buttons["Échographie"].tap(); a.buttons["next1"].tap()
+        XCTAssertTrue(a.staticTexts["12 semaines d’aménorrhée et 0 jours"].waitForExistence(timeout: 5)); a.buttons["next2"].tap()
+        let mom = a.textFields["mom"]; XCTAssertTrue(mom.waitForExistence(timeout: 5)); mom.tap(); mom.typeText("Camille"); a.buttons["next3"].tap()
+        XCTAssertTrue(a.buttons["finish"].waitForExistence(timeout: 5)); a.buttons["finish"].tap()
+        XCTAssertTrue(any(a, "weekLink").waitForExistence(timeout: 10)); XCTAssertTrue(a.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Camille'")).firstMatch.exists)
+    }
+    func testEveryTabOpens() {
+        let a = demo(); XCTAssertTrue(any(a, "weekLink").waitForExistence(timeout: 20))
+        for (tab, id) in [("Agenda", "agendaMode"), ("Bébé", "weekDial"), ("Journal", "journalMode"), ("Outils", "warnings"), ("Aujourd’hui", "weekLink")] { a.tabBars.buttons[tab].tap(); XCTAssertTrue(any(a, id).waitForExistence(timeout: 8), tab) }
+    }
+    func testWeekGuideMovesForward() {
+        let a = demo("semaine/21"); let next = any(a, "nextWeek"); XCTAssertTrue(next.waitForExistence(timeout: 20))
+        for _ in 0..<12 where !next.isHittable { a.swipeUp() }
+        next.tap(); XCTAssertTrue(a.staticTexts.matching(NSPredicate(format: "label CONTAINS '22'")).firstMatch.waitForExistence(timeout: 5))
+    }
+    func testCreateAppointment() {
+        let a = demo("agenda"); let add = a.buttons["addAppointment"]; XCTAssertTrue(add.waitForExistence(timeout: 20)); add.tap()
+        let t = any(a, "apptTitle"); XCTAssertTrue(t.waitForExistence(timeout: 5)); XCTAssertFalse(a.buttons["saveAppointment"].isEnabled)
+        t.tap(); t.typeText("Visite essai"); a.buttons["saveAppointment"].tap()
+        let row = a.staticTexts["Visite essai"]; for _ in 0..<4 where !row.exists { a.swipeUp() }; XCTAssertTrue(row.waitForExistence(timeout: 5))
+    }
+    func testWriteJournalPageAndRejectBadWeight() {
+        let a = demo("journal"); let add = a.buttons["addEntry"]; XCTAssertTrue(add.waitForExistence(timeout: 20)); add.tap()
+        let n = any(a, "entryNote"); XCTAssertTrue(n.waitForExistence(timeout: 5)); n.tap(); n.typeText("Page essai")
+        a.swipeUp(); let w = a.textFields["entryWeight"]; XCTAssertTrue(w.waitForExistence(timeout: 5)); w.tap(); w.typeText("5")
+        XCTAssertTrue(any(a, "entryError").waitForExistence(timeout: 5)); XCTAssertFalse(a.buttons["saveEntry"].isEnabled)
+        w.typeText("5"); a.buttons["saveEntry"].tap()
+        XCTAssertTrue(a.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Page essai'")).firstMatch.waitForExistence(timeout: 8))
+    }
+    func testKickCounter() {
+        let a = demo("mouvements"); let k = a.buttons["kick"]; XCTAssertTrue(k.waitForExistence(timeout: 20)); for _ in 0..<3 { k.tap() }
+        XCTAssertEqual(k.value as? String, "3"); a.buttons["Annuler le dernier"].tap(); XCTAssertEqual(k.value as? String, "2"); a.buttons["kickEnd"].tap(); XCTAssertEqual(k.value as? String, "0")
+    }
+    func testContractionTimer() {
+        let a = demo("contractions"); let b = a.buttons["contraction"]; XCTAssertTrue(b.waitForExistence(timeout: 20)); let before = a.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Supprimer la contraction'")).count
+        b.tap(); XCTAssertEqual(b.label, "Elle est passée"); sleep(2); b.tap(); XCTAssertEqual(b.label, "La contraction commence")
+        XCTAssertEqual(a.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Supprimer la contraction'")).count, before + 1)
+    }
+    func testChecklistAddsAnItem() {
+        let a = demo("valise"); let f = any(a, "newItem"); XCTAssertTrue(f.waitForExistence(timeout: 20)); f.tap(); f.typeText("Brumisateur essai\n")
+        let t = a.staticTexts["Brumisateur essai"]; a.swipeDown(); for _ in 0..<8 where !t.exists { a.swipeUp() }; XCTAssertTrue(t.exists)
+    }
+    func testFavoriteName() {
+        let a = demo("prenoms"); let h = a.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'fav-'")).firstMatch; XCTAssertTrue(h.waitForExistence(timeout: 20)); let before = h.label; h.tap(); XCTAssertNotEqual(h.label, before)
+    }
+    func testNutritionSearch() {
+        let a = demo("alimentation"); let s = a.searchFields.firstMatch; XCTAssertTrue(s.waitForExistence(timeout: 20)); s.tap(); s.typeText("sushi")
+        XCTAssertTrue(a.staticTexts["Résultats"].waitForExistence(timeout: 5)); XCTAssertTrue(a.staticTexts["Éviter"].exists)
+    }
+    func testEraseEverythingReturnsToWelcome() {
+        let a = demo(); XCTAssertTrue(a.buttons["settings"].waitForExistence(timeout: 20)); a.buttons["settings"].tap()
+        let e = a.buttons["eraseAll"]; for _ in 0..<8 where !(e.exists && e.isHittable) { a.swipeUp() }; e.tap(); a.buttons["Tout effacer"].firstMatch.tap()
+        XCTAssertTrue(a.buttons["start"].waitForExistence(timeout: 10))
+    }
+    func testAccessibilityAudit() throws {
+        for s in ["aujourdhui", "agenda", "outils", "alimentation"] {
+            let a = demo(s); XCTAssertTrue(a.tabBars.firstMatch.waitForExistence(timeout: 20)); sleep(2)
+            try a.performAccessibilityAudit(for: [.sufficientElementDescription, .trait, .hitRegion]) { i in
+                // Les barres système (recherche, onglets) ne dépendent pas de l’app.
+                guard let e = i.element else { return true }; print("AUDIT \(s) | \(i.compactDescription) | \(e.elementType.rawValue) | \(e.label) | \(e.frame)")
+                return e.elementType == .searchField || e.frame.minY > a.frame.height - 100
+            }
+        }
+    }
+    func testLargestTextKeepsMainActions() {
+        let a = launch(["-demo", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]); XCTAssertTrue(any(a, "weekLink").waitForExistence(timeout: 20)); a.tabBars.buttons["Outils"].tap(); XCTAssertTrue(any(a, "warnings").waitForExistence(timeout: 5)); XCTAssertTrue(any(a, "warnings").isHittable)
+    }
+    func testLaunchTime() { measure(metrics: [XCTApplicationLaunchMetric()], options: { let o = XCTMeasureOptions(); o.iterationCount = 3; return o }()) { let a = XCUIApplication(); a.launchArguments = ["-demo", "-uitest"]; a.launch() } }
+}

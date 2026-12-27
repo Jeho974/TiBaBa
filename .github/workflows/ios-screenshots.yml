@@ -1,0 +1,53 @@
+name: iOS Screenshots
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["App/**", "Shared/**", "UITests/ScreenshotTests.swift", "Tools/ci/**", ".github/workflows/ios-screenshots.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shots-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shots:
+    name: ${{ matrix.name }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - { name: clair, device: iPhone 17 Pro, look: light, args: "", only: "" }
+          - { name: sombre, device: iPhone 17 Pro, look: dark, args: "", only: "" }
+          - { name: petit, device: iPhone 17e, look: light, args: "", only: "test01Onboarding test02Today test03Baby test05Agenda test07Tools" }
+          - { name: grand-texte, device: iPhone 17 Pro Max, look: light, args: "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL", only: "test01Onboarding test02Today test05Agenda test06Journal test07Tools" }
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false }
+      - id: setup
+        uses: ./.github/actions/setup
+        with: { device: "${{ matrix.device }}" }
+      - name: Photographier
+        env:
+          TEST_RUNNER_SHOT_ARGS: ${{ matrix.args }}
+          ONLY: ${{ matrix.only }}
+          U: ${{ steps.setup.outputs.udid }}
+          LOOK: ${{ matrix.look }}
+        run: |
+          mkdir -p build/logs
+          xcrun simctl bootstatus "$U" -b > /dev/null; xcrun simctl ui "$U" appearance "$LOOK"
+          xcrun simctl status_bar "$U" override --time 09:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          SEL="-only-testing:TiBaBaUITests/ScreenshotTests"; if [ -n "$ONLY" ]; then SEL=""; for t in $ONLY; do SEL="$SEL -only-testing:TiBaBaUITests/ScreenshotTests/$t"; done; fi
+          xcodebuild test -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$U" -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- $SEL -parallel-testing-enabled NO -resultBundlePath build/shots.xcresult > build/logs/shots.log 2>&1 || { grep -E "error:|failed" build/logs/shots.log | sort -u | head -40; FAIL=1; }
+          [ -d build/shots.xcresult ] && PRINT=1 Tools/ci/shots.sh build/shots.xcresult build/shots
+          exit ${FAIL:-0}
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: captures-${{ matrix.name }}-${{ github.run_number }}
+          path: |
+            build/shots
+            build/logs
+          retention-days: 30
