@@ -16,6 +16,8 @@
 Face ID, Santé, Calendrier, appareil photo, réception des notifications, activité en direct et Dynamic Island, Siri, widgets sur l’écran d’accueil, fluidité de la 3D. L’app cible iOS 18, mais seul iOS 26.5 a été essayé.
 
 ## Reste à faire
+- **Publier la release** : le tag `v1.0.0` n’est pas encore posé, car la session de développement ne pouvait pousser que sur sa branche. Sur GitHub, *Releases*, *Draft a new release*, créer le tag `v1.0.0` sur la branche `claude/gracious-volta-rpkpwy`, puis publier : `ios-release.yml` y ajoute l’archive et l’IPA.
+- Fusionner la branche dans `main`, qui ne contient que le premier commit.
 - **Relecture par un professionnel de santé** avant toute diffusion publique.
 - Relire en entier les pages d’Ameli, de la HAS et de Service-Public : elles n’étaient pas accessibles pendant le développement, seuls des extraits de recherche l’étaient (voir `SOURCES.md`).
 - Signature et installation (voir README). La voie GitHub Actions signée n’a jamais été exécutée.
