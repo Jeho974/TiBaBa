@@ -8,7 +8,7 @@ import TiBaBaCore
         let size = CGSize(width: 595, height: 842), box = CGRect(origin: .zero, size: size)
         let url = URL.temporaryDirectory.appending(path: "Album-TiBaBa.pdf"), preg = profile.pregnancy
         let data = UIGraphicsPDFRenderer(bounds: box).pdfData { ctx in MainActor.assumeIsolated {
-            func draw<V: View>(_ v: V) {
+            @MainActor func draw<V: View>(_ v: V) {
                 ctx.beginPage()
                 let r = ImageRenderer(content: v.frame(width: size.width, height: size.height).environment(\.colorScheme, .light)); r.proposedSize = .init(size)
                 r.render { _, render in ctx.cgContext.saveGState(); ctx.cgContext.translateBy(x: 0, y: size.height); ctx.cgContext.scaleBy(x: 1, y: -1); render(ctx.cgContext); ctx.cgContext.restoreGState() }
