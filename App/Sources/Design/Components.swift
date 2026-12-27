@@ -59,7 +59,7 @@ struct SectionTitle: View {
         HStack(alignment: .firstTextBaseline) {
             Text(text).font(.display(.title2)).ink().accessibilityAddTraits(.isHeader)
             Spacer()
-            if let action { Button(action.0, action: action.1).font(.subheadline.weight(.semibold)).foregroundStyle(Tint.rose).frame(minHeight: 44) }
+            if let action { Button(action: action.1) { Text(action.0).font(.subheadline.weight(.semibold)).foregroundStyle(Tint.rose).frame(minWidth: 44, minHeight: 44, alignment: .trailing).contentShape(.rect) } }
         }
     }
 }

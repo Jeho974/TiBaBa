@@ -65,7 +65,8 @@ import XCTest
         XCTAssertTrue(a.buttons["start"].waitForExistence(timeout: 10))
     }
     func testAccessibilityAudit() throws {
-        for s in ["aujourdhui", "agenda", "outils", "alimentation"] {
+        continueAfterFailure = true
+        for s in ["aujourdhui", "agenda", "outils", "alimentation", "journal", "contractions", "mouvements", "prenoms", "valise", "conges"] {
             let a = demo(s); XCTAssertTrue(a.tabBars.firstMatch.waitForExistence(timeout: 20)); sleep(2)
             try a.performAccessibilityAudit(for: [.sufficientElementDescription, .trait, .hitRegion]) { i in
                 // Les barres système (recherche, onglets) ne dépendent pas de l’app.

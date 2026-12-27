@@ -11,10 +11,10 @@ Définies dans `Shared/Palette.swift`, chacune avec sa version sombre.
 | paper | FBF4EF | 1A1118 | Fond |
 | surface | FFFFFF | 281B25 | Éléments posés sur le fond |
 | ink / inkSoft | 3E2338 / 755A6C | FBEFEF / C9AEBE | Textes |
-| rose, blush | A8476A, F6DCDA | F2A3BC, 4A2A3A | Actions, bébé |
-| mauve, lilac | 7A5796, E9DDF1 | CDB0E6, 3A2B47 | Vous, deuxième parent |
-| clay, sand | 9A5A3C, EEDFD0 | E9B08F, 3B2D2B | Conseils, démarches |
-| sage | 4E7358 | A6D0AF | Fait, conseillé |
+| rose, blush | 9E4063, F6DCDA | F2A3BC, 4A2A3A | Actions, bébé |
+| mauve, lilac | 745190, E9DDF1 | CDB0E6, 3A2B47 | Vous, deuxième parent |
+| clay, sand | 8C5035, EEDFD0 | E9B08F, 3B2D2B | Conseils, démarches |
+| sage | 476B51 | A6D0AF | Fait, conseillé |
 | alert | B3261E | FF9C92 | Urgence, réservé à cet usage |
 
 Tout couple texte et fond atteint 4,5:1. `testTextContrast` le vérifie dans les deux modes.

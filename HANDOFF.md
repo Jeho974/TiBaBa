@@ -1,0 +1,27 @@
+# Reprendre le travail
+
+À lire avec `CLAUDE.md` (règles et commandes) et `PROGRESS.md` (état réel).
+
+## En cinq minutes
+1. Lire `ARCHITECTURE.md` pour la carte du code.
+2. Lancer `swift test --package-path Packages/TiBaBaCore` : aucun Mac n’est nécessaire.
+3. Sans Mac, vérifier la syntaxe de l’app avec `swiftc -frontend -parse` sur les fichiers de `App`, `Shared` et `Widgets`. Les erreurs de types n’apparaissent que dans `ios-ci.yml`.
+4. Pousser, puis lire les journaux de *iOS CI*, *iOS Tests* et *iOS Screenshots*.
+
+## Regarder les captures sans télécharger les artefacts
+Le journal de *iOS Screenshots* contient chaque image réduite : une ligne `@@IMG nom base64`. Il suffit de décoder ces lignes en JPEG. Les originaux sont dans les artefacts du workflow.
+
+## Pièges connus
+- Une classe `@Observable` et `@State` demandent une variable par ligne.
+- `ImageRenderer` doit rester sur le fil principal (`AlbumPDF.swift`).
+- Une nouvelle poussée annule les workflows en cours sur la branche. Ajouter `[skip ci]` pour un changement de documentation.
+- Dans un dépôt public, les artefacts sont téléchargeables par tout compte GitHub. N’y déposer aucun fichier signé en clair.
+- Les modèles 3D sont générés par `Tools/build_baby.py`. Les reflets RealityKit de type `sheen` donnaient une teinte verdâtre : ne pas les remettre.
+
+## Publier une version
+1. Mettre à jour `MARKETING_VERSION` dans `project.yml` et `CHANGELOG.md`.
+2. Vérifier que les trois workflows sont verts et regarder les captures.
+3. Pousser un tag `vX.Y.Z` : `ios-release.yml` crée l’archive et la release.
+
+## Suite possible
+Voir la section « Reste à faire » de `PROGRESS.md`.
