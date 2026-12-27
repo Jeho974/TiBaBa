@@ -3,7 +3,9 @@ import SwiftUI
 import TiBaBaCore
 
 struct NutritionView: View {
-    @State private var search = "", level: Food.Level?, open: String?
+    @State private var search = ""
+    @State private var level: Food.Level?
+    @State private var open: String?
     private var results: [Food] { (search.isEmpty ? Library.foods : Library.searchFoods(search)).filter { level == nil || $0.level == level } }
     private var groups: [(String, [Food])] { search.isEmpty ? Dictionary(grouping: results, by: \.group).sorted { $0.key.localizedStandardCompare($1.key) == .orderedAscending }.map { ($0.key, $0.value) } : [("Résultats", results)] }
     var body: some View {

@@ -7,8 +7,12 @@ struct NamesView: View {
     @Environment(\.modelContext) private var context
     @Environment(AppModel.self) private var model
     @Query(sort: \FavoriteName.addedAt) private var favorites: [FavoriteName]
-    @State private var search = "", scope: Scope = .all, origin: String?
-    @State private var adding = false, comparing = false, own = ""
+    @State private var search = ""
+    @State private var scope: Scope = .all
+    @State private var origin: String?
+    @State private var adding = false
+    @State private var comparing = false
+    @State private var own = ""
     @State private var card: BabyName?
 
     private var origins: [String] { Array(Set(Library.names.map(\.origin))).sorted { $0.localizedStandardCompare($1) == .orderedAscending } }

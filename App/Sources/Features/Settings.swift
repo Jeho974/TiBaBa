@@ -16,7 +16,11 @@ struct SettingsView: View {
     @AppStorage(Pref.weekly) private var weekly = true
     @AppStorage(Pref.calendar) private var calendar = false
     @AppStorage(Pref.health) private var health = false
-    @State private var importing = false, erase = false, restore: Backup?, error: String?, refused: String?
+    @State private var importing = false
+    @State private var erase = false
+    @State private var restore: Backup?
+    @State private var error: String?
+    @State private var refused: String?
 
     var body: some View {
         NavigationStack {
@@ -92,7 +96,8 @@ struct RedateView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(AppModel.self) private var model
-    @State private var draft = DatingDraft(), loaded = false
+    @State private var draft = DatingDraft()
+    @State private var loaded = false
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {

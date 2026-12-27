@@ -19,10 +19,20 @@ struct AppointmentEditor: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AppModel.self) private var model
     @AppStorage(Pref.reminders) private var reminders = false
-    @State private var title = "", date = Date.now, category = CareCategory.consultation, place = "", notes = "", reminder: Int? = 1440, stepID: String?
-    @State private var kept: [Attachment] = [], pending: [PendingFile] = []
+    @State private var title = ""
+    @State private var date = Date.now
+    @State private var category = CareCategory.consultation
+    @State private var place = ""
+    @State private var notes = ""
+    @State private var reminder: Int? = 1440
+    @State private var stepID: String?
+    @State private var kept: [Attachment] = []
+    @State private var pending: [PendingFile] = []
     @State private var photos: [PhotosPickerItem] = []
-    @State private var importing = false, confirm = false, preview: URL?, error: String?
+    @State private var importing = false
+    @State private var confirm = false
+    @State private var preview: URL?
+    @State private var error: String?
 
     private var existing: Appointment? { if case let .edit(a) = target { a } else { nil } }
 

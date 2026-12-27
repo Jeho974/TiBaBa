@@ -12,11 +12,27 @@ struct JournalEditor: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(AppModel.self) private var model
-    @State private var date = Date.now, mood: Int?, energy: Int?, fatigue: Int?, nausea: Int?, pain: Int?, symptoms: Set<String> = [], note = "", memory = false
-    @State private var weight = "", sys = "", dia = "", sleep: Double?
-    @State private var added: [(id: UUID, data: Data, kind: String)] = [], kept: [Photo] = []
+    @State private var date = Date.now
+    @State private var mood: Int?
+    @State private var energy: Int?
+    @State private var fatigue: Int?
+    @State private var nausea: Int?
+    @State private var pain: Int?
+    @State private var symptoms: Set<String> = []
+    @State private var note = ""
+    @State private var memory = false
+    @State private var weight = ""
+    @State private var sys = ""
+    @State private var dia = ""
+    @State private var sleep: Double?
+    @State private var added: [(id: UUID, data: Data, kind: String)] = []
+    @State private var kept: [Photo] = []
     @State private var picks: [PhotosPickerItem] = []
-    @State private var kind = "belly", camera = false, confirm = false, error: String?, loaded = false
+    @State private var kind = "belly"
+    @State private var camera = false
+    @State private var confirm = false
+    @State private var error: String?
+    @State private var loaded = false
 
     static let known = ["Mal de dos", "Jambes lourdes", "Crampes", "Brûlures d’estomac", "Constipation", "Maux de tête", "Essoufflement", "Insomnie", "Ballonnements", "Vertiges", "Gonflement", "Tiraillements", "Envies fréquentes d’uriner"]
     private var existing: JournalEntry? { if case let .edit(e) = target { e } else { nil } }
