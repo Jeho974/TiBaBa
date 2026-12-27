@@ -86,7 +86,7 @@ struct PrematureView: View {
                 Text("Naître avant 37 SA").font(.display(.largeTitle)).ink().accessibilityAddTraits(.isHeader)
                 Text("Une naissance est dite prématurée avant 37 semaines d’aménorrhée.").inkSoft()
                 VStack(alignment: .leading, spacing: 0) {
-                    stage("Avant 28 SA", "Très grande prématurité", 0..<28, s.weeks, Tint.mauve); stage("28 à 31 SA + 6 j", "Grande prématurité", 28..<32, s.weeks, Tint.rose); stage("32 à 36 SA + 6 j", "Prématurité moyenne à tardive", 32..<37, s.weeks, Tint.clay); stage("À partir de 37 SA", "Naissance à terme", 37..<60, s.weeks, Tint.sage)
+                    stage("Avant 28 SA", "Prématurité extrême", 0..<28, s.weeks, Tint.mauve); stage("28 à 31 SA + 6 j", "Grande prématurité", 28..<32, s.weeks, Tint.rose); stage("32 à 36 SA + 6 j", "Prématurité modérée, puis tardive dès 34 SA", 32..<37, s.weeks, Tint.clay); stage("À partir de 37 SA", "Naissance à terme", 37..<60, s.weeks, Tint.sage)
                 }
                 if let a = Library.articles.first(where: { $0.id == "premature" }) { ForEach(Array(a.paragraphs.enumerated()), id: \.offset) { _, p in Text(p).font(.system(.body, design: .serif)).ink().lineSpacing(7) }; SourceLink(id: a.ref) }
                 NavigationLink(value: ToolRoute.warnings) { Label("Voir les signes d’alerte", systemImage: "phone.fill") }.buttonStyle(MainButtonStyle(tint: Tint.alertFill))

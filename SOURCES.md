@@ -59,13 +59,16 @@ Les pages d’Ameli, de Service-Public et de la HAS n’étaient pas accessibles
 - Déclaration de naissance : 5 jours.
 - Caféine : 200 mg par jour au plus.
 
-## À confirmer
-Ces points viennent de connaissances générales et n’ont pas été recoupés sur une page officielle :
-- **Tailles et poids moyens** : courbes de type Hadlock (1991), arrondies. L’app les présente comme des moyennes.
-- **Seuils de prématurité** (28, 32 et 37 SA) : classification usuelle de l’OMS.
-- **Fièvre** : seuil de 38 °C.
-- **Phytostérols** : prudence pendant la grossesse.
-- **Développement semaine par semaine** : repères d’embryologie courants, variables d’une grossesse à l’autre.
+- Fièvre : avis médical au-dessus de 38 °C pendant la grossesse (Ameli, « Quand consulter et comment calmer la toux ? »).
+- Aliments enrichis en phytostérols : déconseillés sans avis médical (Anses, Manger Bouger).
+- Prématurité : avant 37 SA. Extrême avant 28 SA, grande de 28 à moins de 32 SA, modérée de 32 à moins de 34 SA, tardive de 34 à moins de 37 SA (HAS). L’OMS regroupe les deux dernières.
+
+## Croissance
+- **Poids** : équation de Hadlock et coll., *Radiology*, 1991 ([résumé](https://pubmed.ncbi.nlm.nih.gov/1887021/)) : ln(poids) = 0,578 + 0,332 × SA − 0,00354 × SA². De 35 g à 10 SA à 3 619 g à 40 SA, avec un écart-type de 12,7 %. Les valeurs de 41 et 42 SA sont des arrondis prudents.
+- **Taille** : ordres de grandeur usuels, non rattachés à une publication unique. Longueur tête-fesses jusqu’à 19 SA, tête-talons ensuite.
+
+## Moins solidement établi
+Le développement semaine par semaine s’appuie sur des repères d’embryologie courants. Les dates d’apparition d’un sens ou d’un mouvement varient selon les auteurs et les grossesses.
 
 ## Prénoms
 Les origines et significations suivent les étymologies généralement admises. Elles sont données à titre indicatif.
