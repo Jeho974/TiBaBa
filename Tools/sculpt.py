@@ -194,7 +194,7 @@ def tint(week,v):
     if week<10:
         g,I,H,hs=embryo_frame(week)
         for q in (-1,1):
-            e=H+np.array([q*.196,.292,-.060])*hs; d=np.linalg.norm(v-e,axis=1); m=1/(1+np.exp((d-.040*hs)/(.0045*hs))); mix((m*lerp(.86,.45,g))[:,None],(.20,.17,.24))
+            e=H+np.array([q*.196,.292,-.060])*hs; d=np.linalg.norm(v-e,axis=1); m=1/(1+np.exp((d-.040*hs)/(.011*hs))); mix((m*lerp(.86,.45,g))[:,None],(.20,.17,.24))
         return c
     q0=pose(week); R=rot('x',q0['tilt'])@rot('y',q0['turn']); L=lambda x,y,z: q0['head']+R@np.array([x,y,z]); B=q0['B']
     for q in (-1,1):
