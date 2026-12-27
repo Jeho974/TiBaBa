@@ -11,12 +11,12 @@
 | Parcours principaux et audit d’accessibilité sur dix écrans | 14 tests d’interface |
 | Écrans en clair, sombre, petit écran et grand texte | Captures relues une à une |
 | Archive et IPA non signés | `ios-release.yml` |
+| Release `v1.0.1` publiée | IPA et archive retéléchargés, empreintes conformes |
 
 ## Fait, mais à vérifier sur un iPhone réel
 Face ID, Santé, Calendrier, appareil photo, réception des notifications, activité en direct et Dynamic Island, Siri, widgets sur l’écran d’accueil, fluidité de la 3D. L’app cible iOS 18, mais seul iOS 26.5 a été essayé.
 
 ## Reste à faire
-- **Publier la release** : la session de développement ne peut pas pousser de tag. Sur GitHub, *Releases*, *Draft a new release*, créer le tag `v1.0.1` sur `main`, puis publier : `ios-release.yml` doit y ajouter l’archive et l’IPA. Cette dernière étape n’a pas encore été exécutée.
 - **Relecture par un professionnel de santé** avant toute diffusion publique.
 - Relire en entier les pages d’Ameli, de l’Anses, le calendrier vaccinal du ministère et la page « Chikungunya et grossesse » de l’ARS : ces sites refusent la lecture automatique (voir `SOURCES.md`).
 - Signature et installation (voir README). La voie GitHub Actions signée n’a jamais été exécutée.
