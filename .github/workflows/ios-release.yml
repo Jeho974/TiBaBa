@@ -1,8 +1,11 @@
 name: iOS Release
-# Se lance uniquement sur un tag de version ou à la main : jamais depuis une pull request.
+# Jamais depuis une pull request. Un tag de version publie la release.
+# Sur une branche, une modification de ce fichier ou de project.yml vérifie seulement que l'archive se construit.
 on:
   push:
     tags: ["v*.*.*"]
+    branches: [main, "claude/**"]
+    paths: [".github/workflows/ios-release.yml", "project.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -68,7 +71,7 @@ jobs:
   signed:
     name: IPA signé
     needs: archive
-    if: vars.SIGNING_ENABLED == 'true' && github.repository_owner == github.actor
+    if: (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && vars.SIGNING_ENABLED == 'true' && github.repository_owner == github.actor
     runs-on: macos-26
     timeout-minutes: 45
     environment: signature-ios
