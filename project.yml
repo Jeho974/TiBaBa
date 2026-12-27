@@ -1,0 +1,116 @@
+name: TiBaBa
+options:
+  bundleIdPrefix: fr.tibaba
+  deploymentTarget: { iOS: "18.0" }
+  developmentLanguage: fr
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    GENERATE_INFOPLIST_FILE: NO
+    SWIFT_EMIT_LOC_STRINGS: NO
+packages:
+  TiBaBaCore: { path: Packages/TiBaBaCore }
+targets:
+  TiBaBa:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+    dependencies:
+      - package: TiBaBaCore
+      - target: TiBaBaWidgets
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: TiBaBa
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: fr
+        CFBundleLocalizations: [fr]
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.healthcare-fitness
+        UILaunchScreen: { UIColorName: LaunchBackground, UIImageName: LaunchLogo }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSSupportsLiveActivities: true
+        CFBundleURLTypes: [{ CFBundleURLName: fr.tibaba.app, CFBundleURLSchemes: [tibaba] }]
+        NSFaceIDUsageDescription: "TiBaBa utilise Face ID pour protéger l’accès à votre journal et à vos données de grossesse."
+        NSCameraUsageDescription: "TiBaBa utilise l’appareil photo pour ajouter vos photos de ventre et d’échographie à votre journal."
+        NSPhotoLibraryAddUsageDescription: "TiBaBa peut enregistrer vos souvenirs dans votre photothèque."
+        NSCalendarsWriteOnlyAccessUsageDescription: "TiBaBa ajoute vos rendez-vous au calendrier Apple lorsque vous le demandez."
+        NSCalendarsFullAccessUsageDescription: "TiBaBa synchronise vos rendez-vous avec le calendrier Apple lorsque vous activez cette option."
+        NSHealthShareUsageDescription: "TiBaBa peut lire votre poids et votre tension dans l’app Santé pour remplir votre journal."
+        NSHealthUpdateUsageDescription: "TiBaBa peut enregistrer dans l’app Santé le poids et la tension saisis dans votre journal."
+    entitlements:
+      path: App/TiBaBa.entitlements
+      properties:
+        com.apple.security.application-groups: [group.fr.tibaba.app]
+        com.apple.developer.healthkit: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.tibaba.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+  TiBaBaWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widgets
+      - Shared
+    dependencies:
+      - package: TiBaBaCore
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: TiBaBa
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: fr
+        CFBundleLocalizations: [fr]
+        NSExtension: { NSExtensionPointIdentifier: com.apple.widgetkit-extension }
+    entitlements:
+      path: Widgets/TiBaBaWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.fr.tibaba.app]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.tibaba.app.widgets
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+  TiBaBaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: TiBaBa }, { package: TiBaBaCore }]
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: fr.tibaba.app.tests, GENERATE_INFOPLIST_FILE: YES }
+  TiBaBaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: TiBaBa }]
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: fr.tibaba.app.uitests, GENERATE_INFOPLIST_FILE: YES }
+schemes:
+  TiBaBa:
+    build: { targets: { TiBaBa: all, TiBaBaTests: [test], TiBaBaUITests: [test] } }
+    run: { config: Debug, language: fr, region: FR }
+    test:
+      config: Debug
+      language: fr
+      region: FR
+      gatherCoverageData: false
+      targets: [TiBaBaTests, TiBaBaUITests]
+    archive: { config: Release }

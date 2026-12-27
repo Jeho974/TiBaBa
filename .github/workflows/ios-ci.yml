@@ -1,0 +1,59 @@
+name: iOS CI
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths-ignore: ["**.md", "Tools/**"]
+  pull_request:
+    paths-ignore: ["**.md", "Tools/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  core:
+    name: Moteur (Linux)
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false }
+      - run: swift test --package-path Packages/TiBaBaCore
+  build:
+    name: Compilation et lancement
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false }
+      - id: setup
+        uses: ./.github/actions/setup
+      - name: Compiler
+        run: |
+          set -o pipefail
+          mkdir -p build/logs
+          xcodebuild build -project TiBaBa.xcodeproj -scheme TiBaBa -configuration Debug \
+            -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY=- 2>&1 | tee build/logs/build.log | grep -E "error:|warning: .*TiBaBa|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build/logs/build.log
+      - name: Installer et lancer
+        run: |
+          U="${{ steps.setup.outputs.udid }}"
+          xcrun simctl bootstatus "$U" -b
+          xcrun simctl install "$U" build/DerivedData/Build/Products/Debug-iphonesimulator/TiBaBa.app
+          xcrun simctl launch "$U" fr.tibaba.app -demo YES
+          sleep 12
+          mkdir -p build/shots
+          xcrun simctl io "$U" screenshot build/shots/lancement.png
+          xcrun simctl spawn "$U" launchctl list | grep fr.tibaba.app
+          xcrun simctl spawn "$U" log show --last 2m --predicate 'process == "TiBaBa"' --style compact > build/logs/app.log || true
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ci-${{ github.run_number }}
+          path: |
+            build/logs
+            build/shots
+          retention-days: 7
