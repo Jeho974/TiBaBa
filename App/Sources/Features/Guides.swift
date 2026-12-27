@@ -200,18 +200,18 @@ struct LeaveView: View {
                         Stepper(value: $shift.animation(.snappy), in: range) { VStack(alignment: .leading) { Text("Semaines déplacées").ink(); Text(shift == 0 ? "Aucune" : shift > 0 ? "\(Format.plural(shift, "semaine")) après la naissance" : "\(Format.plural(-shift, "semaine")) avant la naissance").font(.headline).foregroundStyle(Tint.rose) } }.padding(.vertical, 12)
                     }.padding(.horizontal, 18).surface()
                     Text("Calcul pour une salariée du secteur privé, \(pregnancy.babies > 1 ? "grossesse multiple" : "un bébé"). Reporter des semaines après la naissance demande l’accord de votre médecin ou sage-femme. Votre convention collective peut prévoir davantage.").font(.footnote).inkSoft()
-                    SourceLink(id: "maternite")
+                    SourceLink(id: "congemat")
                 }
                 VStack(alignment: .leading, spacing: 14) {
                     Text("Congé du deuxième parent").font(.display(.title)).ink().accessibilityAddTraits(.isHeader)
                     row("\(p.birthLeaveDays)", "jours ouvrables", "Congé de naissance, payé par l’employeur."); row("\(p.mandatoryDays)", "jours obligatoires", "À prendre juste après le congé de naissance."); row("\(p.optionalDays)", "jours au choix", "En une ou deux fois, d’au moins 5 jours chacune, avant le \(p.deadline.formatted()) si bébé naît à la date prévue.")
                     Text("Prévenez l’employeur au plus tard le \(p.notifyBy.formatted()), un mois avant la date prévue.").font(.subheadline.weight(.semibold)).foregroundStyle(Tint.mauve)
-                    SourceLink(id: "paternite")
+                    SourceLink(id: "congepat")
                 }.padding(22).frame(maxWidth: .infinity, alignment: .leading).background(Tint.lilac, in: .rect(cornerRadius: 32, style: .continuous))
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Congé supplémentaire de naissance").font(.display(.title)).ink().accessibilityAddTraits(.isHeader)
                     Text("Depuis le 1er juillet 2026, chaque parent peut prendre un ou deux mois de plus, ensemble ou à tour de rôle, après le congé maternité ou paternité.").ink().lineSpacing(4)
-                    Text("Il est indemnisé à 70 % du salaire net le premier mois, puis 60 % le second, dans la limite d’un plafond. Il se prend dans les neuf mois qui suivent la naissance, en prévenant l’employeur un mois avant.").ink().lineSpacing(4)
+                    Text("Pour les salariés du privé, il est indemnisé à 70 % du salaire plafonné le premier mois, puis à 60 % le second. Il commence au plus tard neuf mois après la naissance. L’employeur est prévenu un mois avant, ou quinze jours si ce congé suit directement le congé de paternité.").ink().lineSpacing(4)
                     SourceLink(id: "supplementaire")
                 }
                 Notice(text: "Estimation à confirmer avec votre employeur et votre caisse (\(profile.inReunion ? "CGSS de La Réunion" : "CPAM")). Les règles diffèrent pour les fonctionnaires et les indépendantes.")

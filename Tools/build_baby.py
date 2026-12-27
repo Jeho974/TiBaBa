@@ -6,9 +6,11 @@ from sculpt import spline
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT=ROOT+'/App/Resources/Baby'; ASSETS=ROOT+'/Shared/Resources/BabyArt.xcassets'
 def cord(week,hero=False):
-    if week<10: P=[(0,.10,-.26),(-.02,.30,-.32),(-.14,.42,-.40),(-.32,.32,-.58),(-.34,.04,-.70)]+([(-.10,-.10,-.52)] if hero else [(-.62,-.06,-.62),(-.92,-.04,-.42)]); R=.030
+    """Cordon : du nombril vers le côté, puis derrière le corps (illustrations de 6 à 9 SA) ou jusqu'au placenta (3D)."""
+    if week<10:
+        P=[(0,.10,-.22),(-.02,.24,-.29),(-.10,.36,-.36)]+([(-.27,.34,-.52),(-.36,.10,-.66),(-.30,-.20,-.70),(-.10,-.34,-.62)] if hero else [(-.32,.32,-.58),(-.40,.04,-.68),(-.66,-.06,-.62),(-.92,-.04,-.42)]); R=.027
     else:
-        B=sculpt.params(week)['body']; P=[np.array(p)*[1,1,B] for p in [(0,.16,-.58),(-.02,.42,-.50),(-.10,.64,-.46),(-.36,.72,-.62),(-.52,.40,-.88)]+([(-.44,.05,-.98),(-.08,-.04,-.84)] if hero else [(-.66,.12,-.92),(-1.0,.0,-.66),(-1.22,-.02,-.42)])]; R=.036
+        B=sculpt.params(week)['body']; P=[np.array(p)*B for p in [(0,.10,-.42),(-.02,.27,-.40),(-.10,.44,-.33)]+[(-.34,.46,-.36),(-.52,.26,-.52),(-.80,.06,-.58),(-1.05,.0,-.50),(-1.25/B,-.02,-.40/B)]]; R=.030
     c=spline(P,150); T=np.gradient(c,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]
     N=np.cross(T,[0.3,.2,1.]); N/=np.linalg.norm(N,axis=1)[:,None]; Bn=np.cross(T,N); V=[];F=[]; m=18
     s=np.linspace(0,1,150)
@@ -35,9 +37,11 @@ def skinmat(week,hero):
     r=n('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.35; r.color_ramp.elements[1].position=.68
     r.color_ramp.elements[0].color=(*(base*[.94,.74,.72]),1); r.color_ramp.elements[1].color=(*(base*[1.05,1.10,1.10]).clip(0,1),1)
     L.new(noise.outputs['Fac'],r.inputs[0]); col=r.outputs[0]
+    vc=n('ShaderNodeVertexColor',layer_name='teinte'); mt=n('ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY'); mt.inputs['Factor'].default_value=1
+    L.new(vc.outputs[0],mt.inputs['B'])
     thin=n('ShaderNodeAmbientOcclusion',inside=True,samples=12); thin.inputs['Distance'].default_value=.16
     mx=n('ShaderNodeMix',data_type='RGBA'); inv=n('ShaderNodeMath',operation='MULTIPLY'); inv.inputs[1].default_value=.42
-    L.new(thin.outputs['AO'],inv.inputs[0]); L.new(inv.outputs[0],mx.inputs['Factor']); L.new(col,mx.inputs['A']); mx.inputs['B'].default_value=(.90,.34,.26,1); col=mx.outputs['Result']
+    L.new(thin.outputs['AO'],inv.inputs[0]); L.new(inv.outputs[0],mx.inputs['Factor']); L.new(col,mx.inputs['A']); mx.inputs['B'].default_value=(.90,.34,.26,1); L.new(mx.outputs['Result'],mt.inputs['A']); col=mt.outputs['Result']
     if not hero:
         ao=n('ShaderNodeAmbientOcclusion',samples=16); ao.inputs['Distance'].default_value=.45
         rr=n('ShaderNodeValToRGB'); rr.color_ramp.elements[0].color=(.55,.20,.18,1); rr.color_ramp.elements[1].color=(1,1,1,1); rr.color_ramp.elements[1].position=.85
@@ -53,6 +57,8 @@ def cordmat(name='cordon',col=(.86,.66,.64,1)):
     m=bpy.data.materials.new(name); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value=col; b.inputs['Roughness'].default_value=.35; b.inputs['Subsurface Weight'].default_value=.3; b.inputs['Subsurface Radius'].default_value=(.8,.35,.35); b.inputs['Subsurface Scale'].default_value=.05
     return m
+def paint(o,week,v):
+    a=o.data.color_attributes.new('teinte','FLOAT_COLOR','POINT'); t=sculpt.tint(week,v); a.data.foreach_set('color',np.column_stack([t,np.ones(len(t))]).ravel().astype('f'))
 def pose(v,c,s): v=(v-c)*s; return np.column_stack([-v[:,0],-v[:,1],v[:,2]])
 def grade(path):
     """Réchauffe et éclaircit le rendu pour l'accorder au modèle 3D."""
@@ -66,15 +72,17 @@ def outward(v,f):
 def build(week,what):
     v,f=sculpt.sculpt(week,.0075); C=(v.min(0)+v.max(0))/2; S=1/np.linalg.norm(v-C,axis=1).max(); cv,cf=cord(week,True); outward(v,f); outward(cv,cf)
     if 'hero' in what:
-        s=reset(); o=obj(pose(v,C,S),f); o.data.materials.append(skinmat(week,True)); c=obj(pose(cv,C,S),cf); c.data.materials.append(cordmat())
-        for x in (o,c): x.rotation_euler=(0,0,math.radians(38))
-        s.render.film_transparent=True; s.render.resolution_x=s.render.resolution_y=840; s.cycles.samples=40
+        low='essai' in what
+        s=reset(); o=obj(pose(v,C,S),f); paint(o,week,v); o.data.materials.append(skinmat(week,True)); objs=[o]
+        if week<10: c=obj(pose(cv,C,S),cf); c.data.materials.append(cordmat()); objs.append(c)
+        for x in objs: x.rotation_euler=(0,0,math.radians(50))
+        s.render.film_transparent=True; s.render.resolution_x=s.render.resolution_y=420 if low else 840; s.cycles.samples=14 if low else 40
         world((.55,.33,.34),.55); light((-2.6,-3,3),170,1.6,(1,.92,.86)); light((3.2,1.6,1.6),230,1.6,(1,.55,.48)); light((-3,2.2,-.5),110,2,(.95,.55,.75)); light((0,-3,-3),30,3,(1,.72,.75))
         cam((0,-6.2,.9),(0,0,-.02),100)
-        d=f'{ASSETS}/bebe-{week:02d}.imageset'; os.makedirs(d,exist_ok=True); s.render.image_settings.color_mode='RGBA'; s.render.filepath=d+'/b.png'; bpy.ops.render.render(write_still=True); grade(d+'/b.png')
+        d=f'/tmp/essai/bebe-{week:02d}.imageset' if low else f'{ASSETS}/bebe-{week:02d}.imageset'; os.makedirs(d,exist_ok=True); s.render.image_settings.color_mode='RGBA'; s.render.filepath=d+'/b.png'; bpy.ops.render.render(write_still=True); grade(d+'/b.png')
         open(d+'/Contents.json','w').write('{"images":[{"idiom":"universal","filename":"b.png"}],"info":{"author":"xcode","version":1}}')
     if 'usdz' in what:
-        s=reset(); o=obj(pose(v,C,S),f,'bebe'); bpy.context.view_layer.objects.active=o; o.select_set(True)
+        s=reset(); o=obj(pose(v,C,S),f,'bebe'); paint(o,week,v); bpy.context.view_layer.objects.active=o; o.select_set(True)
         d=o.modifiers.new('d','DECIMATE'); d.ratio=min(1,34000/len(f)); bpy.ops.object.modifier_apply(modifier='d')
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(72),island_margin=.004); bpy.ops.object.mode_set(mode='OBJECT')
         m=skinmat(week,False); o.data.materials.append(m); img=bpy.data.images.new(f'peau{week:02d}',1024,1024); t=m.node_tree.nodes.new('ShaderNodeTexImage'); t.image=img; m.node_tree.nodes.active=t
@@ -83,6 +91,7 @@ def build(week,what):
         img.filepath_raw=f'{tmp}/peau{week:02d}.jpg'; img.file_format='JPEG'; img.save()
         m2=bpy.data.materials.new('peau'); m2.use_nodes=True; b=m2.node_tree.nodes['Principled BSDF']; t2=m2.node_tree.nodes.new('ShaderNodeTexImage'); t2.image=bpy.data.images.load(f'{tmp}/peau{week:02d}.jpg'); m2.node_tree.links.new(t2.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.45
         o.data.materials.clear(); o.data.materials.append(m2)
+        o.data.color_attributes.remove(o.data.color_attributes['teinte'])
         cv,cf=cord(week); pv,pf=placenta(week); outward(cv,cf); outward(pv,pf); pl=obj(pose(pv,C,S),pf,'placenta'); pl.data.materials.append(cordmat('placenta',(.62,.20,.20,1))); bpy.context.view_layer.objects.active=pl; dm=pl.modifiers.new('d','DECIMATE'); dm.ratio=.35; bpy.ops.object.modifier_apply(modifier='d')
         c=obj(pose(cv,C,S),cf,'cordon'); c.data.materials.append(cordmat())
         os.makedirs(OUT,exist_ok=True)

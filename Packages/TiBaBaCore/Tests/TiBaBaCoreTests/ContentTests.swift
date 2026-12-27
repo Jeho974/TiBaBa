@@ -21,6 +21,14 @@ final class ContentTests: XCTestCase {
         XCTAssertEqual(Library.searchFoods("oeuf").first?.group, "Œufs")
         XCTAssertTrue(Library.searchFoods("xyzxyz").isEmpty); XCTAssertEqual(Library.searchFoods("  ").count, Library.foods.count)
     }
+    /// Points relevés lors de la relecture des sources officielles (1.0.1).
+    func testOfficialFoodAdvice() {
+        func level(_ q: String) -> Food.Level? { Library.searchFoods(q).first?.level }
+        XCTAssertEqual(level("reblochon"), .avoid); XCTAssertEqual(level("morbier"), .avoid)
+        XCTAssertEqual(level("jambon blanc"), .care); XCTAssertEqual(level("lotte"), .care)
+        XCTAssertEqual(level("crevettes décortiquées"), .avoid); XCTAssertEqual(level("œufs au plat"), .avoid)
+        XCTAssertEqual(Library.searchArticles("cytomégalovirus").first?.id, "cmv")
+    }
     func testArticleSearch() { XCTAssertEqual(Library.searchArticles("toxoplasmose").first?.id, "toxo"); XCTAssertEqual(Library.searchArticles("sommeil").first?.id, "sommeil") }
     func testNames() {
         XCTAssertEqual(Set(Library.names.map(\.name)).count, Library.names.count); XCTAssertGreaterThan(Library.names.count, 230)

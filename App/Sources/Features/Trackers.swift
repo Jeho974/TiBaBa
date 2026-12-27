@@ -44,6 +44,8 @@ struct KicksView: View {
                     }
                 }
                 Notice(text: "Apprenez à connaître son rythme. S’il bouge nettement moins que d’habitude, ou plus du tout, n’attendez pas : appelez votre maternité, même la nuit.", icon: "phone")
+                Text("Ce compteur est facultatif. La Haute Autorité de santé ne recommande pas de compter systématiquement les mouvements : ce qui compte, c’est un changement par rapport aux jours précédents. Un bon score ne doit jamais vous retenir d’appeler.").font(.footnote).inkSoft()
+                SourceLink(id: "has2005")
                 if !history.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
                         SectionTitle("Vos séances")

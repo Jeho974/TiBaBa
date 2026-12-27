@@ -3,7 +3,12 @@
 Contrôle des contenus : 27 décembre 2026. Priorité aux organismes publics français.
 
 ## Méthode
-Les pages d’Ameli, de Service-Public et de la HAS n’étaient pas accessibles directement depuis l’environnement de développement. Les faits ont été contrôlés par des recherches limitées à ces domaines officiels, à partir des extraits renvoyés. **Une relecture par une sage-femme ou un médecin reste recommandée avant une diffusion publique.**
+Relecture du 27 décembre 2026, pour la version 1.0.1 :
+
+- **Lues directement** : pages Service-Public (examens, prise en charge, prime, naissance, reconnaissance, congés), HAS (trisomie 21, activité physique ; passages utiles des recommandations de 2005 et des argumentaires de 2011 et 2020), Manger Bouger, Santé.fr, ARS La Réunion (moustiques), Santé publique France (vaccination ; passages utiles du guide de grossesse).
+- **Non lues directement** : Ameli, le calendrier vaccinal du ministère, l’Anses, PubMed et la page « Chikungunya et grossesse » de l’ARS refusent la lecture automatique. Ces faits restent contrôlés à partir d’extraits de recherche.
+
+**Une relecture par une sage-femme ou un médecin reste recommandée avant une diffusion publique.**
 
 ## Références
 
@@ -22,12 +27,17 @@ Les pages d’Ameli, de Service-Public et de la HAS n’étaient pas accessibles
 | `diabete` | Ameli | [Dépistage du diabète gestationnel](https://www.ameli.fr/assure/sante/devenir-parent/grossesse/difficultes-et-maladies-pendant-la-grossesse/diabete-gestationnel/depistage-diabete-gestationnel) | suivi |
 | `vaccins` | Ministère de la Santé | [Calendrier des vaccinations 2026](https://sante.gouv.fr/IMG/pdf/calendrier_vaccinal-2026_a4_92p_v10.pdf) | conseils, suivi |
 | `has2005` | HAS | [Comment mieux informer les femmes enceintes ?](https://www.has-sante.fr/upload/docs/application/pdf/femmes_enceintes_recos.pdf) | articles, conseils, signes d’alerte |
-| `has2022` | HAS | [Fiche grossesse (2022)](https://www.has-sante.fr/upload/docs/application/pdf/2022-11/ap_fiche_grossesse.pdf) | articles, signes d’alerte |
+| `has2022` | HAS | [L’activité physique pendant la grossesse (2022)](https://www.has-sante.fr/upload/docs/application/pdf/2022-11/ap_fiche_grossesse.pdf) | articles |
+| `prematurite` | HAS | [Prématurité : définitions (argumentaire, 2020)](https://www.has-sante.fr/upload/docs/application/pdf/2020-03/reco299_argumentaire_reperage_tnd_mel_v2.pdf) | articles |
+| `cholestase` | HAS | [Situations pathologiques de la grossesse (argumentaire, 2011)](https://www.has-sante.fr/upload/docs/application/pdf/2011-06/situations_pathologiques_pouvant_relever_de_lhospitalisation_a_domicile_au_cours_de_lante_et_post-partum_-_argumentaire_-_90_pages.pdf) | signes d’alerte |
+| `vaccinsspf` | Santé publique France | [Carte vaccination 2026 : femmes enceintes](https://www.santepubliquefrance.fr/sites/default/files/cadic_files/documents/spf00006980.pdf) | conseils, suivi |
+| `congemat` | Service-Public.gouv.fr | [Congé de maternité d’une salariée](https://www.service-public.gouv.fr/particuliers/vosdroits/F2265) | congés, suivi |
+| `congepat` | Service-Public.gouv.fr | [Congé de paternité et d’accueil de l’enfant](https://www.service-public.gouv.fr/particuliers/vosdroits/F3156) | congés, suivi |
 | `prime` | Service-Public.gouv.fr | [Paje : prime à la naissance](https://www.service-public.gouv.fr/particuliers/vosdroits/F2550) | suivi |
 | `naissance` | Service-Public.gouv.fr | [Déclaration de naissance](https://www.service-public.gouv.fr/particuliers/vosdroits/F961) | suivi |
 | `reconnaissance` | Service-Public.gouv.fr | [Reconnaissance d’un enfant](https://www.service-public.gouv.fr/particuliers/vosdroits/F887) | suivi |
-| `maternite` | Ameli | [La durée du congé maternité d’une salariée](https://www.ameli.fr/assure/droits-demarches/famille/maternite-paternite-adoption/duree-du-conge-maternite/conge-maternite-salariee) | congés, suivi |
-| `paternite` | Ameli | [Congé de paternité et d’accueil de l’enfant](https://www.ameli.fr/assure/droits-demarches/famille/maternite-paternite-adoption/conge-paternite-accueil-enfant) | congés, suivi |
+| `maternite` | Ameli | [La durée du congé maternité d’une salariée](https://www.ameli.fr/assure/droits-demarches/famille/maternite-paternite-adoption/duree-du-conge-maternite/conge-maternite-salariee) | bibliographie |
+| `paternite` | Ameli | [Congé de paternité et d’accueil de l’enfant](https://www.ameli.fr/assure/droits-demarches/famille/maternite-paternite-adoption/conge-paternite-accueil-enfant) | bibliographie |
 | `supplementaire` | Service-Public.gouv.fr | [Congé supplémentaire de naissance](https://www.service-public.gouv.fr/particuliers/actualites/A18939) | congés |
 | `parent` | Service-Public.gouv.fr | [Je deviens parent](https://www.service-public.gouv.fr/particuliers/vosdroits/F16225) | bibliographie |
 | `aliments` | Ameli | [Aliments à éviter et précautions d’hygiène](https://www.ameli.fr/assure/sante/devenir-parent/grossesse/grossesse-en-bonne-sante/grossesse-alimentation/les-aliments-eviter-et-les-precautions-d-hygiene-pendant-la-grossesse) | aliments |
@@ -57,6 +67,9 @@ Les pages d’Ameli, de Service-Public et de la HAS n’étaient pas accessibles
 - Congé de paternité : 25 jours, 32 en cas de naissances multiples, dont 4 obligatoires.
 - Congé supplémentaire de naissance : 1 ou 2 mois par parent depuis le 1er juillet 2026.
 - Déclaration de naissance : 5 jours.
+- Vaccins contre la grippe et le Covid-19 : recommandés en saison, à tout terme (Santé publique France, 2026).
+- Entretien postnatal précoce : obligatoire, de la 4e à la 8e semaine. Examen postnatal : dans les 8 semaines.
+- Mouvements du bébé : une diminution doit faire consulter ; le compte systématique n’est pas recommandé (HAS, 2005, grade A).
 - Caféine : 200 mg par jour au plus.
 
 - Fièvre : avis médical au-dessus de 38 °C pendant la grossesse (Ameli, « Quand consulter et comment calmer la toux ? »).

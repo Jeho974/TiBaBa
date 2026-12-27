@@ -67,8 +67,11 @@ public enum Library {
         return pool.isEmpty ? nil : pool[max(0, status.elapsed) % pool.count]
     }
 
+    /// Mots de liaison ignorés : « œufs au plat » se cherche comme « œufs plat ».
+    private static let stopWords: Set<String> = ["a", "au", "aux", "d", "de", "des", "du", "en", "et", "l", "la", "le", "les", "un", "une"]
     private static func score(_ query: String, title: String, extra: String) -> Int? {
-        let words = Format.searchKey(query).split(separator: " ").map(String.init)
+        let all = Format.searchKey(query).split(separator: " ").map(String.init), useful = all.filter { !stopWords.contains($0) }
+        let words = useful.isEmpty ? all : useful
         guard !words.isEmpty else { return 0 }
         let t = Format.searchKey(title).split(separator: " ").map(String.init), e = Format.searchKey(extra).split(separator: " ").map(String.init)
         var total = 0
@@ -109,13 +112,13 @@ public struct WarningSign: Identifiable, Sendable, Equatable {
         .init(id: "mouvements", title: "Bébé bouge moins, ou plus du tout", detail: "Une baisse nette par rapport à ses habitudes doit être contrôlée le jour même, y compris la nuit.", urgency: .maternity, reference: "has2005"),
         .init(id: "eaux", title: "Perte de liquide", detail: "Un écoulement clair, vert ou brun peut être du liquide amniotique. Rendez-vous à la maternité, même sans contraction.", urgency: .maternity, reference: "accouchement"),
         .init(id: "saignement", title: "Saignement, même léger", detail: "Après le premier trimestre, tout saignement est anormal. Avant, demandez un avis rapidement.", urgency: .maternity, reference: "saignements"),
-        .init(id: "tete", title: "Maux de tête, vision trouble, gonflement", detail: "Maux de tête intenses, taches devant les yeux, douleur en haut du ventre, visage ou mains gonflés brusquement : ces signes peuvent évoquer une pré-éclampsie.", urgency: .maternity, reference: "preeclampsie"),
+        .init(id: "tete", title: "Maux de tête, vision trouble, gonflement", detail: "Maux de tête intenses, taches devant les yeux, douleur en haut du ventre, visage ou mains gonflés brusquement, bourdonnements d’oreilles : ces signes peuvent évoquer une pré-éclampsie.", urgency: .maternity, reference: "preeclampsie"),
         .init(id: "contractions", title: "Contractions régulières ou douloureuses avant 37 SA", detail: "Si elles ne cèdent pas au repos, n’attendez pas.", urgency: .maternity, reference: "has2005"),
         .init(id: "fievre", title: "Fièvre", detail: "Une fièvre pendant la grossesse, surtout au-dessus de 38 °C, demande un avis médical sans attendre.", urgency: .maternity, reference: "infections"),
         .init(id: "choc", title: "Chute, choc ou accident", detail: "Tout choc sur le ventre doit être signalé, même si vous vous sentez bien.", urgency: .maternity, reference: "has2005"),
         .init(id: "vomissements", title: "Vomissements répétés", detail: "Impossible de garder les liquides, urines rares, perte de poids.", urgency: .soon, reference: "nausees"),
         .init(id: "urines", title: "Brûlures en urinant", detail: "Une infection urinaire se soigne facilement, mais ne doit pas attendre.", urgency: .soon, reference: "infections"),
-        .init(id: "demangeaisons", title: "Démangeaisons intenses", detail: "Surtout aux paumes et aux plantes des pieds, au troisième trimestre.", urgency: .soon, reference: "has2022"),
+        .init(id: "demangeaisons", title: "Démangeaisons intenses", detail: "Surtout aux paumes et aux plantes des pieds, au troisième trimestre. Une prise de sang permet de rechercher une cholestase.", urgency: .soon, reference: "cholestase"),
         .init(id: "moral", title: "Tristesse ou angoisse qui dure", detail: "Presque chaque jour depuis deux semaines. En cas d’idées suicidaires, appelez le 3114.", urgency: .soon, reference: "psy"),
     ]
 }

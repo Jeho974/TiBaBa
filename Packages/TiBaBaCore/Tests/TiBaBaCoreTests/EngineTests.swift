@@ -128,6 +128,11 @@ final class CarePlanTests: XCTestCase {
         XCTAssertTrue(step("declaration").summary.contains("CGSS"))
         XCTAssertFalse(CarePlan.steps(for: p).contains { $0.id == "moustiques" })
     }
+    func testPostnatalInterviewAndSeasonalVaccines() {
+        XCTAssertEqual(step("entretienpostnatal").window, (p.dueDate + 22)...(p.dueDate + 56))
+        XCTAssertEqual(step("postnatal").window.upperBound, p.dueDate + 56)
+        XCTAssertEqual(step("grippe").window, p.origin...p.dueDate)
+    }
     func testReferencesExist() { for s in CarePlan.steps(for: p, reunion: true) { XCTAssertNotNil(Reference.get(s.reference), s.id) } }
     func testEveryConceptionDayProducesValidWindows() { for i in 0..<1500 { _ = CarePlan.steps(for: Pregnancy(dating: .conception(Day(2024, 1, 1) + i)), reunion: true) } }
 }

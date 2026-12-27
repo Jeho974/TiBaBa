@@ -15,7 +15,7 @@ struct BabyView: View {
         var id: String { rawValue }
         var icon: String { switch self { case .brain: "brain.head.profile"; case .senses: "ear"; case .organs: "lungs"; case .moves: "hand.raised" } }
         /// Zone observée : décalage vertical et zoom.
-        var view: (y: Float, zoom: Float, yaw: Float) { switch self { case .brain: (0.42, 1.55, 1.1); case .senses: (0.26, 1.9, 0.25); case .organs: (-0.18, 1.6, 0.35); case .moves: (-0.05, 1.7, -0.5) } }
+        var view: (y: Float, zoom: Float, yaw: Float) { switch self { case .brain: (0.48, 1.55, 1.1); case .senses: (0.33, 1.9, 0.4); case .organs: (-0.18, 1.5, 0.95); case .moves: (-0.10, 1.6, 0.45) } }
     }
     private var current: Int { pregnancy.status(on: model.today).guideWeek }
     private var shown: Int { week == 0 ? (model.babyWeek ?? current) : week }
@@ -130,7 +130,7 @@ struct WeekDial: View {
 
 /// État de la scène 3D, indépendant de la vue pour être testé.
 @MainActor @Observable final class BabyScene {
-    var yaw: Float = 0.45
+    var yaw: Float = 0.75
     var pitch: Float = 0.05
     var zoom: Float = 1
     var lift: Float = 0
@@ -142,7 +142,7 @@ struct WeekDial: View {
     @ObservationIgnored var stage: Int?
     @ObservationIgnored private var cache: [Int: Entity] = [:]
 
-    func reset() { yaw = 0.45; pitch = 0.05; zoom = 1; lift = 0 }
+    func reset() { yaw = 0.75; pitch = 0.05; zoom = 1; lift = 0 }
     func look(at f: BabyView.Focus?) { guard let f else { reset(); return }; let v = f.view; yaw = v.yaw; pitch = 0.05; zoom = v.zoom; lift = headDown ? -v.y : v.y }
     func rotate(dx: Float, dy: Float) { yaw += dx; pitch = min(1.1, max(-1.1, pitch + dy)) }
 

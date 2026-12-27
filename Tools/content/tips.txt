@@ -17,8 +17,10 @@
 15 | 30 | Des lentilles et un fruit riche en vitamine C : un duo gagnant pour le fer. | alimentation
 16 | 27 | Pas encore de coups ? Entre 18 et 22 SA, chaque grossesse a son rythme. | mensuel
 18 | 42 | Parlez, lisez, chantez : votre bébé apprend à reconnaître votre voix. | premiersjours
+1 | 42 | À l’automne et en hiver, le vaccin contre la grippe est recommandé à tout moment de la grossesse. | vaccinsspf
 20 | 36 | Le vaccin contre la coqueluche, entre 20 et 36 SA, protège votre bébé dès sa naissance. | vaccins
 20 | 42 | Dormez sur le côté si cela vous soulage, un coussin entre les genoux. | bienetre
+1 | 42 | Un tout-petit à la maison ? Lavez-vous les mains après chaque change et gardez votre cuillère pour vous. | manger
 24 | 42 | Vous connaissez les habitudes de votre bébé. S’il bouge nettement moins, appelez la maternité sans attendre. | has2005
 24 | 42 | Maux de tête forts, vision trouble, visage gonflé : appelez votre maternité tout de suite. | preeclampsie
 28 | 42 | Les séances de préparation sont prises en charge à 100 %. Réservez-les tôt. | parentalite

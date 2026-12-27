@@ -18,13 +18,22 @@
 "ref": "infections"
 },
 {
+"id": "cmv",
+"section": "Prévention",
+"icon": "hands.and.sparkles",
+"title": "Cytomégalovirus",
+"summary": "Un virus courant chez les tout-petits, à éviter pendant la grossesse.",
+"body": "Le cytomégalovirus, ou CMV, est le plus souvent sans conséquence. S’il est attrapé pendant la grossesse, il peut, dans de rares cas, avoir des effets graves sur le bébé.¶Il se transmet par la salive, les larmes, l’urine et les rapports sexuels. Les enfants de moins de trois ans en sont souvent porteurs sans être malades.¶Si vous vivez ou travaillez avec de jeunes enfants, ne partagez ni cuillère, ni tétine, ni affaires de toilette. Embrassez-les ailleurs que sur la bouche ou les yeux.¶Lavez-vous les mains au savon après chaque change, chaque mouchage et chaque repas donné.¶Le deuxième parent prend les mêmes précautions.",
+"ref": "manger"
+},
+{
 "id": "moustique",
 "section": "Prévention",
 "icon": "ant",
 "title": "Moustiques à La Réunion",
 "summary": "Chikungunya et dengue : se protéger tous les jours.",
-"body": "À La Réunion, les moustiques peuvent transmettre le chikungunya et la dengue. Pendant la grossesse, la vigilance est renforcée, surtout au dernier trimestre.¶Si la mère est infectée autour de l’accouchement, le virus peut être transmis au nouveau-né et provoquer une forme grave.¶Utilisez un répulsif adapté à la grossesse, conseillé par votre pharmacien. Dormez sous moustiquaire, portez des vêtements longs et clairs.¶Une fois par semaine, videz tout ce qui retient l’eau autour de la maison : soucoupes, gouttières, seaux, jouets.¶Fièvre, douleurs articulaires, éruption : consultez rapidement. Ne prenez ni aspirine ni ibuprofène.",
-"ref": "chik"
+"body": "À La Réunion, les moustiques peuvent transmettre le chikungunya et la dengue. Pendant la grossesse, la vigilance est renforcée, toute l’année et à tout terme.¶Une dengue peut entraîner des complications pour le bébé, surtout en début de grossesse. Pour le chikungunya, le risque augmente à la fin.¶Si la mère est infectée autour de l’accouchement, le virus peut être transmis au nouveau-né et provoquer une forme grave.¶Utilisez un répulsif adapté à la grossesse, conseillé par votre pharmacien. Dormez sous moustiquaire, portez des vêtements longs et clairs.¶Une fois par semaine, videz tout ce qui retient l’eau autour de la maison : soucoupes, gouttières, seaux, jouets.¶Fièvre, douleurs articulaires, éruption : consultez rapidement. Ne prenez ni aspirine ni ibuprofène.¶Pour toute question, l’ARS La Réunion répond au 0 800 110 000, numéro vert, en semaine.",
+"ref": "moustiques"
 },
 {
 "id": "eau",
@@ -50,8 +59,8 @@
 "icon": "figure.walk",
 "title": "Bouger en douceur",
 "summary": "Environ trente minutes d’activité modérée par jour.",
-"body": "Sauf contre-indication, une activité modérée est bénéfique : elle soulage le dos, améliore le sommeil et l’humeur.¶Visez environ trente minutes par jour, en une ou plusieurs fois. La régularité compte plus que l’intensité.¶Marche, natation, vélo d’appartement et yoga prénatal conviennent bien. Vous devez pouvoir parler sans être essoufflée.¶Évitez les sports de contact, ceux qui exposent aux chutes et la plongée sous-marine.¶Arrêtez et consultez en cas de saignement, de douleur, de contractions, de malaise ou d’essoufflement inhabituel.",
-"ref": "bienetre"
+"body": "Sauf contre-indication, une activité modérée est bénéfique : elle soulage le dos, améliore le sommeil et l’humeur.¶Visez environ trente minutes par jour, en une ou plusieurs fois. La régularité compte plus que l’intensité.¶Marche, natation, vélo d’appartement et yoga prénatal conviennent bien. Vous devez pouvoir parler sans être essoufflée.¶Évitez les sports de contact, ceux qui exposent aux chutes, l’effort en altitude ou par forte chaleur humide. La plongée sous-marine est contre-indiquée.¶À partir de 24 SA, évitez les exercices allongée sur le dos : préférez le côté ou la position debout. Ne bloquez pas votre respiration pendant l’effort.¶Arrêtez et consultez en cas de saignement, de douleur, de contractions, de malaise, de mollet douloureux ou d’essoufflement qui persiste. Une douleur dans la poitrine est une urgence.",
+"ref": "has2022"
 },
 {
 "id": "emotions",
@@ -141,7 +150,7 @@
 "title": "Comprendre la prématurité",
 "summary": "Une naissance avant 37 semaines d’aménorrhée.",
 "body": "On parle de prématurité quand la naissance a lieu avant 37 SA. On distingue la prématurité tardive (de 34 à moins de 37 SA), modérée (de 32 à moins de 34 SA), la grande prématurité (de 28 à moins de 32 SA) et la prématurité extrême (avant 28 SA).¶Contractions régulières, perte de liquide, saignement, pression inhabituelle vers le bas : appelez votre maternité sans attendre, même si vous n’êtes pas sûre.¶Les équipes peuvent parfois retarder la naissance et donner un traitement qui aide les poumons du bébé à mûrir.¶Les maternités sont organisées en trois niveaux selon les soins disponibles pour les nouveau-nés. Un transfert avant la naissance peut être proposé pour que le bébé naisse au bon endroit.¶Quand le bébé est hospitalisé, le peau à peau, votre voix et votre lait, si vous le souhaitez, ont une vraie place dans les soins.",
-"ref": "has2022"
+"ref": "prematurite"
 },
 {
 "id": "retour",

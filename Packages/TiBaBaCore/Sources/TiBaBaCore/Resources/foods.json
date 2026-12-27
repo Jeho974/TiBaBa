@@ -19,9 +19,25 @@
 "name": "Fromage à croûte lavée",
 "group": "Laitages",
 "level": "avoid",
-"advice": "Munster, reblochon, pont-l’évêque, maroilles : à écarter à cause de la listeria.",
+"advice": "Munster, pont-l’évêque, maroilles : à écarter à cause de la listeria.",
 "ref": "manger",
-"aliases": "munster reblochon livarot maroilles epoisses fromage raclette tartiflette"
+"aliases": "munster livarot maroilles epoisses fromage"
+},
+{
+"name": "Fromage à pâte pressée non cuite, peu affiné",
+"group": "Laitages",
+"level": "avoid",
+"advice": "Reblochon, morbier : à écarter à cause de la listeria, même au lait pasteurisé.",
+"ref": "manger",
+"aliases": "reblochon morbier fromage"
+},
+{
+"name": "Fromage fondu au four",
+"group": "Laitages",
+"level": "ok",
+"advice": "Bien cuit dans un plat au four, même un fromage au lait cru est possible.",
+"ref": "manger",
+"aliases": "gratin tartiflette fromage cuit fondu"
 },
 {
 "name": "Fromage au lait cru à pâte molle",
@@ -83,17 +99,17 @@
 "name": "Œufs bien cuits",
 "group": "Œufs",
 "level": "ok",
-"advice": "Durs, en omelette bien prise ou au plat avec le jaune cuit.",
-"ref": "alimentation",
+"advice": "Durs ou en omelette bien prise, blanc et jaune cuits.",
+"ref": "manger",
 "aliases": "oeuf omelette dur"
 },
 {
 "name": "Œufs crus ou peu cuits",
 "group": "Œufs",
 "level": "avoid",
-"advice": "Mayonnaise maison, mousse au chocolat, tiramisu, œufs à la coque : risque de salmonelle.",
-"ref": "aliments",
-"aliases": "mayonnaise mousse chocolat tiramisu coque mollet"
+"advice": "À la coque, mollets, au plat, ou dans une mayonnaise, une mousse ou un tiramisu maison : risque de salmonelle. Les versions industrielles ne posent en principe pas ce problème.",
+"ref": "manger",
+"aliases": "mayonnaise mousse chocolat tiramisu coque mollet plat miroir"
 },
 {
 "name": "Viande bien cuite",
@@ -139,8 +155,8 @@
 "name": "Jambon blanc",
 "group": "Charcuterie",
 "level": "care",
-"advice": "Préférez-le préemballé, consommez-le vite après ouverture, bien avant la date limite.",
-"ref": "aliments",
+"advice": "À éviter froid, même préemballé, à cause de la listeria. Possible s’il est recuit : gratin, pizza, plat chaud.",
+"ref": "manger",
 "aliases": "jambon blanc cuit"
 },
 {
@@ -187,9 +203,17 @@
 "name": "Thon",
 "group": "Poissons",
 "level": "care",
-"advice": "À limiter à cause du mercure. Variez avec des poissons plus petits.",
+"advice": "À limiter à cause des polluants, y compris en conserve. Variez avec des poissons plus petits.",
 "ref": "manger",
 "aliases": "thon conserve albacore"
+},
+{
+"name": "Lotte, bar, dorade, raie, anguille",
+"group": "Poissons",
+"level": "care",
+"advice": "À limiter : ces poissons peuvent contenir des polluants.",
+"ref": "manger",
+"aliases": "lotte bar loup dorade daurade raie anguille"
 },
 {
 "name": "Espadon, marlin, requin",
@@ -208,12 +232,20 @@
 "aliases": "huitre moules palourdes"
 },
 {
+"name": "Crevettes déjà cuites et décortiquées",
+"group": "Poissons",
+"level": "avoid",
+"advice": "Vendues prêtes à manger, elles peuvent être contaminées par la listeria.",
+"ref": "manger",
+"aliases": "crevettes decortiquees crustaces cocktail"
+},
+{
 "name": "Coquillages et crevettes bien cuits",
 "group": "Poissons",
 "level": "ok",
-"advice": "Possibles s’ils sont bien cuits et mangés rapidement.",
+"advice": "Possibles si vous les cuisez vous-même, à cœur, et les mangez rapidement.",
 "ref": "manger",
-"aliases": "moules crevettes gambas camaron crabe surimi"
+"aliases": "moules crevettes gambas camaron crabe"
 },
 {
 "name": "Fruits",
@@ -227,8 +259,8 @@
 "name": "Crudités",
 "group": "Fruits et légumes",
 "level": "care",
-"advice": "Bien lavées à grande eau pour enlever toute trace de terre. Au restaurant, préférez les légumes cuits si vous n’êtes pas immunisée contre la toxoplasmose.",
-"ref": "toxo",
+"advice": "Bien lavées à grande eau pour enlever toute trace de terre. Au restaurant, ou si vous ignorez comment elles ont été lavées, préférez les légumes cuits.",
+"ref": "manger",
 "aliases": "salade carotte tomate concombre radis"
 },
 {
@@ -371,7 +403,7 @@
 "name": "Alcool",
 "group": "Boissons",
 "level": "avoid",
-"advice": "Zéro alcool, de la première à la dernière semaine. Aucune quantité n’est reconnue sans risque.",
+"advice": "Zéro alcool, de la première à la dernière semaine. Aucune quantité n’est reconnue sans risque, et la cuisson n’élimine pas tout l’alcool d’un plat.",
 "ref": "bienetre",
 "aliases": "vin biere champagne rhum punch alcool cocktail"
 },
@@ -411,8 +443,8 @@
 "name": "Restes",
 "group": "Divers",
 "level": "care",
-"advice": "Au réfrigérateur sans tarder, puis réchauffés jusqu’à être brûlants.",
-"ref": "aliments",
+"advice": "Au réfrigérateur sans tarder, trois jours au plus, puis réchauffés jusqu’à être brûlants.",
+"ref": "manger",
 "aliases": "restes rechauffer"
 }
 ]
