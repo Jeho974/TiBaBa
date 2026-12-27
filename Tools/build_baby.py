@@ -16,7 +16,7 @@ def cord(week,hero=False):
         for j in range(m):
             a=2*np.pi*j/m; r=R*(.86+.17*math.cos(3*a+s[i]*46))*(1+.06*math.sin(s[i]*31)); V.append(c[i]+r*(math.cos(a)*N[i]+math.sin(a)*Bn[i]))
     for i in range(149):
-        for j in range(m): F.append([i*m+j,(i+1)*m+j,(i+1)*m+(j+1)%m,i*m+(j+1)%m])
+        for j in range(m): F.append([i*m+j,i*m+(j+1)%m,(i+1)*m+(j+1)%m,(i+1)*m+j])
     return np.array(V),np.array(F)
 def placenta(week):
     F=sculpt.Field((-1.75,-.75,-1.15),(-.6,.75,.45),.016); c=np.array([-1.32,0,-.36]) if week>=10 else np.array([-1.02,0,-.38]); k=1 if week>=10 else .72
@@ -54,8 +54,11 @@ def cordmat(name='cordon',col=(.86,.66,.64,1)):
     b.inputs['Base Color'].default_value=col; b.inputs['Roughness'].default_value=.35; b.inputs['Subsurface Weight'].default_value=.3; b.inputs['Subsurface Radius'].default_value=(.8,.35,.35); b.inputs['Subsurface Scale'].default_value=.05
     return m
 def pose(v,c,s): v=(v-c)*s; return np.column_stack([-v[:,0],-v[:,1],v[:,2]])
+def outward(v,f):
+    """RealityKit masque les faces vues de dos : le maillage doit être orienté vers l'extérieur."""
+    vol=sum((v[f[:,0]]*np.cross(v[f[:,i]],v[f[:,i+1]])).sum()/6 for i in range(1,f.shape[1]-1)); assert vol>0,'maillage retourné'
 def build(week,what):
-    v,f=sculpt.sculpt(week,.0075); C=(v.min(0)+v.max(0))/2; S=1/np.linalg.norm(v-C,axis=1).max(); cv,cf=cord(week,True)
+    v,f=sculpt.sculpt(week,.0075); C=(v.min(0)+v.max(0))/2; S=1/np.linalg.norm(v-C,axis=1).max(); cv,cf=cord(week,True); outward(v,f); outward(cv,cf)
     if 'hero' in what:
         s=reset(); o=obj(pose(v,C,S),f); o.data.materials.append(skinmat(week,True)); c=obj(pose(cv,C,S),cf); c.data.materials.append(cordmat())
         for x in (o,c): x.rotation_euler=(0,0,math.radians(38))
@@ -74,7 +77,7 @@ def build(week,what):
         img.filepath_raw=f'{tmp}/peau{week:02d}.jpg'; img.file_format='JPEG'; img.save()
         m2=bpy.data.materials.new('peau'); m2.use_nodes=True; b=m2.node_tree.nodes['Principled BSDF']; t2=m2.node_tree.nodes.new('ShaderNodeTexImage'); t2.image=bpy.data.images.load(f'{tmp}/peau{week:02d}.jpg'); m2.node_tree.links.new(t2.outputs[0],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.45
         o.data.materials.clear(); o.data.materials.append(m2)
-        cv,cf=cord(week); pv,pf=placenta(week); pl=obj(pose(pv,C,S),pf,'placenta'); pl.data.materials.append(cordmat('placenta',(.62,.20,.20,1))); bpy.context.view_layer.objects.active=pl; dm=pl.modifiers.new('d','DECIMATE'); dm.ratio=.35; bpy.ops.object.modifier_apply(modifier='d')
+        cv,cf=cord(week); pv,pf=placenta(week); outward(cv,cf); outward(pv,pf); pl=obj(pose(pv,C,S),pf,'placenta'); pl.data.materials.append(cordmat('placenta',(.62,.20,.20,1))); bpy.context.view_layer.objects.active=pl; dm=pl.modifiers.new('d','DECIMATE'); dm.ratio=.35; bpy.ops.object.modifier_apply(modifier='d')
         c=obj(pose(cv,C,S),cf,'cordon'); c.data.materials.append(cordmat())
         os.makedirs(OUT,exist_ok=True)
         bpy.ops.wm.usd_export(filepath=f'{OUT}/bebe-{week:02d}.usdz',export_animation=False,export_materials=True,generate_preview_surface=True,export_textures_mode='NEW',convert_orientation=True,export_global_forward_selection='NEGATIVE_Z',export_global_up_selection='Y',export_lights=False,export_cameras=False)

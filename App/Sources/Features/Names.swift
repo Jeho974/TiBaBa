@@ -48,7 +48,7 @@ struct NamesView: View {
     private func row(_ n: BabyName) -> some View {
         HStack(spacing: 0) {
             Button { card = n } label: { HStack { VStack(alignment: .leading, spacing: 3) { Text(n.name).font(.display(.title2)).foregroundStyle(color(n.sex)); Text(n.subtitle).font(.subheadline).inkSoft().multilineTextAlignment(.leading) }; Spacer(minLength: 8) }.frame(minHeight: 64) }.buttonStyle(PressStyle())
-            Button { toggle(n.name) } label: { Image(systemName: fav(n.name) == nil ? "heart" : "heart.fill").font(.title3).foregroundStyle(Tint.rose).frame(width: 48, height: 48).contentTransition(.symbolEffect(.replace)) }.buttonStyle(.plain).accessibilityLabel(fav(n.name) == nil ? "Ajouter \(n.name) à mes choix" : "Retirer \(n.name) de mes choix").accessibilityIdentifier("fav-\(n.name)")
+            Button { toggle(n.name) } label: { Image(systemName: fav(n.name) == nil ? "heart" : "heart.fill").font(.title3).foregroundStyle(Tint.rose).frame(width: 48, height: 48).contentShape(.rect).contentTransition(.symbolEffect(.replace)) }.buttonStyle(.plain).accessibilityLabel(fav(n.name) == nil ? "Ajouter \(n.name) à mes choix" : "Retirer \(n.name) de mes choix").accessibilityIdentifier("fav-\(n.name)")
         }.overlay(alignment: .bottom) { Rectangle().fill(Tint.line).frame(height: 1) }.sensoryFeedback(.selection, trigger: favorites.count)
     }
     @ViewBuilder private var hearts: some View {

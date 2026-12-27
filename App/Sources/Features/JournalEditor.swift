@@ -12,6 +12,7 @@ struct JournalEditor: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @Environment(AppModel.self) private var model
+    @FocusState private var field: String?
     @State private var date = Date.now
     @State private var mood: Int?
     @State private var energy: Int?
@@ -105,7 +106,7 @@ struct JournalEditor: View {
             .overlay(alignment: .topTrailing) { Button(action: remove) { Image(systemName: "xmark.circle.fill").font(.title3).foregroundStyle(.white, .black.opacity(0.5)).frame(width: 44, height: 44) }.accessibilityLabel("Retirer la photo") }
     }
     private func number(_ t: String, _ unit: String, _ b: Binding<String>, _ k: UIKeyboardType, _ id: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) { Text(t).font(.caption.weight(.semibold)).inkSoft(); TextField("62,5", text: b).keyboardType(k).font(.system(.title2, design: .serif)).accessibilityLabel(t).accessibilityIdentifier(id); Text(unit).font(.caption).inkSoft() }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Tint.blush, in: .rect(cornerRadius: 20, style: .continuous))
+        VStack(alignment: .leading, spacing: 6) { Text(t).font(.caption.weight(.semibold)).inkSoft(); TextField("62,5", text: b).keyboardType(k).font(.system(.title2, design: .serif)).focused($field, equals: id).accessibilityLabel(t).accessibilityIdentifier(id); Text(unit).font(.caption).inkSoft() }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Tint.blush, in: .rect(cornerRadius: 20, style: .continuous)).onTapGesture { field = id }
     }
     private var checked: JournalInput { JournalInput(weight: weight, systolic: sys, diastolic: dia) }
     private var isEmpty: Bool { mood == nil && energy == nil && fatigue == nil && nausea == nil && pain == nil && sleep == nil && symptoms.isEmpty && note.isEmpty && weight.isEmpty && sys.isEmpty && dia.isEmpty && added.isEmpty && kept.isEmpty }

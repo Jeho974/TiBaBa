@@ -43,7 +43,7 @@ class Field:
         from scipy.ndimage import gaussian_filter
         d=gaussian_filter(s.d,smooth) if smooth else s.d
         v,f,_,_=measure.marching_cubes(d,0,spacing=(s.h,)*3)
-        return v+s.lo,f[:,::-1]
+        return v+s.lo,f
 
 def lerp(a,b,t): return a+(b-a)*t
 def spline(P,n=40):

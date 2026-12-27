@@ -95,7 +95,7 @@ struct OnboardingView: View {
     }
     private var header: some View {
         HStack {
-            Button { step -= 1 } label: { Image(systemName: "chevron.left").font(.headline).frame(width: 44, height: 44) }.accessibilityLabel("Retour")
+            Button { step -= 1 } label: { Image(systemName: "chevron.left").font(.headline).frame(width: 44, height: 44).contentShape(.rect) }.accessibilityLabel("Retour")
             Spacer()
             HStack(spacing: 6) { ForEach(1..<5) { i in Capsule().fill(step == 2 ? Color.white.opacity(i <= step ? 1 : 0.35) : (i <= step ? Tint.rose : Tint.line)).frame(width: i == step ? 26 : 8, height: 8) } }.accessibilityElement().accessibilityLabel("Étape \(step) sur 4")
             Spacer(); Color.clear.frame(width: 44, height: 44)

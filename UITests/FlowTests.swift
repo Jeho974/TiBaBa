@@ -34,7 +34,8 @@ import XCTest
     func testWriteJournalPageAndRejectBadWeight() {
         let a = demo("journal"); let add = a.buttons["addEntry"]; XCTAssertTrue(add.waitForExistence(timeout: 20)); add.tap()
         let n = any(a, "entryNote"); XCTAssertTrue(n.waitForExistence(timeout: 5)); n.tap(); n.typeText("Page essai")
-        a.swipeUp(); let w = a.textFields["entryWeight"]; XCTAssertTrue(w.waitForExistence(timeout: 5)); w.tap(); w.typeText("5")
+        a.swipeUp(); let w = a.textFields["entryWeight"]; XCTAssertTrue(w.waitForExistence(timeout: 5)); sleep(1) // fin du défilement
+        w.tap(); XCTAssertTrue(a.keyboards.firstMatch.waitForExistence(timeout: 5)); w.typeText("5")
         XCTAssertTrue(any(a, "entryError").waitForExistence(timeout: 5)); XCTAssertFalse(a.buttons["saveEntry"].isEnabled)
         w.typeText("5"); a.buttons["saveEntry"].tap()
         XCTAssertTrue(a.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Page essai'")).firstMatch.waitForExistence(timeout: 8))

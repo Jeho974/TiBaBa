@@ -68,11 +68,11 @@ struct AgendaView: View {
         let monday = day - (day.isoWeekday - 1)
         return VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Button { withAnimation(.snappy) { selected = monday - 7 } } label: { Image(systemName: "chevron.left").frame(width: 44, height: 44) }.accessibilityLabel("Semaine précédente")
+                Button { withAnimation(.snappy) { selected = monday - 7 } } label: { Image(systemName: "chevron.left").frame(width: 44, height: 44).contentShape(.rect) }.accessibilityLabel("Semaine précédente")
                 Spacer()
                 VStack(spacing: 2) { Text("\(monday.formatted(.dayMonth)) au \((monday + 6).formatted(.dayMonth))").font(.display(.headline)).ink(); Text(pregnancy.status(on: monday).amenorrhea).font(.caption).inkSoft() }
                 Spacer()
-                Button { withAnimation(.snappy) { selected = monday + 7 } } label: { Image(systemName: "chevron.right").frame(width: 44, height: 44) }.accessibilityLabel("Semaine suivante")
+                Button { withAnimation(.snappy) { selected = monday + 7 } } label: { Image(systemName: "chevron.right").frame(width: 44, height: 44).contentShape(.rect) }.accessibilityLabel("Semaine suivante")
             }.foregroundStyle(Tint.rose).padding(.bottom, 10)
             ForEach(0..<7, id: \.self) { i in
                 let d = monday + i, list = appointments.filter { $0.date.day == d }
@@ -125,8 +125,8 @@ private struct MonthGrid: View {
             HStack {
                 Text(first.formatted(.monthYear).capitalizedFirst).font(.display(.title)).ink().contentTransition(.opacity)
                 Spacer()
-                Button { move(-1) } label: { Image(systemName: "chevron.left").frame(width: 44, height: 44) }.accessibilityLabel("Mois précédent").accessibilityIdentifier("prevMonth")
-                Button { move(1) } label: { Image(systemName: "chevron.right").frame(width: 44, height: 44) }.accessibilityLabel("Mois suivant").accessibilityIdentifier("nextMonth")
+                Button { move(-1) } label: { Image(systemName: "chevron.left").frame(width: 44, height: 44).contentShape(.rect) }.accessibilityLabel("Mois précédent").accessibilityIdentifier("prevMonth")
+                Button { move(1) } label: { Image(systemName: "chevron.right").frame(width: 44, height: 44).contentShape(.rect) }.accessibilityLabel("Mois suivant").accessibilityIdentifier("nextMonth")
             }.foregroundStyle(Tint.rose).font(.headline)
             Grid(horizontalSpacing: 0, verticalSpacing: 4) {
                 GridRow { Text("SA").foregroundStyle(Tint.mauve); ForEach(["L", "M", "M", "J", "V", "S", "D"].indices, id: \.self) { Text(["L", "M", "M", "J", "V", "S", "D"][$0]).frame(maxWidth: .infinity) } }.font(.caption.weight(.semibold)).inkSoft().accessibilityHidden(true)

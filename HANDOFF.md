@@ -16,7 +16,7 @@ Le journal de *iOS Screenshots* contient chaque image réduite : une ligne `@@IM
 - `ImageRenderer` doit rester sur le fil principal (`AlbumPDF.swift`).
 - Une nouvelle poussée annule les workflows en cours sur la branche. Ajouter `[skip ci]` pour un changement de documentation.
 - Dans un dépôt public, les artefacts sont téléchargeables par tout compte GitHub. N’y déposer aucun fichier signé en clair.
-- Les modèles 3D sont générés par `Tools/build_baby.py`. Les reflets RealityKit de type `sheen` donnaient une teinte verdâtre : ne pas les remettre.
+- RealityKit masque les faces vues de dos. `Tools/build_baby.py` refuse donc un maillage retourné : sans ce contrôle, l’app montre l’intérieur du modèle.
 
 ## Publier une version
 1. Mettre à jour `MARKETING_VERSION` dans `project.yml` et `CHANGELOG.md`.

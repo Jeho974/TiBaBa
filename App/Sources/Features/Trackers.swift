@@ -52,7 +52,7 @@ struct KicksView: View {
                             HStack(spacing: 14) {
                                 Text("\(k.count)").font(.system(.title, design: .serif, weight: .medium)).foregroundStyle(Tint.rose).frame(minWidth: 40)
                                 VStack(alignment: .leading, spacing: 6) { Text("\(s.start.day.formatted(.dayMonth)) à \(s.start.timeText)").font(.subheadline.weight(.semibold)).ink(); KickLine(session: s); Text(Format.duration(k.duration)).font(.caption).inkSoft() }.frame(maxWidth: .infinity, alignment: .leading)
-                                Button { removing = s } label: { Image(systemName: "trash").imageScale(.small).inkSoft().frame(width: 44, height: 44) }.accessibilityLabel("Supprimer la séance")
+                                Button { removing = s } label: { Image(systemName: "trash").imageScale(.small).inkSoft().frame(width: 44, height: 44).contentShape(.rect) }.accessibilityLabel("Supprimer la séance")
                             }.padding(.vertical, 4)
                         }
                     }
@@ -119,7 +119,7 @@ struct ContractionsView: View {
                                 Text(Format.duration(c.sample.duration)).font(.subheadline).ink()
                                 Spacer(minLength: 0)
                                 if i + 1 < all.count { Text("+ " + gap(c, all[i + 1])).font(.caption).inkSoft() }
-                                Button { context.delete(c); try? context.save(); live() } label: { Image(systemName: "xmark").imageScale(.small).inkSoft().frame(width: 44, height: 44) }.accessibilityLabel("Supprimer la contraction de \(c.start.timeText)")
+                                Button { context.delete(c); try? context.save(); live() } label: { Image(systemName: "xmark").imageScale(.small).inkSoft().frame(width: 44, height: 44).contentShape(.rect) }.accessibilityLabel("Supprimer la contraction de \(c.start.timeText)")
                             }
                         }
                     }
