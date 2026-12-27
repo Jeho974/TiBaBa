@@ -7,7 +7,7 @@ import TiBaBaCore
     static func make(profile: Profile, pages: [Page]) throws -> URL {
         let size = CGSize(width: 595, height: 842), box = CGRect(origin: .zero, size: size)
         let url = URL.temporaryDirectory.appending(path: "Album-TiBaBa.pdf"), preg = profile.pregnancy
-        let data = UIGraphicsPDFRenderer(bounds: box).pdfData { ctx in
+        let data = UIGraphicsPDFRenderer(bounds: box).pdfData { ctx in MainActor.assumeIsolated {
             func draw<V: View>(_ v: V) {
                 ctx.beginPage()
                 let r = ImageRenderer(content: v.frame(width: size.width, height: size.height).environment(\.colorScheme, .light)); r.proposedSize = .init(size)
@@ -15,7 +15,7 @@ import TiBaBaCore
             }
             draw(Cover(profile: profile, pregnancy: preg))
             for (i, p) in pages.enumerated() { draw(Leaf(page: p, term: preg?.status(on: p.day).amenorrhea, number: i + 1)) }
-        }
+        } }
         try data.write(to: url, options: [.atomic, .completeFileProtection])
         return url
     }

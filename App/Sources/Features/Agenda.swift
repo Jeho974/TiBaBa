@@ -31,7 +31,7 @@ struct AgendaView: View {
             .paper().navigationTitle("Agenda")
             .toolbar { ToolbarItem(placement: .primaryAction) { Button { editor = .new(day.date(hour: 9), nil) } label: { Image(systemName: "plus") }.accessibilityLabel("Ajouter un rendez-vous").accessibilityIdentifier("addAppointment") } }
             .sheet(item: $editor) { AppointmentEditor(target: $0) }
-            .sheet(item: $step) { s in StepSheet(step: s, pregnancy: pregnancy, booked: appointments.first { $0.stepID == s.id }) { step = nil; DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { editor = $0 } } }
+            .sheet(item: $step) { s in StepSheet(step: s, pregnancy: pregnancy, booked: appointments.first { $0.stepID == s.id }) { next in step = nil; DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { editor = next } } }
         }
     }
 

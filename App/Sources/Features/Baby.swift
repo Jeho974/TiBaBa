@@ -174,7 +174,7 @@ struct WeekDial: View {
         if var m = e.components[ModelComponent.self] {
             m.materials = m.materials.map { mat in
                 guard var p = mat as? PhysicallyBasedMaterial else { return mat }
-                p.roughness = 0.52; p.metallic = 0; p.specular = 0.35
+                p.roughness = 0.52; p.metallic = .init(floatLiteral: 0); p.specular = 0.35
                 p.sheen = .init(tint: .init(red: 1, green: 0.62, blue: 0.55, alpha: 1))
                 p.emissiveColor = .init(color: .init(red: 0.95, green: 0.42, blue: 0.34, alpha: 1), texture: p.baseColor.texture); p.emissiveIntensity = 0.10
                 return p
