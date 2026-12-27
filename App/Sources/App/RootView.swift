@@ -43,6 +43,7 @@ struct MainTabs: View {
             Tab("Journal", systemImage: "book.closed", value: AppTab.journal) { JournalView(profile: profile, pregnancy: pregnancy) }
             Tab("Outils", systemImage: "square.grid.2x2", value: AppTab.tools) { ToolsView(profile: profile, pregnancy: pregnancy) }
         }
+        .tint(model.tab == .baby ? Color(hex: 0xF2A3BC) : Tint.rose)
         .sensoryFeedback(.selection, trigger: model.tab)
     }
 }

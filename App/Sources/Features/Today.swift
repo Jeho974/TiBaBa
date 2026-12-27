@@ -58,7 +58,7 @@ struct TodayView: View {
                         Text(model.today.formatted(.full).capitalizedFirst).font(.subheadline).opacity(0.9)
                     }
                     Spacer()
-                    Button { settings = true } label: { Image(systemName: "gearshape").font(.title3).frame(width: 46, height: 46).glassIfAvailable(Circle()) }.accessibilityLabel("Réglages").accessibilityIdentifier("settings")
+                    Button { settings = true } label: { Image(systemName: "gearshape").font(.title3).frame(width: 46, height: 46).glassIfAvailable(Circle()).environment(\.colorScheme, .dark) }.accessibilityLabel("Réglages").accessibilityIdentifier("settings")
                 }.padding(.horizontal, 20).padding(.top, 66)
                 ZStack {
                     ProgressRing(progress: status.progress).padding(8)

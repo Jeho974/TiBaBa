@@ -223,7 +223,7 @@ private struct Comparison: View {
                     pic(b, g.size); pic(a, g.size).mask(alignment: .leading) { Rectangle().frame(width: g.size.width * cut) }
                     Rectangle().fill(.white).frame(width: 3).offset(x: g.size.width * cut - 1.5)
                     Image(systemName: "arrow.left.and.right").font(.footnote.weight(.bold)).foregroundStyle(Color(hex: 0x8E3A5C)).frame(width: 42, height: 42).background(.white, in: .circle).shadow(radius: 6).offset(x: g.size.width * cut - 21)
-                }.contentShape(.rect).gesture(DragGesture(minimumDistance: 4).onChanged { cut = min(0.97, max(0.03, $0.location.x / g.size.width)) })
+                }.contentShape(.rect).gesture(DragGesture(minimumDistance: 24).onChanged { cut = min(0.97, max(0.03, $0.location.x / g.size.width)) })
             }.frame(height: 340).clipShape(.rect(cornerRadius: 28, style: .continuous)).overlay(alignment: .bottom) { HStack { label(a); Spacer(); label(b) }.padding(14) }
                 .accessibilityElement().accessibilityLabel("Comparaison de deux photos de ventre").accessibilityValue("\(Int(cut * 100)) %").accessibilityAdjustableAction { cut = min(0.97, max(0.03, cut + ($0 == .increment ? 0.1 : -0.1))) }
         }

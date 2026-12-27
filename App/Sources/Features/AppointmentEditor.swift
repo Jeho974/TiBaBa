@@ -34,6 +34,20 @@ struct AppointmentEditor: View {
     @State private var preview: URL?
     @State private var error: String?
 
+    /// Les valeurs sont prêtes dès le premier affichage.
+    init(target: EditorTarget) {
+        self.target = target
+        switch target {
+        case let .new(d, s):
+            _date = State(initialValue: d)
+            if let s { _title = State(initialValue: s.title); _category = State(initialValue: s.category); _stepID = State(initialValue: s.id) }
+        case let .edit(a):
+            _title = State(initialValue: a.title); _date = State(initialValue: a.date); _category = State(initialValue: a.kind)
+            _place = State(initialValue: a.place); _notes = State(initialValue: a.notes); _reminder = State(initialValue: a.reminder)
+            _stepID = State(initialValue: a.stepID); _kept = State(initialValue: a.attachments)
+        }
+    }
+
     private var existing: Appointment? { if case let .edit(a) = target { a } else { nil } }
 
     var body: some View {
@@ -67,7 +81,6 @@ struct AppointmentEditor: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Annuler") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) { Button("Enregistrer", action: save).disabled(title.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("saveAppointment") }
             }
-            .onAppear(perform: load)
             .onChange(of: photos) { _, items in Task { for i in items { if let d = try? await i.loadTransferable(type: Data.self), let small = Images.compress(d) { pending.append(.init(name: "Photo \(kept.count + pending.count + 1).jpg", data: small, isImage: true)) } else { error = "Une photo n’a pas pu être lue." } }; photos = [] } }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf, .image, .plainText], allowsMultipleSelection: true, onCompletion: importFiles)
             .quickLookPreview($preview)
@@ -76,13 +89,6 @@ struct AppointmentEditor: View {
     }
     private func fileRow(_ name: String, _ image: Bool, open: @escaping () -> Void, delete: @escaping () -> Void) -> some View {
         HStack { Button(action: open) { Label(name, systemImage: image ? "photo" : "doc.text").lineLimit(1) }.buttonStyle(.borderless); Spacer(); Button(role: .destructive, action: delete) { Image(systemName: "xmark.circle.fill").inkSoft().frame(width: 44, height: 44) }.buttonStyle(.borderless).accessibilityLabel("Retirer \(name)") }
-    }
-    private func load() {
-        guard title.isEmpty else { return }
-        switch target {
-        case let .new(d, s): date = d; if let s { title = s.title; category = s.category; stepID = s.id }
-        case let .edit(a): title = a.title; date = a.date; category = a.kind; place = a.place; notes = a.notes; reminder = a.reminder; stepID = a.stepID; kept = a.attachments
-        }
     }
     private func importFiles(_ r: Result<[URL], Error>) {
         guard case let .success(urls) = r else { error = "Le fichier n’a pas pu être ouvert."; return }

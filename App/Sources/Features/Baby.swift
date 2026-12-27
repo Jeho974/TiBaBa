@@ -36,7 +36,7 @@ struct BabyView: View {
             }
         }
         .onAppear { week = model.babyWeek ?? (week == 0 ? current : week); model.babyWeek = nil }
-        .sheet(isPresented: $info) { about.presentationDetents([.medium, .large]) }
+        .sheet(isPresented: $info) { about.tint(Tint.rose).presentationDetents([.medium, .large]) }
     }
 
     private var top: some View {
@@ -58,7 +58,7 @@ struct BabyView: View {
         }.foregroundStyle(.white).padding(.horizontal, 20).padding(.top, 8)
     }
     private var sizeText: String { let g = Growth.at(week: shown); return [g.lengthText, g.weightText].compactMap { $0 }.joined(separator: " · ").nonEmpty ?? "Un point minuscule" }
-    private func round(_ icon: String, _ label: String, _ act: @escaping () -> Void) -> some View { Button(action: act) { Image(systemName: icon).font(.headline).frame(width: 44, height: 44).glassIfAvailable(Circle()) }.accessibilityLabel(label) }
+    private func round(_ icon: String, _ label: String, _ act: @escaping () -> Void) -> some View { Button(action: act) { Image(systemName: icon).font(.headline).frame(width: 44, height: 44).glassIfAvailable(Circle()).environment(\.colorScheme, .dark) }.accessibilityLabel(label) }
 
     private func caption(_ f: Focus) -> some View {
         VStack(alignment: .leading, spacing: 6) {
