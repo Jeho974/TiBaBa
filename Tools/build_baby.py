@@ -54,6 +54,12 @@ def cordmat(name='cordon',col=(.86,.66,.64,1)):
     b.inputs['Base Color'].default_value=col; b.inputs['Roughness'].default_value=.35; b.inputs['Subsurface Weight'].default_value=.3; b.inputs['Subsurface Radius'].default_value=(.8,.35,.35); b.inputs['Subsurface Scale'].default_value=.05
     return m
 def pose(v,c,s): v=(v-c)*s; return np.column_stack([-v[:,0],-v[:,1],v[:,2]])
+def grade(path):
+    """Réchauffe et éclaircit le rendu pour l'accorder au modèle 3D."""
+    from PIL import Image
+    a=np.asarray(Image.open(path).convert('RGBA')).astype(float)/255; c=a[...,:3]; l=(c@[.2126,.7152,.0722])[...,None]
+    c=(l+(c-l)*1.22).clip(0,1); c=c**.86*np.array([1.10,1.03,.99]); c=np.where(c>.8,.8+.2*np.tanh((c-.8)/.2),c).clip(0,1)
+    Image.fromarray((np.dstack([c,a[...,3]])*255).round().astype('uint8')).save(path,optimize=True)
 def outward(v,f):
     """RealityKit masque les faces vues de dos : le maillage doit être orienté vers l'extérieur."""
     vol=sum((v[f[:,0]]*np.cross(v[f[:,i]],v[f[:,i+1]])).sum()/6 for i in range(1,f.shape[1]-1)); assert vol>0,'maillage retourné'
@@ -65,7 +71,7 @@ def build(week,what):
         s.render.film_transparent=True; s.render.resolution_x=s.render.resolution_y=840; s.cycles.samples=40
         world((.55,.33,.34),.55); light((-2.6,-3,3),170,1.6,(1,.92,.86)); light((3.2,1.6,1.6),230,1.6,(1,.55,.48)); light((-3,2.2,-.5),110,2,(.95,.55,.75)); light((0,-3,-3),30,3,(1,.72,.75))
         cam((0,-6.2,.9),(0,0,-.02),100)
-        d=f'{ASSETS}/bebe-{week:02d}.imageset'; os.makedirs(d,exist_ok=True); s.render.image_settings.color_mode='RGBA'; s.render.filepath=d+'/b.png'; bpy.ops.render.render(write_still=True)
+        d=f'{ASSETS}/bebe-{week:02d}.imageset'; os.makedirs(d,exist_ok=True); s.render.image_settings.color_mode='RGBA'; s.render.filepath=d+'/b.png'; bpy.ops.render.render(write_still=True); grade(d+'/b.png')
         open(d+'/Contents.json','w').write('{"images":[{"idiom":"universal","filename":"b.png"}],"info":{"author":"xcode","version":1}}')
     if 'usdz' in what:
         s=reset(); o=obj(pose(v,C,S),f,'bebe'); bpy.context.view_layer.objects.active=o; o.select_set(True)
