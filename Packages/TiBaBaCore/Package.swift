@@ -1,4 +1,4 @@
-// swift-tools-version: 5.10
+// swift-tools-version: 6.0
 import PackageDescription
 
 let package = Package(
@@ -8,5 +8,6 @@ let package = Package(
     targets: [
         .target(name: "TiBaBaCore", resources: [.process("Resources")]),
         .testTarget(name: "TiBaBaCoreTests", dependencies: ["TiBaBaCore"]),
-    ]
+    ],
+    swiftLanguageModes: [.v5]
 )
