@@ -37,3 +37,6 @@ L’app ne fait aucune requête réseau : tous les parcours sont donc des essais
 
 ## Non testé automatiquement
 À vérifier sur un iPhone réel : Face ID, Santé, Calendrier, appareil photo, réception d’une notification, activité en direct, Siri et fluidité 3D.
+
+## Incident connu
+Le 27 décembre 2026, une exécution des parcours d’interface s’est figée jusqu’à la limite de 60 minutes, sans journal exploitable. La même version de l’app est passée ensuite en entier (14 sur 14). La cause n’est pas établie. Chaque parcours a désormais une limite de durée, pour que le rapport nomme un éventuel blocage.
