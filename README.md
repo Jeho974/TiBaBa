@@ -4,6 +4,11 @@ Application iPhone de suivi de grossesse, entièrement en français. Elle foncti
 
 > TiBaBa informe et organise. Ce n’est pas un dispositif médical et elle ne remplace pas un professionnel de santé. En cas de doute, appelez votre maternité ou le 15.
 
+![Accueil, tableau de bord, bébé en 3D et guide de la semaine](docs/captures/1.jpg)
+![Agenda, courbes, outils et alimentation](docs/captures/2.jpg)
+
+_Captures du simulateur, avec des données fictives._
+
 ## Ce que fait l’app
 
 - **Aujourd’hui** : terme en semaines et en jours, taille moyenne de bébé, conseil, prochain rendez-vous, chemin parcouru.

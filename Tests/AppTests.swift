@@ -25,7 +25,10 @@ import TiBaBaCore
     func testMigrationPlanOpensV1Store() throws {
         let url = temp()
         do { let s = Schema(versionedSchema: SchemaV1.self); let c = try ModelContainer(for: s, configurations: ModelConfiguration(schema: s, url: url, cloudKitDatabase: .none)); c.mainContext.insert(JournalEntry(date: .now)); try c.mainContext.save() }
-        XCTAssertEqual(try Database.container(url: url).mainContext.fetchCount(FetchDescriptor<JournalEntry>()), 1)
+        // Le contexte ne retient pas son conteneur : il faut le garder le temps de la lecture.
+        let reopened = try Database.container(url: url)
+        XCTAssertEqual(try reopened.mainContext.fetchCount(FetchDescriptor<JournalEntry>()), 1)
+        withExtendedLifetime(reopened) {}
         XCTAssertEqual(TiBaBaMigrations.stages.count, TiBaBaMigrations.schemas.count - 1)
     }
     func testUnreadableStoreFailsWithoutBeingDeleted() throws {
