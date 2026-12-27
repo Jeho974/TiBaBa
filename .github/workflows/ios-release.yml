@@ -1,0 +1,109 @@
+name: iOS Release
+# Se lance uniquement sur un tag de version ou à la main : jamais depuis une pull request.
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  archive:
+    name: Archive non signée
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - name: Vérifier la version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          grep -q "MARKETING_VERSION: \"${GITHUB_REF_NAME#v}\"" project.yml
+      - name: Archiver
+        run: |
+          mkdir -p build/logs dist
+          xcodebuild archive -project TiBaBa.xcodeproj -scheme TiBaBa -configuration Release -destination "generic/platform=iOS" -archivePath build/TiBaBa.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" > build/logs/archive.log 2>&1 || { grep -E "error:" build/logs/archive.log | sort -u; exit 1; }
+          V=$(/usr/libexec/PlistBuddy -c "Print :ApplicationProperties:CFBundleShortVersionString" build/TiBaBa.xcarchive/Info.plist)
+          mkdir -p build/ipa/Payload; cp -R build/TiBaBa.xcarchive/Products/Applications/TiBaBa.app build/ipa/Payload/
+          (cd build/ipa && zip -qry "../../dist/TiBaBa-$V-NON-SIGNE.ipa" Payload)
+          (cd build && ditto -c -k --keepParent TiBaBa.xcarchive "../dist/TiBaBa-$V.xcarchive.zip")
+          xcodebuild -version > dist/OUTILS.txt
+          (cd dist && shasum -a 256 *.ipa *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt && du -h *)
+          test -f build/ipa/Payload/TiBaBa.app/PlugIns/TiBaBaWidgets.appex/Info.plist
+          test -f build/ipa/Payload/TiBaBa.app/PrivacyInfo.xcprivacy
+          lipo -archs build/ipa/Payload/TiBaBa.app/TiBaBa
+      - uses: actions/upload-artifact@v6
+        with: { name: livraison, path: dist, retention-days: 30 }
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: journaux-archive, path: build/logs, retention-days: 14 }
+
+  publish:
+    name: Publier la release
+    needs: archive
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v7
+        with: { name: livraison, path: dist }
+      - name: Créer ou compléter la release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V="${GITHUB_REF_NAME#v}"
+          awk -v v="$V" '$0 ~ "^## " v {p=1; next} /^## / {p=0} p' CHANGELOG.md > notes.md
+          printf '\n### Installation\n\nLe fichier `NON-SIGNE.ipa` **ne s’installe pas directement sur un iPhone**. Il doit être signé avec votre propre compte Apple. Voir « Signer et installer » dans le README.\n' >> notes.md
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 && gh release upload "$GITHUB_REF_NAME" dist/* --clobber || gh release create "$GITHUB_REF_NAME" dist/* --title "TiBaBa $V" --notes-file notes.md --verify-tag
+
+  # Signature : ignorée tant que la variable SIGNING_ENABLED n'est pas activée.
+  # Les secrets vivent dans l'environnement protégé « signature-ios ». L'IPA signé reste un artefact privé du run, jamais une release publique.
+  signed:
+    name: IPA signé
+    needs: archive
+    if: vars.SIGNING_ENABLED == 'true' && github.repository_owner == github.actor
+    runs-on: macos-26
+    timeout-minutes: 45
+    environment: signature-ios
+    steps:
+      - uses: actions/checkout@v6
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - name: Signer et exporter
+        env:
+          P12: ${{ secrets.IOS_CERTIFICATE_P12 }}
+          P12_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          PROFILE_APP: ${{ secrets.IOS_PROFILE_APP }}
+          PROFILE_WIDGETS: ${{ secrets.IOS_PROFILE_WIDGETS }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          for v in P12 P12_PASSWORD PROFILE_APP PROFILE_WIDGETS TEAM; do [ -n "${!v}" ] || { echo "Secret manquant : $v"; exit 1; }; done
+          K="$RUNNER_TEMP/s.keychain-db"; KP=$(uuidgen); security create-keychain -p "$KP" "$K"; security set-keychain-settings -lut 3600 "$K"; security unlock-keychain -p "$KP" "$K"
+          echo "$P12" | base64 -d > "$RUNNER_TEMP/c.p12"; security import "$RUNNER_TEMP/c.p12" -k "$K" -P "$P12_PASSWORD" -T /usr/bin/codesign; rm "$RUNNER_TEMP/c.p12"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KP" "$K" > /dev/null; security list-keychains -d user -s "$K" login.keychain-db
+          D="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; mkdir -p "$D"
+          name() { echo "$1" | base64 -d > "$RUNNER_TEMP/p"; security cms -D -i "$RUNNER_TEMP/p" > "$RUNNER_TEMP/p.plist"; local u; u=$(/usr/libexec/PlistBuddy -c "Print UUID" "$RUNNER_TEMP/p.plist"); cp "$RUNNER_TEMP/p" "$D/$u.mobileprovision"; /usr/libexec/PlistBuddy -c "Print Name" "$RUNNER_TEMP/p.plist"; }
+          A=$(name "$PROFILE_APP"); W=$(name "$PROFILE_WIDGETS")
+          python3 - "$A" "$W" "$TEAM" <<'P'
+          import re,sys,plistlib
+          a,w,t=sys.argv[1:]; s=open('project.yml').read()
+          s=s.replace('CODE_SIGN_STYLE: Automatic','CODE_SIGN_STYLE: Manual').replace('DEVELOPMENT_TEAM: ""',f'DEVELOPMENT_TEAM: "{t}"')
+          s=s.replace('        PRODUCT_BUNDLE_IDENTIFIER: fr.tibaba.app\n',f'        PRODUCT_BUNDLE_IDENTIFIER: fr.tibaba.app\n        PROVISIONING_PROFILE_SPECIFIER: "{a}"\n').replace('        PRODUCT_BUNDLE_IDENTIFIER: fr.tibaba.app.widgets\n',f'        PRODUCT_BUNDLE_IDENTIFIER: fr.tibaba.app.widgets\n        PROVISIONING_PROFILE_SPECIFIER: "{w}"\n')
+          open('project.yml','w').write(s)
+          plistlib.dump({'method':'release-testing','teamID':t,'signingStyle':'manual','provisioningProfiles':{'fr.tibaba.app':a,'fr.tibaba.app.widgets':w}},open('build-export.plist','wb'))
+          P
+          xcodegen generate
+          xcodebuild archive -project TiBaBa.xcodeproj -scheme TiBaBa -configuration Release -destination "generic/platform=iOS" -archivePath build/S.xcarchive CODE_SIGN_IDENTITY="Apple Distribution" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" | grep -E "error:|ARCHIVE"
+          xcodebuild -exportArchive -archivePath build/S.xcarchive -exportOptionsPlist build-export.plist -exportPath dist | grep -E "error:|EXPORT"
+      - uses: actions/upload-artifact@v6
+        with: { name: ipa-signe, path: "dist/*.ipa", retention-days: 7 }
+      - name: Nettoyer
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/s.keychain-db" || true; rm -rf "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
