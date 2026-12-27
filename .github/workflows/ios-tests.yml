@@ -22,6 +22,7 @@ jobs:
       - id: setup
         uses: ./.github/actions/setup
       - name: Compiler les tests
+        id: compile
         run: |
           set -o pipefail; mkdir -p build/logs
           xcodebuild build-for-testing -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- > build/logs/build.log 2>&1 || { grep -E "error:" build/logs/build.log | sort -u | head -60; exit 1; }
@@ -30,7 +31,7 @@ jobs:
           set -o pipefail
           xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData -only-testing:TiBaBaTests -resultBundlePath build/unit.xcresult 2>&1 | tee build/logs/unit.log | grep -E "Test Case.*(passed|failed)|error:|Executed|\*\*"
       - name: Parcours d’interface
-        if: success() || failure()
+        if: always() && steps.compile.outcome == 'success'
         run: |
           set -o pipefail
           xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData -only-testing:TiBaBaUITests/FlowTests -parallel-testing-enabled NO -resultBundlePath build/ui.xcresult 2>&1 | tee build/logs/ui.log | grep -E "Test Case.*(passed|failed)|error:|Executed|AUDIT|measured|\*\*"

@@ -130,8 +130,12 @@ struct WeekDial: View {
 
 /// État de la scène 3D, indépendant de la vue pour être testé.
 @MainActor @Observable final class BabyScene {
-    var yaw: Float = 0.45, pitch: Float = 0.05, zoom: Float = 1, lift: Float = 0
-    var surroundings = false, headDown = false
+    var yaw: Float = 0.45
+    var pitch: Float = 0.05
+    var zoom: Float = 1
+    var lift: Float = 0
+    var surroundings = false
+    var headDown = false
     var failed = false
     @ObservationIgnored let root = Entity()
     @ObservationIgnored let spin = Entity()
