@@ -34,7 +34,14 @@ import XCTest
     func testWriteJournalPageAndRejectBadWeight() {
         let a = demo("journal"); let add = a.buttons["addEntry"]; XCTAssertTrue(add.waitForExistence(timeout: 20)); add.tap()
         let n = any(a, "entryNote"); XCTAssertTrue(n.waitForExistence(timeout: 5)); n.tap(); n.typeText("Page essai")
-        a.swipeUp(); let w = a.textFields["entryWeight"]; XCTAssertTrue(w.waitForExistence(timeout: 5)); sleep(1) // fin du défilement
+        let w = a.textFields["entryWeight"]; XCTAssertTrue(w.waitForExistence(timeout: 5))
+        // Amène le champ entre la barre du haut et le milieu de l’écran, au-dessus du clavier.
+        let high = a.frame.height * 0.2, low = a.frame.height * 0.5
+        for _ in 0..<8 where !(high...low).contains(w.frame.midY) {
+            let from = a.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.45)), shift = max(-200, min(200, a.frame.height * 0.35 - w.frame.midY))
+            from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: shift)), withVelocity: .slow, thenHoldForDuration: 0.3)
+        }
+        XCTAssertTrue(w.isHittable)
         w.tap(); XCTAssertTrue(a.keyboards.firstMatch.waitForExistence(timeout: 5)); w.typeText("5")
         XCTAssertTrue(any(a, "entryError").waitForExistence(timeout: 5)); XCTAssertFalse(a.buttons["saveEntry"].isEnabled)
         w.typeText("5"); a.buttons["saveEntry"].tap()
