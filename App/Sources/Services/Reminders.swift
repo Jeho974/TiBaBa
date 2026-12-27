@@ -41,4 +41,7 @@ enum Reminders {
     }
 }
 
-extension String { var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() } }
+extension String {
+    /// « de Camille », « d’Alex ».
+    var withDe: String { "aeiouyh".contains(folding(options: .diacriticInsensitive, locale: nil).lowercased().prefix(1)) && !isEmpty ? "d’" + self : "de " + self }
+    var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() } }

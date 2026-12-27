@@ -31,9 +31,9 @@ struct KicksView: View {
                         ForEach(0..<3) { i in Circle().fill(Tint.rose.opacity(0.10)).scaleEffect(1 + CGFloat(i) * 0.14) }
                         Circle().fill(RadialGradient(colors: [Color(hex: 0xF7BFC0), Color(hex: 0xC2587C)], center: .init(x: 0.35, y: 0.28), startRadius: 0, endRadius: 210))
                         VStack(spacing: 0) {
-                            Image("tool-pieds").resizable().scaledToFit().frame(height: 86)
-                            Text("\(live?.times.count ?? 0)").font(.system(size: 76, weight: .medium, design: .serif)).contentTransition(.numericText()).foregroundStyle(.white)
-                            Text(live == nil ? "Toucher au premier coup" : "Toucher à chaque coup").font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+                            Image("tool-pieds").resizable().scaledToFit().frame(height: 70)
+                            Text("\(live?.times.count ?? 0)").font(.system(size: 70, weight: .medium, design: .serif)).contentTransition(.numericText()).foregroundStyle(.white)
+                            Text(live == nil ? "Toucher au premier coup" : "Toucher à chaque coup").font(.footnote.weight(.semibold)).multilineTextAlignment(.center).frame(width: 150).foregroundStyle(.white)
                         }.shadow(color: Color(hex: 0x6E2A48).opacity(0.55), radius: 5)
                     }.frame(width: 250, height: 250).padding(.vertical, 34).phaseAnimator([1.0, 1.05, 1.0], trigger: pulse) { v, s in v.scaleEffect(s) } animation: { _ in .spring(duration: 0.22, bounce: 0.5) }
                 }.buttonStyle(PressStyle()).sensoryFeedback(.impact(weight: .medium), trigger: pulse).accessibilityLabel("Compter un mouvement").accessibilityValue("\(live?.times.count ?? 0)").accessibilityIdentifier("kick")

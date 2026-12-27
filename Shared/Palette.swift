@@ -31,6 +31,7 @@ enum Tint {
     static let alert = Color(light: 0xB3261E, dark: 0xFF9C92)
     static let alertFill = Color(light: 0xB3261E, dark: 0xB3403A)
     static let alertSoft = Color(light: 0xFBE0DC, dark: 0x4B2220)
+    static let track = Color(light: 0xE9D6CE, dark: 0x4A3344)
     static let line = Color(light: 0xEAD9D2, dark: 0x3D2A38)
 }
 

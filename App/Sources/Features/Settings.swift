@@ -24,7 +24,7 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            Form { Group {
                 Section {
                     TextField("Votre prénom ou surnom", text: $profile.parentName).accessibilityIdentifier("setMom"); TextField("Deuxième parent", text: $profile.partnerName); TextField("Prénom ou surnom du bébé", text: $profile.babyName)
                     Picker("Bébé est", selection: $profile.babySex) { Text("Une surprise").tag(""); Text("Une fille").tag("f"); Text("Un garçon").tag("m") }
@@ -57,7 +57,7 @@ struct SettingsView: View {
                     NavigationLink("Politique de confidentialité") { PrivacyView() }; NavigationLink("Sources") { SourcesView() }
                     LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
                 } header: { header("À propos") } footer: { Text("TiBaBa n’est pas un dispositif médical. Elle informe et organise, sans établir de diagnostic.") }
-            }
+            }.listRowBackground(Tint.surface) }
             .scrollContentBackground(.hidden).paper().navigationTitle("Réglages").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("OK") { dismiss() }.accessibilityIdentifier("closeSettings") } }
             .onDisappear { if profile.modelContext != nil { try? context.save(); model.publish(context) } }

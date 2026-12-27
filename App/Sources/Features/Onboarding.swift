@@ -5,7 +5,7 @@ import TiBaBaCore
 /// Saisie de la datation, partagée par l’accueil et les réglages.
 struct DatingDraft: Equatable {
     var kind: Dating.Kind = .lastPeriod
-    var date = Date.now
+    var date = (Day(.now) - 49).date()
     var cycle = 28
     var weeks = 12, days = 0
     var embryoAge = 5
@@ -44,7 +44,7 @@ struct DatingForm: View {
         VStack(alignment: .leading, spacing: 18) {
             Flow {
                 ForEach(Dating.Kind.allCases) { k in
-                    Button { withAnimation(.snappy) { draft.kind = k; draft.date = k == .dueDate ? (today + 140).date() : min(max(draft.date, range.lowerBound), today.date()) } } label: {
+                    Button { withAnimation(.snappy) { draft.kind = k; draft.date = switch k { case .dueDate: (today + 140).date(); case .lastPeriod: (today - 49).date(); case .conception: (today - 35).date(); case .ivf: (today - 21).date(); case .ultrasound: today.date() } } } label: {
                         Text(short(k)).font(.subheadline.weight(.semibold)).foregroundStyle(draft.kind == k ? .white : Tint.ink).padding(.horizontal, 16).frame(minHeight: 44).background(draft.kind == k ? Tint.roseFill : Tint.surface, in: .capsule)
                     }.buttonStyle(PressStyle()).accessibilityAddTraits(draft.kind == k ? .isSelected : [])
                 }
@@ -55,7 +55,7 @@ struct DatingForm: View {
                 if draft.kind == .ultrasound { Divider(); Stepper("Terme : \(draft.weeks) SA", value: $draft.weeks, in: 4...42).padding(.vertical, 10); Divider(); Stepper("et \(Format.plural(draft.days, "jour"))", value: $draft.days, in: 0...6).padding(.vertical, 10) }
                 if draft.kind == .ivf { Divider(); Stepper("Embryon de \(Format.plural(draft.embryoAge, "jour"))", value: $draft.embryoAge, in: 0...7).padding(.vertical, 10) }
                 Divider()
-                Picker("Grossesse", selection: $draft.babies) { Text("Un bébé").tag(1); Text("Jumeaux").tag(2); Text("Triplés ou plus").tag(3) }.frame(minHeight: 52)
+                HStack { Text("Grossesse"); Spacer(); Picker("Grossesse", selection: $draft.babies) { Text("Un bébé").tag(1); Text("Jumeaux").tag(2); Text("Triplés ou plus").tag(3) }.labelsHidden() }.frame(minHeight: 52)
             }.ink().padding(.horizontal, 18).padding(.vertical, 6).surface()
             if let e = draft.pregnancy.validate(on: today) { Label(e.message, systemImage: "exclamationmark.circle").font(.subheadline).foregroundStyle(Tint.alert).accessibilityIdentifier("datingError") }
         }.sensoryFeedback(.selection, trigger: draft.kind)
@@ -166,7 +166,7 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 16) {
                 promise("lock", "Vos données restent sur cet iPhone", "Aucun compte, aucune publicité, aucun suivi.")
                 promise("stethoscope", "TiBaBa informe, sans remplacer un soignant", "Au moindre doute, appelez votre maternité ou le 15.")
-            }.padding(20).surface(fill: Tint.sunken)
+            }.padding(20).frame(maxWidth: .infinity, alignment: .leading).surface(fill: Tint.sunken)
             Spacer()
             Button("Entrer dans TiBaBa") { create() }.buttonStyle(MainButtonStyle()).accessibilityIdentifier("finish")
         }.padding(24)

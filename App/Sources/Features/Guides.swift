@@ -57,7 +57,7 @@ struct WellbeingView: View {
                     }
                 }
             }.padding(20)
-        }.paper().navigationTitle("Bien-être").navigationBarTitleDisplayMode(.inline).searchable(text: $search, prompt: "Sommeil, nausées, douleur…")
+        }.paper().navigationTitle("Bien-être").navigationBarTitleDisplayMode(.inline).searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Sommeil, nausées, douleur…")
     }
 }
 
@@ -207,7 +207,7 @@ struct LeaveView: View {
                     row("\(p.birthLeaveDays)", "jours ouvrables", "Congé de naissance, payé par l’employeur."); row("\(p.mandatoryDays)", "jours obligatoires", "À prendre juste après le congé de naissance."); row("\(p.optionalDays)", "jours au choix", "En une ou deux fois, d’au moins 5 jours chacune, avant le \(p.deadline.formatted()) si bébé naît à la date prévue.")
                     Text("Prévenez l’employeur au plus tard le \(p.notifyBy.formatted()), un mois avant la date prévue.").font(.subheadline.weight(.semibold)).foregroundStyle(Tint.mauve)
                     SourceLink(id: "paternite")
-                }.padding(22).background(Tint.lilac, in: .rect(cornerRadius: 32, style: .continuous))
+                }.padding(22).frame(maxWidth: .infinity, alignment: .leading).background(Tint.lilac, in: .rect(cornerRadius: 32, style: .continuous))
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Congé supplémentaire de naissance").font(.display(.title)).ink().accessibilityAddTraits(.isHeader)
                     Text("Depuis le 1er juillet 2026, chaque parent peut prendre un ou deux mois de plus, ensemble ou à tour de rôle, après le congé maternité ou paternité.").ink().lineSpacing(4)

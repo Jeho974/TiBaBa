@@ -1,6 +1,6 @@
-Aaron | m |  | 
+Aaron | m | hébreu | sens discuté
 Abel | m | hébreu | souffle
-Achille | m |  | 
+Achille | m | grec | sens discuté
 Adam | m | hébreu | homme, terre
 Adrien | m | latin | d’Hadria
 Adèle | f | germanique | noble
@@ -11,7 +11,7 @@ Ali | m | arabe | élevé
 Alice | f | germanique | de noble lignée
 Alix | x | germanique | de noble lignée
 Alma | f | latin | nourricière
-Amaury | m | germanique | 
+Amaury | m | germanique | puissance au travail
 Ambre | f | arabe | la résine précieuse
 Ambroise | m | grec | immortel
 Anatole | m | grec | de l’orient
@@ -24,7 +24,7 @@ Antoine | m | latin | de la famille des Antonii
 Antonin | m | latin | de la famille des Antonii
 Apolline | f | grec | consacrée à Apollon
 Ariane | f | grec | très sainte
-Arthur | m | celtique | 
+Arthur | m | celtique | ours, selon l’usage
 Auguste | m | latin | vénérable
 Augustin | m | latin | vénérable
 Aurore | f | latin | lever du jour
@@ -32,14 +32,14 @@ Aurélien | m | latin | doré
 Ava | f |  | 
 Axel | m | hébreu | forme scandinave d’Absalon, père de la paix
 Baptiste | m | grec | qui baptise
-Barnabé | m |  | 
+Barnabé | m | araméen | fils de consolation
 Basile | m | grec | roi
 Bastien | m | grec | vénérable
 Benjamin | m | hébreu | fils de la droite
 Benoît | m | latin | béni
 Blanche | f | germanique | claire
 Bérénice | f | grec | qui porte la victoire
-Camille | x |  | 
+Camille | x | latin | jeune servant des cérémonies
 Capucine | f | italien | la fleur
 Charles | m | germanique | homme libre
 Charlie | x | germanique | diminutif de Charles
@@ -62,20 +62,20 @@ David | m | hébreu | aimé
 Denis | m | grec | consacré à Dionysos
 Diane | f | latin | déesse de la chasse
 Eden | x | hébreu | délice
-Edgar | m | germanique | 
+Edgar | m | anglo-saxon | lance prospère
 Eloi | m | latin | élu
 Emma | f | germanique | entière
 Emy | f |  | 
 Ernest | m | germanique | sérieux
-Esther | f |  | 
+Esther | f | hébreu | étoile, selon l’usage
 Ethan | m | hébreu | solide
 Eugène | m | grec | bien né
 Eugénie | f | grec | bien née
 Eva | f | hébreu | vivante
 Fatima | f | arabe | prénom de la fille du Prophète
 Faustine | f | latin | chanceuse
-Ferdinand | m | germanique | 
-Fernand | m | germanique | 
+Ferdinand | m | germanique | voyageur hardi
+Fernand | m | germanique | forme de Ferdinand
 Flora | f | latin | déesse des fleurs
 Florent | m | latin | florissant
 François | m | latin | du peuple des Francs
@@ -85,17 +85,17 @@ Gabriel | m | hébreu | force de Dieu
 Gabrielle | f | hébreu | force de Dieu
 Garance | f | français | la plante tinctoriale rouge
 Gaspard | m | persan | trésorier
-Gaston | m |  | 
+Gaston | m | germanique | sens discuté
 Georges | m | grec | travailleur de la terre
 Guillaume | m | germanique | volonté et casque
-Gustave | m | scandinave | 
-Hector | m | grec | 
+Gustave | m | scandinave | sens discuté
+Hector | m | grec | qui tient bon
 Henri | m | germanique | maître de la maison
 Hippolyte | m | grec | qui délie les chevaux
 Hortense | f | latin | de la famille des Hortensii
 Hugo | m | germanique | esprit
-Héloïse | f | germanique | 
-Hélène | f |  | 
+Héloïse | f | germanique | sens discuté
+Hélène | f | grec | éclat, selon l’usage
 Ibrahim | m | arabe | forme arabe d’Abraham
 Ilyes | m | arabe | forme arabe d’Élie
 Inaya | f | arabe | sollicitude
@@ -104,7 +104,7 @@ Iris | f | grec | arc-en-ciel
 Irène | f | grec | paix
 Isaac | m | hébreu | il rira
 Ismaël | m | hébreu | Dieu entend
-Jacques | m |  | 
+Jacques | m | hébreu | forme de Jacob
 Jade | f | espagnol | la pierre
 Jean | m | hébreu | Dieu fait grâce
 Jeanne | f | hébreu | Dieu fait grâce
@@ -118,8 +118,8 @@ Julia | f | latin | de la famille des Iulii
 Julien | m | latin | de la famille des Iulii
 Juliette | f | latin | de la famille des Iulii
 Justine | f | latin | juste
-Kaïs | m |  | 
-Kylian | m | irlandais | 
+Kaïs | m | arabe | sens discuté
+Kylian | m | irlandais | forme de Killian
 Lana | f |  | 
 Laurent | m | latin | de Laurentum
 Lazare | m | hébreu | Dieu a secouru
@@ -131,21 +131,21 @@ Lou | x | germanique | diminutif de Louise
 Louis | m | germanique | illustre au combat
 Louise | f | germanique | illustre au combat
 Louison | x | germanique | diminutif de Louis ou Louise
-Louka | m |  | 
-Loïc | m |  | 
+Louka | m | grec | forme de Luc
+Loïc | m | breton | forme de Louis
 Lucas | m | latin | de Lucanie
 Lucie | f | latin | lumière
 Lucien | m | latin | lumière
 Lya | f |  | 
-Léa | f |  | 
-Léandre | m | grec | 
-Léna | f |  | 
+Léa | f | hébreu | sens discuté
+Léandre | m | grec | homme lion
+Léna | f | grec | diminutif d’Hélène
 Léo | m | latin | lion
 Léon | m | latin | lion
 Léonard | m | germanique | fort comme un lion
 Léonie | f | latin | lionne
 Madeleine | f | hébreu | de Magdala
-Malo | m | breton | 
+Malo | m | breton | sens discuté
 Manon | f | hébreu | diminutif de Marie
 Marc | m | latin | consacré à Mars
 Marceau | m | latin | consacré à Mars
@@ -153,8 +153,8 @@ Marcel | m | latin | consacré à Mars
 Margaux | f | grec | perle
 Margot | f | grec | perle
 Marguerite | f | grec | perle
-Maria | f |  | 
-Marie | f |  | 
+Maria | f | hébreu | forme de Marie
+Marie | f | hébreu | sens discuté
 Marin | m | latin | de la mer
 Marius | m | latin | de la famille des Marii
 Marley | x |  | 
@@ -166,26 +166,26 @@ Mathis | m | hébreu | don de Dieu
 Mattéo | m | hébreu | don de Dieu
 Maurice | m | latin | maure
 Max | m | latin | le plus grand
-Maxence | m | latin | 
+Maxence | m | latin | le plus grand
 Maxime | m | latin | le plus grand
 Maya | f |  | 
 Maé | x | breton | 
 Maël | m | breton | prince
 Maëlle | f | breton | princesse
-Mia | f |  | 
+Mia | f | scandinave | diminutif de Maria
 Mila | f | slave | chère
 Milan | m | slave | cher
 Mohamed | m | arabe | digne de louanges
-Morgan | x | celtique | 
-Moïse | m |  | 
-Myriam | f |  | 
+Morgan | x | gallois | sens discuté
+Moïse | m | hébreu | tiré des eaux, selon la Bible
+Myriam | f | hébreu | forme de Marie
 Mélissa | f | grec | abeille
 Naomi | f | hébreu | douceur
 Nathan | m | hébreu | il a donné
 Nicolas | m | grec | victoire du peuple
-Nina | f |  | 
-Nino | m |  | 
-Noa | x | hébreu | 
+Nina | f | russe | sens discuté
+Nino | m | italien | diminutif de Giovanni
+Noa | x | hébreu | mouvement
 Noah | m | hébreu | repos
 Nour | f | arabe | lumière
 Noé | m | hébreu | repos
@@ -196,7 +196,7 @@ Océan | x | grec | le fleuve qui entoure le monde
 Olivia | f | latin | olivier
 Olympe | f | grec | du mont Olympe
 Ophélie | f | grec | secours
-Oscar | m |  | 
+Oscar | m | gaélique | ami des cerfs, selon l’usage
 Pablo | m | latin | petit
 Pascal | m | hébreu | de Pâques
 Paul | m | latin | petit
@@ -204,16 +204,16 @@ Pauline | f | latin | petite
 Philippe | m | grec | qui aime les chevaux
 Philippine | f | grec | qui aime les chevaux
 Pierre | m | grec | pierre
-Pénélope | f |  | 
+Pénélope | f | grec | sens discuté
 Quentin | m | latin | cinquième
 Rafaël | m | hébreu | Dieu guérit
 Raphaël | m | hébreu | Dieu guérit
-Rayan | m |  | 
+Rayan | m | arabe | désaltéré, florissant
 René | m | latin | né de nouveau
 Robin | m | germanique | diminutif de Robert
 Romain | m | latin | de Rome
 Romane | f | latin | de Rome
-Romy | f |  | 
+Romy | f | allemand | diminutif de Rosemarie
 Roméo | m | italien | pèlerin de Rome
 Rosalie | f | latin | rose
 Rose | f | latin | la fleur
@@ -222,36 +222,36 @@ Ruben | m | hébreu | voici un fils
 Rémi | m | latin | rameur
 Sacha | x | grec | diminutif d’Alexandre ou d’Alexandra, qui protège
 Salomé | f | hébreu | paix
-Samuel | m | hébreu | 
+Samuel | m | hébreu | Dieu a entendu, selon l’usage
 Sara | f | hébreu | princesse
 Sarah | f | hébreu | princesse
 Sibylle | f | grec | prophétesse
 Simon | m | hébreu | qui écoute
 Siméon | m | hébreu | qui écoute
-Sixtine | f | latin | 
+Sixtine | f | latin | forme féminine de Sixte
 Sofia | f | grec | sagesse
 Sohan | m |  | 
 Soline | f |  | 
 Solène | f |  | 
 Sophie | f | grec | sagesse
-Soren | m |  | 
+Soren | m | danois | forme de Séverin
 Stella | f | latin | étoile
 Suzanne | f | hébreu | lys
-Swann | x |  | 
+Swann | x | anglais | cygne
 Sylvain | m | latin | de la forêt
 Sébastien | m | grec | vénérable
-Thibault | m | germanique | 
+Thibault | m | germanique | peuple hardi
 Thomas | m | araméen | jumeau
-Théa | f |  | 
+Théa | f | grec | déesse
 Théo | m | grec | Dieu
 Théodore | m | grec | don de Dieu
 Théophile | m | grec | ami de Dieu
-Tiago | m |  | 
+Tiago | m | portugais | forme de Jacques
 Timothée | m | grec | qui honore Dieu
 Titouan | m | occitan | diminutif d’Antoine
 Tom | m | araméen | jumeau
-Tristan | m | celtique | 
-Ulysse | m |  | 
+Tristan | m | celtique | sens discuté
+Ulysse | m | grec | sens discuté
 Valentin | m | latin | vigoureux
 Valentine | f | latin | vigoureuse
 Victoire | f | latin | victoire
@@ -259,7 +259,7 @@ Victor | m | latin | vainqueur
 Victoria | f | latin | victoire
 Vincent | m | latin | vainqueur
 Violette | f | latin | la fleur
-Virgile | m | latin | 
+Virgile | m | latin | nom de famille romain
 William | m | germanique | volonté et casque
 Yanis | m | grec | forme grecque de Jean
 Yasmine | f | persan | jasmin
@@ -272,7 +272,7 @@ Zélie | f |  |
 Éliott | m | hébreu | forme anglaise d’Élie
 Élisabeth | f | hébreu | promesse de Dieu
 Élise | f | hébreu | promesse de Dieu
-Éléonore | f |  | 
+Éléonore | f | occitan | sens discuté
 Émile | m | latin | de la famille des Aemilii
 Émilie | f | latin | de la famille des Aemilii
 Étienne | m | grec | couronné

@@ -2,8 +2,8 @@
 {
 "name": "Aaron",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "hébreu",
+"meaning": "sens discuté"
 },
 {
 "name": "Abel",
@@ -14,8 +14,8 @@
 {
 "name": "Achille",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "grec",
+"meaning": "sens discuté"
 },
 {
 "name": "Adam",
@@ -81,7 +81,7 @@
 "name": "Amaury",
 "sex": "m",
 "origin": "germanique",
-"meaning": ""
+"meaning": "puissance au travail"
 },
 {
 "name": "Ambre",
@@ -159,7 +159,7 @@
 "name": "Arthur",
 "sex": "m",
 "origin": "celtique",
-"meaning": ""
+"meaning": "ours, selon l’usage"
 },
 {
 "name": "Auguste",
@@ -206,8 +206,8 @@
 {
 "name": "Barnabé",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "araméen",
+"meaning": "fils de consolation"
 },
 {
 "name": "Basile",
@@ -248,8 +248,8 @@
 {
 "name": "Camille",
 "sex": "x",
-"origin": "",
-"meaning": ""
+"origin": "latin",
+"meaning": "jeune servant des cérémonies"
 },
 {
 "name": "Capucine",
@@ -386,8 +386,8 @@
 {
 "name": "Edgar",
 "sex": "m",
-"origin": "germanique",
-"meaning": ""
+"origin": "anglo-saxon",
+"meaning": "lance prospère"
 },
 {
 "name": "Eloi",
@@ -416,8 +416,8 @@
 {
 "name": "Esther",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "hébreu",
+"meaning": "étoile, selon l’usage"
 },
 {
 "name": "Ethan",
@@ -459,13 +459,13 @@
 "name": "Ferdinand",
 "sex": "m",
 "origin": "germanique",
-"meaning": ""
+"meaning": "voyageur hardi"
 },
 {
 "name": "Fernand",
 "sex": "m",
 "origin": "germanique",
-"meaning": ""
+"meaning": "forme de Ferdinand"
 },
 {
 "name": "Flora",
@@ -524,8 +524,8 @@
 {
 "name": "Gaston",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "germanique",
+"meaning": "sens discuté"
 },
 {
 "name": "Georges",
@@ -543,13 +543,13 @@
 "name": "Gustave",
 "sex": "m",
 "origin": "scandinave",
-"meaning": ""
+"meaning": "sens discuté"
 },
 {
 "name": "Hector",
 "sex": "m",
 "origin": "grec",
-"meaning": ""
+"meaning": "qui tient bon"
 },
 {
 "name": "Henri",
@@ -579,13 +579,13 @@
 "name": "Héloïse",
 "sex": "f",
 "origin": "germanique",
-"meaning": ""
+"meaning": "sens discuté"
 },
 {
 "name": "Hélène",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "grec",
+"meaning": "éclat, selon l’usage"
 },
 {
 "name": "Ibrahim",
@@ -638,8 +638,8 @@
 {
 "name": "Jacques",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "hébreu",
+"meaning": "forme de Jacob"
 },
 {
 "name": "Jade",
@@ -722,14 +722,14 @@
 {
 "name": "Kaïs",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "arabe",
+"meaning": "sens discuté"
 },
 {
 "name": "Kylian",
 "sex": "m",
 "origin": "irlandais",
-"meaning": ""
+"meaning": "forme de Killian"
 },
 {
 "name": "Lana",
@@ -800,14 +800,14 @@
 {
 "name": "Louka",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "grec",
+"meaning": "forme de Luc"
 },
 {
 "name": "Loïc",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "breton",
+"meaning": "forme de Louis"
 },
 {
 "name": "Lucas",
@@ -836,20 +836,20 @@
 {
 "name": "Léa",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "hébreu",
+"meaning": "sens discuté"
 },
 {
 "name": "Léandre",
 "sex": "m",
 "origin": "grec",
-"meaning": ""
+"meaning": "homme lion"
 },
 {
 "name": "Léna",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "grec",
+"meaning": "diminutif d’Hélène"
 },
 {
 "name": "Léo",
@@ -885,7 +885,7 @@
 "name": "Malo",
 "sex": "m",
 "origin": "breton",
-"meaning": ""
+"meaning": "sens discuté"
 },
 {
 "name": "Manon",
@@ -932,14 +932,14 @@
 {
 "name": "Maria",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "hébreu",
+"meaning": "forme de Marie"
 },
 {
 "name": "Marie",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "hébreu",
+"meaning": "sens discuté"
 },
 {
 "name": "Marin",
@@ -1011,7 +1011,7 @@
 "name": "Maxence",
 "sex": "m",
 "origin": "latin",
-"meaning": ""
+"meaning": "le plus grand"
 },
 {
 "name": "Maxime",
@@ -1046,8 +1046,8 @@
 {
 "name": "Mia",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "scandinave",
+"meaning": "diminutif de Maria"
 },
 {
 "name": "Mila",
@@ -1070,20 +1070,20 @@
 {
 "name": "Morgan",
 "sex": "x",
-"origin": "celtique",
-"meaning": ""
+"origin": "gallois",
+"meaning": "sens discuté"
 },
 {
 "name": "Moïse",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "hébreu",
+"meaning": "tiré des eaux, selon la Bible"
 },
 {
 "name": "Myriam",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "hébreu",
+"meaning": "forme de Marie"
 },
 {
 "name": "Mélissa",
@@ -1112,20 +1112,20 @@
 {
 "name": "Nina",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "russe",
+"meaning": "sens discuté"
 },
 {
 "name": "Nino",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "italien",
+"meaning": "diminutif de Giovanni"
 },
 {
 "name": "Noa",
 "sex": "x",
 "origin": "hébreu",
-"meaning": ""
+"meaning": "mouvement"
 },
 {
 "name": "Noah",
@@ -1190,8 +1190,8 @@
 {
 "name": "Oscar",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "gaélique",
+"meaning": "ami des cerfs, selon l’usage"
 },
 {
 "name": "Pablo",
@@ -1238,8 +1238,8 @@
 {
 "name": "Pénélope",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "grec",
+"meaning": "sens discuté"
 },
 {
 "name": "Quentin",
@@ -1262,8 +1262,8 @@
 {
 "name": "Rayan",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "arabe",
+"meaning": "désaltéré, florissant"
 },
 {
 "name": "René",
@@ -1292,8 +1292,8 @@
 {
 "name": "Romy",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "allemand",
+"meaning": "diminutif de Rosemarie"
 },
 {
 "name": "Roméo",
@@ -1347,7 +1347,7 @@
 "name": "Samuel",
 "sex": "m",
 "origin": "hébreu",
-"meaning": ""
+"meaning": "Dieu a entendu, selon l’usage"
 },
 {
 "name": "Sara",
@@ -1383,7 +1383,7 @@
 "name": "Sixtine",
 "sex": "f",
 "origin": "latin",
-"meaning": ""
+"meaning": "forme féminine de Sixte"
 },
 {
 "name": "Sofia",
@@ -1418,8 +1418,8 @@
 {
 "name": "Soren",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "danois",
+"meaning": "forme de Séverin"
 },
 {
 "name": "Stella",
@@ -1436,8 +1436,8 @@
 {
 "name": "Swann",
 "sex": "x",
-"origin": "",
-"meaning": ""
+"origin": "anglais",
+"meaning": "cygne"
 },
 {
 "name": "Sylvain",
@@ -1455,7 +1455,7 @@
 "name": "Thibault",
 "sex": "m",
 "origin": "germanique",
-"meaning": ""
+"meaning": "peuple hardi"
 },
 {
 "name": "Thomas",
@@ -1466,8 +1466,8 @@
 {
 "name": "Théa",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "grec",
+"meaning": "déesse"
 },
 {
 "name": "Théo",
@@ -1490,8 +1490,8 @@
 {
 "name": "Tiago",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "portugais",
+"meaning": "forme de Jacques"
 },
 {
 "name": "Timothée",
@@ -1515,13 +1515,13 @@
 "name": "Tristan",
 "sex": "m",
 "origin": "celtique",
-"meaning": ""
+"meaning": "sens discuté"
 },
 {
 "name": "Ulysse",
 "sex": "m",
-"origin": "",
-"meaning": ""
+"origin": "grec",
+"meaning": "sens discuté"
 },
 {
 "name": "Valentin",
@@ -1569,7 +1569,7 @@
 "name": "Virgile",
 "sex": "m",
 "origin": "latin",
-"meaning": ""
+"meaning": "nom de famille romain"
 },
 {
 "name": "William",
@@ -1646,8 +1646,8 @@
 {
 "name": "Éléonore",
 "sex": "f",
-"origin": "",
-"meaning": ""
+"origin": "occitan",
+"meaning": "sens discuté"
 },
 {
 "name": "Émile",

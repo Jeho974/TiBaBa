@@ -62,7 +62,7 @@ public enum Format {
     public static func duration(_ seconds: TimeInterval) -> String {
         let s = Int(max(0, seconds).rounded())
         if s >= 3600 { return "\(s / 3600) h " + String(format: "%02d", s % 3600 / 60) }
-        return s >= 60 ? "\(s / 60) min " + String(format: "%02d s", s % 60) : "\(s) s"
+        return s >= 60 ? "\(s / 60) min" + (s % 60 == 0 ? "" : String(format: " %02d s", s % 60)) : "\(s) s"
     }
     public static func clock(_ seconds: TimeInterval) -> String {
         let s = Int(max(0, seconds)); return s >= 3600 ? String(format: "%d:%02d:%02d", s / 3600, s % 3600 / 60, s % 60) : String(format: "%02d:%02d", s / 60, s % 60)

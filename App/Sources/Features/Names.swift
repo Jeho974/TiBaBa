@@ -2,6 +2,10 @@ import SwiftData
 import SwiftUI
 import TiBaBaCore
 
+extension BabyName {
+    var subtitle: String { [origin.capitalizedFirst, meaning].filter { !$0.isEmpty }.joined(separator: " · ").nonEmpty ?? "Origine incertaine" }
+}
+
 struct NamesView: View {
     enum Scope: String, CaseIterable { case all = "Tous", girls = "Filles", boys = "Garçons", mixed = "Mixtes", hearts = "Mes choix" }
     @Environment(\.modelContext) private var context
@@ -43,7 +47,7 @@ struct NamesView: View {
     private func color(_ s: BabyName.Sex) -> Color { switch s { case .f: Tint.rose; case .m: Tint.mauve; case .x: Tint.sage } }
     private func row(_ n: BabyName) -> some View {
         HStack(spacing: 0) {
-            Button { card = n } label: { HStack { VStack(alignment: .leading, spacing: 3) { Text(n.name).font(.display(.title2)).foregroundStyle(color(n.sex)); Text("\(n.origin) · \(n.meaning)").font(.subheadline).inkSoft().multilineTextAlignment(.leading) }; Spacer(minLength: 8) }.frame(minHeight: 64) }.buttonStyle(PressStyle())
+            Button { card = n } label: { HStack { VStack(alignment: .leading, spacing: 3) { Text(n.name).font(.display(.title2)).foregroundStyle(color(n.sex)); Text(n.subtitle).font(.subheadline).inkSoft().multilineTextAlignment(.leading) }; Spacer(minLength: 8) }.frame(minHeight: 64) }.buttonStyle(PressStyle())
             Button { toggle(n.name) } label: { Image(systemName: fav(n.name) == nil ? "heart" : "heart.fill").font(.title3).foregroundStyle(Tint.rose).frame(width: 48, height: 48).contentTransition(.symbolEffect(.replace)) }.buttonStyle(.plain).accessibilityLabel(fav(n.name) == nil ? "Ajouter \(n.name) à mes choix" : "Retirer \(n.name) de mes choix").accessibilityIdentifier("fav-\(n.name)")
         }.overlay(alignment: .bottom) { Rectangle().fill(Tint.line).frame(height: 1) }.sensoryFeedback(.selection, trigger: favorites.count)
     }
@@ -53,7 +57,7 @@ struct NamesView: View {
             VStack(spacing: 14) {
                 ForEach(favorites.sorted { ($0.rating, $1.name) > ($1.rating, $0.name) }) { f in
                     HStack {
-                        VStack(alignment: .leading, spacing: 4) { Text(f.name).font(.display(.title)).ink(); Text(Library.names.first { $0.name == f.name }.map { "\($0.origin) · \($0.meaning)" } ?? "Ajouté par vous").font(.subheadline).inkSoft() }
+                        VStack(alignment: .leading, spacing: 4) { Text(f.name).font(.display(.title)).ink(); Text(Library.names.first { $0.name == f.name }.map(\.subtitle) ?? "Ajouté par vous").font(.subheadline).inkSoft() }
                         Spacer(minLength: 6)
                         HStack(spacing: 0) { ForEach(1..<4) { i in Button { withAnimation(.bouncy) { f.rating = i }; try? context.save() } label: { Image(systemName: i <= f.rating ? "heart.fill" : "heart").foregroundStyle(Tint.rose).frame(width: 34, height: 44) }.buttonStyle(.plain).accessibilityLabel("Note \(i) sur 3").accessibilityAddTraits(i == f.rating ? .isSelected : []) } }
                         Button { withAnimation { context.delete(f) }; try? context.save() } label: { Image(systemName: "xmark").imageScale(.small).inkSoft().frame(width: 40, height: 44) }.accessibilityLabel("Retirer \(f.name)")
@@ -77,8 +81,8 @@ private struct NameCard: View {
         VStack(spacing: 14) {
             Spacer()
             Text(name.name).font(.system(size: 64, weight: .medium, design: .serif)).minimumScaleFactor(0.5).lineLimit(1).ink()
-            Text(name.meaning.capitalizedFirst).font(.display(.title3)).foregroundStyle(Tint.rose).multilineTextAlignment(.center)
-            HStack { Tag(text: name.origin, fill: Tint.sand, color: Tint.clay); Tag(text: name.sex == .f ? "Fille" : name.sex == .m ? "Garçon" : "Mixte", fill: Tint.lilac, color: Tint.mauve); Tag(text: Format.plural(name.name.count, "lettre")) }
+            Text(name.meaning.isEmpty ? "Sens incertain" : name.meaning.capitalizedFirst).font(.display(.title3)).foregroundStyle(Tint.rose).multilineTextAlignment(.center)
+            HStack { Tag(text: name.origin.isEmpty ? "Origine incertaine" : name.origin, fill: Tint.sand, color: Tint.clay); Tag(text: name.sex == .f ? "Fille" : name.sex == .m ? "Garçon" : "Mixte", fill: Tint.lilac, color: Tint.mauve); Tag(text: Format.plural(name.name.count, "lettre")) }
             Spacer()
             Button(favorite == nil ? "Ajouter à mes choix" : "Retirer de mes choix") { toggle(name.name) }.buttonStyle(MainButtonStyle())
         }.padding(28).paper().presentationDetents([.medium]).presentationDragIndicator(.visible)

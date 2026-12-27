@@ -100,7 +100,7 @@ struct ToolsView: View {
         let r = ratio(k), f = r.all == 0 ? 0 : Double(r.done) / Double(r.all)
         return NavigationLink(value: ToolRoute.checklist(k)) {
             VStack(spacing: 8) {
-                ZStack { Circle().stroke(Tint.line, lineWidth: 5); Circle().trim(from: 0, to: f).stroke(Tint.rose, style: .init(lineWidth: 5, lineCap: .round)).rotationEffect(.degrees(-90)); Image(art).resizable().scaledToFit().padding(15) }.frame(width: 112, height: 112)
+                ZStack { Circle().stroke(Tint.line, lineWidth: 5); Circle().trim(from: 0, to: f).stroke(Tint.rose, style: .init(lineWidth: 5, lineCap: .round)).rotationEffect(.degrees(-90)); Image(art).resizable().scaledToFit().padding(15) }.frame(width: 108, height: 108).padding(3)
                 Text(k.title).font(.footnote.weight(.semibold)).ink().multilineTextAlignment(.center).lineLimit(2, reservesSpace: true).frame(width: 112)
                 Text("\(r.done) sur \(r.all)").font(.caption).inkSoft()
             }
@@ -130,7 +130,7 @@ struct ToolsView: View {
         NavigationLink(value: ToolRoute.partner) {
             VStack(spacing: 6) {
                 Image("tool-coeurs").resizable().scaledToFit().frame(height: 120)
-                Text(profile.partnerName.isEmpty ? "L’espace du deuxième parent" : "L’espace de \(profile.partnerName)").font(.display(.title2)).foregroundStyle(.white)
+                Text(profile.partnerName.isEmpty ? "L’espace du deuxième parent" : "L’espace \(profile.partnerName.withDe)").font(.display(.title2)).foregroundStyle(.white)
                 Text("Quoi dire, quoi faire, quoi préparer.").font(.subheadline).foregroundStyle(.white.opacity(0.92))
             }.multilineTextAlignment(.center).padding(24).frame(maxWidth: .infinity).background(LinearGradient(colors: [Color(hex: 0x6E4A86), Color(hex: 0xA8476A)], startPoint: .topLeading, endPoint: .bottomTrailing), in: .rect(cornerRadius: 34, style: .continuous))
         }.buttonStyle(PressStyle()).accessibilityElement(children: .combine).accessibilityIdentifier("partnerSpace")

@@ -132,7 +132,7 @@ private struct MonthGrid: View {
                 GridRow { Text("SA").foregroundStyle(Tint.mauve); ForEach(["L", "M", "M", "J", "V", "S", "D"].indices, id: \.self) { Text(["L", "M", "M", "J", "V", "S", "D"][$0]).frame(maxWidth: .infinity) } }.font(.caption.weight(.semibold)).inkSoft().accessibilityHidden(true)
                 ForEach(0..<rows, id: \.self) { r in
                     GridRow {
-                        let w = pregnancy.status(on: start + r * 7 + 6)
+                        let w = pregnancy.status(on: start + r * 7)
                         Text((0...301).contains(w.elapsed) ? "\(w.weeks)" : "").font(.caption.weight(.semibold)).foregroundStyle(Tint.mauve).frame(width: 30, height: 30).background((0...301).contains(w.elapsed) ? Tint.lilac : .clear, in: .circle).accessibilityHidden(true)
                         ForEach(0..<7, id: \.self) { i in cell(start + r * 7 + i, inMonth: (start + r * 7 + i).components.month == c.month, marks: marks) }
                     }
@@ -182,7 +182,7 @@ private struct CarePath: View {
                                 if let b = booked { Tag(text: b.done ? "Fait" : "Prévu le \(b.date.day.formatted(.dayMonth))", icon: b.done ? "checkmark" : "calendar", fill: Tint.sageSoft, color: Tint.sage) } else if phase == .current { Tag(text: "En ce moment") }
                                 if s.conditional { Tag(text: "Selon votre situation", fill: Tint.sand, color: Tint.clay) }
                             }.padding(.top, 2)
-                        }.multilineTextAlignment(.leading).padding(.top, 10).padding(.bottom, 26).opacity(phase == .past && booked == nil ? 0.72 : 1)
+                        }.multilineTextAlignment(.leading).padding(.top, 10).padding(.bottom, 26).opacity(phase == .past && booked == nil ? 0.86 : 1)
                         Spacer(minLength: 0)
                     }.fixedSize(horizontal: false, vertical: true)
                 }.buttonStyle(PressStyle()).accessibilityElement(children: .combine).accessibilityAddTraits(.isButton)

@@ -56,7 +56,7 @@ struct JournalEditor: View {
                         }
                         VStack(alignment: .leading, spacing: 6) {
                             HStack { Text("Sommeil").font(.subheadline.weight(.semibold)).ink(); Spacer(); Text(sleep.map { "\(Format.decimal($0, 1)) h" } ?? "Non renseigné").font(.subheadline).inkSoft().contentTransition(.numericText()); if sleep != nil { Button { sleep = nil } label: { Image(systemName: "xmark.circle.fill").inkSoft().frame(width: 34, height: 34) }.accessibilityLabel("Effacer le sommeil") } }
-                            Slider(value: Binding(get: { sleep ?? 7 }, set: { sleep = $0 }), in: 0...14, step: 0.5) { Text("Heures de sommeil") }.tint(Tint.mauve)
+                            Slider(value: Binding(get: { sleep ?? 7 }, set: { sleep = $0 }), in: 0...14, step: 0.5) { Text("Heures de sommeil") }.tint(sleep == nil ? Tint.track : Tint.mauve)
                         }
                         if let e = checked.problem { Label(e, systemImage: "exclamationmark.circle").font(.subheadline).foregroundStyle(Tint.alert).accessibilityIdentifier("entryError") }
                     }

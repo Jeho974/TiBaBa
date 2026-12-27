@@ -175,7 +175,6 @@ struct WeekDial: View {
             m.materials = m.materials.map { mat in
                 guard var p = mat as? PhysicallyBasedMaterial else { return mat }
                 p.roughness = 0.52; p.metallic = .init(floatLiteral: 0); p.specular = 0.35
-                p.sheen = .init(tint: .init(red: 1, green: 0.62, blue: 0.55, alpha: 1))
                 p.emissiveColor = .init(color: .init(red: 0.95, green: 0.42, blue: 0.34, alpha: 1), texture: p.baseColor.texture); p.emissiveIntensity = 0.10
                 return p
             }
@@ -193,7 +192,7 @@ struct BabyStage: View {
         RealityView { content in
             content.camera = .virtual
             let cam = PerspectiveCamera(); cam.camera.fieldOfViewInDegrees = 34; cam.position = [0, 0, 3.7]; scene.root.addChild(cam)
-            func light(_ from: SIMD3<Float>, _ power: Float, _ color: UIColor) { let l = DirectionalLight(); l.light.intensity = power; l.light.color = color; l.look(at: .zero, from: from, relativeTo: nil); scene.root.addChild(l) }
+            func light(_ from: SIMD3<Float>, _ power: Float, _ color: UIColor) { let l = DirectionalLight(); l.light.intensity = power; l.light.color = color; l.shadow = nil; l.look(at: .zero, from: from, relativeTo: nil); scene.root.addChild(l) }
             light([-2.2, 2.6, 3], 2600, UIColor(hex: 0xFFF0E6)); light([3, 0.8, -1.4], 2400, UIColor(hex: 0xFF9F8C)); light([-2.6, -1.2, -1.6], 1300, UIColor(hex: 0xD9A2D8)); light([0.6, -2, 2.4], 500, UIColor(hex: 0xFFC7BA))
             scene.root.addChild(scene.spin); content.add(scene.root)
         }

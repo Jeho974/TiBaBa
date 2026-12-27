@@ -7,6 +7,7 @@ struct TodayView: View {
     let profile: Profile, pregnancy: Pregnancy
     @Query(sort: \Appointment.date) private var appointments: [Appointment]
     @State private var settings = false
+    @State private var scrolled = false
 
     private var status: Pregnancy.Status { pregnancy.status(on: model.today) }
     private var guide: WeekGuide { Library.week(status.guideWeek) }
@@ -32,6 +33,8 @@ struct TodayView: View {
                 }
             }
             .ignoresSafeArea(edges: .top).background(alignment: .top) { Color(hex: 0x7C3557).frame(height: 320).ignoresSafeArea() }.paper()
+            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y > 60 } action: { _, v in withAnimation(.easeOut(duration: 0.2)) { scrolled = v } }
+            .overlay(alignment: .top) { Rectangle().fill(.bar).ignoresSafeArea(edges: .top).frame(height: 0).opacity(scrolled ? 1 : 0).accessibilityHidden(true) }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Int.self) { WeekView(profile: profile, pregnancy: pregnancy, week: $0) }
             .navigationDestination(for: ToolRoute.self) { ToolDestination(route: $0, profile: profile, pregnancy: pregnancy) }

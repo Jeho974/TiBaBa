@@ -138,7 +138,7 @@ struct LevelPicker: View {
             HStack(spacing: 8) {
                 ForEach(0..<6, id: \.self) { i in
                     Button { withAnimation(.snappy) { value = value == i ? nil : i } } label: {
-                        Capsule().fill(value.map { i <= $0 && $0 > 0 } == true ? tint : (value == i ? tint.opacity(0.35) : Tint.sunken)).frame(height: 14 + CGFloat(i) * 4).frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect)
+                        Capsule().fill(value.map { i <= $0 && $0 > 0 } == true ? tint : (value == i ? tint.opacity(0.35) : Tint.track)).frame(height: 14 + CGFloat(i) * 4).frame(maxWidth: .infinity, minHeight: 44).contentShape(.rect)
                     }.buttonStyle(.plain).accessibilityLabel("\(title), niveau \(i) sur 5").accessibilityAddTraits(value == i ? .isSelected : [])
                 }
             }.sensoryFeedback(.selection, trigger: value)

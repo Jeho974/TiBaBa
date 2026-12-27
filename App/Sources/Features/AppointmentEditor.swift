@@ -38,7 +38,7 @@ struct AppointmentEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            Form { Group {
                 Section {
                     TextField("Intitulé", text: $title, axis: .vertical).font(.display(.title2)).accessibilityIdentifier("apptTitle")
                     ScrollView(.horizontal) { HStack(spacing: 8) { ForEach(CareCategory.allCases) { c in
@@ -60,9 +60,9 @@ struct AppointmentEditor: View {
                 }
                 if let error { Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Tint.alert) } }
                 if existing != nil { Section { Button("Supprimer ce rendez-vous", role: .destructive) { confirm = true } } }
-            }
+            }.listRowBackground(Tint.surface) }
             .scrollContentBackground(.hidden).paper()
-            .navigationTitle(existing == nil ? "Nouveau rendez-vous" : "Rendez-vous").navigationBarTitleDisplayMode(.inline)
+            .navigationTitle("Rendez-vous").navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Annuler") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) { Button("Enregistrer", action: save).disabled(title.trimmingCharacters(in: .whitespaces).isEmpty).accessibilityIdentifier("saveAppointment") }
