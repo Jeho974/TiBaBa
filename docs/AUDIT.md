@@ -9,16 +9,16 @@ Produit par `python3 Tools/content/audit.py`. Il distingue ce qui a été contr�
 4. **Validation anatomique spécialisée nécessaire** : les 42 modèles 3D, les 37 modèles d’organes et les 18 planches d’échographie de synthèse.
 
 ## Références
-86 références officielles : 49 lues directement, 37 contrôlées sur extraits.
+91 références officielles : 55 lues directement, 36 contrôlées sur extraits.
 
 ## Contenus
 | Contenu | Nombre | Sources toutes lues | Au moins une source sur extraits | Sans source propre |
 |---|---|---|---|---|
-| Articles | 241 | 148 | 93 | 0 |
+| Articles | 241 | 149 | 92 | 0 |
 | Conseils | 294 | 208 | 86 | 0 |
 | Semaines | 42 | 0 | 0 | 42 |
 | Aliments | 58 | 23 | 35 | 0 |
-| Organes | 50 | 2 | 48 | 0 |
+| Organes | 50 | 7 | 43 | 0 |
 | Galerie | 18 | 18 | 0 | 0 |
 | Vaccins | 13 | 13 | 0 | 0 |
 | Examens de l’enfant | 12 | 0 | 0 | 12 |

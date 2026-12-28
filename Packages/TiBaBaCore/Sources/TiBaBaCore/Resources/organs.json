@@ -25,7 +25,7 @@
 "from": 14,
 "title": "Une surface encore lisse",
 "text": "Les deux hémisphères grandissent vite, mais leur surface reste presque lisse.",
-"ref": "plis"
+"ref": "chcerveau"
 },
 {
 "organ": "cerveau",
@@ -59,8 +59,8 @@
 "organ": "coeur",
 "from": 5,
 "title": "Un simple tube",
-"text": "Le cœur commence sous la forme d’un tube. Il se met à battre et à faire circuler le sang vers 5 SA.",
-"ref": "msd"
+"text": "Le cœur commence sous la forme d’un tube. Il se met à battre entre 5 et 6 SA.",
+"ref": "chcoeur"
 },
 {
 "organ": "coeur",
@@ -88,7 +88,7 @@
 "from": 37,
 "title": "Prêt à changer de circuit",
 "text": "Avant la naissance, le sang contourne en grande partie les poumons. Ce circuit change avec les premières respirations.",
-"ref": "embryopoumon"
+"ref": "chnaissance"
 },
 {
 "organ": "poumons",
@@ -144,7 +144,7 @@
 "from": 6,
 "title": "Un tube primitif",
 "text": "Un tube simple relie le haut et le bas du corps. Une partie de l’intestin se développe d’abord dans le cordon.",
-"ref": "intestin"
+"ref": "chintestin"
 },
 {
 "organ": "digestif",
@@ -185,8 +185,8 @@
 "organ": "reins",
 "from": 11,
 "title": "Premières urines",
-"text": "Le fœtus commence à produire de l’urine. Elle rejoint le liquide amniotique.",
-"ref": "embryorein"
+"text": "Le fœtus commence à produire de l’urine, entre 11 et 14 SA selon les sources. Elle rejoint le liquide amniotique.",
+"ref": "chrein"
 },
 {
 "organ": "reins",

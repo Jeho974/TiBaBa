@@ -2,16 +2,16 @@
 cerveau | 1 | Avant le cerveau | Aucun organe n’existe encore. Le tube nerveux, d’où viendra le cerveau, se formera vers 5 à 6 SA. | embryotube
 cerveau | 5 | Le tube nerveux se ferme | Une plaque de cellules se replie en tube. Il est fermé à la fin de la quatrième semaine de développement, soit vers 6 SA. Son extrémité haute deviendra le cerveau. | embryotube
 cerveau | 8 | Des renflements | L’avant du tube nerveux s’est élargi en plusieurs vésicules. La tête occupe presque la moitié du corps. | embryo68
-cerveau | 14 | Une surface encore lisse | Les deux hémisphères grandissent vite, mais leur surface reste presque lisse. | plis
+cerveau | 14 | Une surface encore lisse | Les deux hémisphères grandissent vite, mais leur surface reste presque lisse. | chcerveau
 cerveau | 20 | Les premiers plis | Les grands sillons du cerveau apparaissent progressivement, surtout entre 20 et 30 SA. | plis
 cerveau | 30 | Des plis plus nombreux | De nouveaux plis se dessinent entre 30 et 36 SA. Ils permettent à une grande surface de tenir dans un petit volume. | plis
 cerveau | 38 | Un chantier qui continue | Le cerveau se plisse encore autour de la naissance et continue de se développer pendant des années. | plis
 coeur | 1 | Avant le cœur | Aucun cœur n’est encore formé. | msd
-coeur | 5 | Un simple tube | Le cœur commence sous la forme d’un tube. Il se met à battre et à faire circuler le sang vers 5 SA. | msd
+coeur | 5 | Un simple tube | Le cœur commence sous la forme d’un tube. Il se met à battre entre 5 et 6 SA. | chcoeur
 coeur | 7 | Il se cloisonne | Le tube se replie et se divise peu à peu en quatre cavités. | embryo68
 coeur | 10 | Quatre cavités | La structure du cœur est en place. Il va surtout grandir et se renforcer. | msd
 coeur | 20 | Bien visible à l’échographie | À l’échographie du deuxième trimestre, le professionnel examine notamment les cavités et les gros vaisseaux. | msd
-coeur | 37 | Prêt à changer de circuit | Avant la naissance, le sang contourne en grande partie les poumons. Ce circuit change avec les premières respirations. | embryopoumon
+coeur | 37 | Prêt à changer de circuit | Avant la naissance, le sang contourne en grande partie les poumons. Ce circuit change avec les premières respirations. | chnaissance
 poumons | 1 | Avant les poumons | Les poumons n’ont pas commencé à se former. | embryopoumon
 poumons | 6 | Deux bourgeons | Deux petits bourgeons apparaissent, puis se ramifient comme un arbre. | embryopoumon
 poumons | 16 | L’arbre des bronches | Les conduits se sont ramifiés. Les zones où passera l’oxygène commencent à se préparer. | embryopoumon
@@ -19,13 +19,13 @@ poumons | 24 | Le surfactant apparaît | Les cellules commencent à produire du 
 poumons | 32 | Ils mûrissent | La quantité de surfactant augmente nettement. Cette maturation varie d’un bébé à l’autre. | embryopoumon
 poumons | 37 | Presque prêts | Les alvéoles continueront de se multiplier après la naissance. | embryopoumon
 digestif | 1 | Avant le tube digestif | Le tube digestif n’est pas encore formé. | msd
-digestif | 6 | Un tube primitif | Un tube simple relie le haut et le bas du corps. Une partie de l’intestin se développe d’abord dans le cordon. | intestin
+digestif | 6 | Un tube primitif | Un tube simple relie le haut et le bas du corps. Une partie de l’intestin se développe d’abord dans le cordon. | chintestin
 digestif | 11 | L’intestin rentre dans le ventre | L’intestin quitte le cordon et rejoint l’abdomen, en général entre 10 et 12 SA. | intestin
 digestif | 16 | Il s’entraîne | Le fœtus avale du liquide amniotique. Le foie et l’estomac sont en place. | msd
 digestif | 28 | Le méconium s’accumule | Une matière sombre, le méconium, s’accumule dans l’intestin. Elle sera évacuée le plus souvent dans les 48 heures après la naissance. | selles
 reins | 1 | Avant les reins | Les reins définitifs ne sont pas encore apparus. | embryorein
 reins | 7 | Ils se construisent | Les reins définitifs commencent à se former en bas du bassin, puis remontent. | embryorein
-reins | 11 | Premières urines | Le fœtus commence à produire de l’urine. Elle rejoint le liquide amniotique. | embryorein
+reins | 11 | Premières urines | Le fœtus commence à produire de l’urine, entre 11 et 14 SA selon les sources. Elle rejoint le liquide amniotique. | chrein
 reins | 20 | Ils alimentent le liquide | L’urine du bébé forme une grande partie du liquide amniotique, utile au développement des poumons. | embryorein
 reins | 34 | Ils fonctionnent, le placenta aussi | Les reins produisent de l’urine, mais c’est encore le placenta qui épure l’essentiel du sang. | embryorein
 squelette | 1 | Avant le squelette | Aucun os n’est présent. | msd

@@ -93,8 +93,13 @@ Pour la 2.0.0, les contenus de l’après-naissance, les vaccins, les organes et
 | `siegeauto` | Sécurité routière | [Bien installer son enfant en voiture](https://www.securite-routiere.gouv.fr/sites/default/files/2024-11/depliant_siege_auto.pdf) | extraits | articles |
 | `cyclone` | Météo-France | [La Réunion : conseils en cas de vigilance](https://vigilance.meteofrance.fr/fr/la-reunion) | extraits | articles |
 | `arsmere` | ARS La Réunion | [Feuille de route Santé de la mère et de l’enfant 2026-2027](https://www.lareunion.ars.sante.fr/system/files/2026-06/FR%20SANTE%20MERE%20ENFANT%202026-2027.pdf) | directe | articles |
-| `pmi` | Département de La Réunion | [La protection maternelle et infantile](https://departement974.fr/sites/default/files/depliant-pmi-actions.pdf) | extraits | articles |
+| `pmi` | Département de La Réunion | [La protection maternelle et infantile](https://www.departement974.fr/sites/default/files/depliant-pmi-actions.pdf) | directe | articles |
 | `msd` | Manuel MSD | [Stades du développement du fœtus](https://www.msdmanuals.com/fr/accueil/probl%C3%A8mes-de-sant%C3%A9-de-la-femme/grossesse-normale/stades-du-d%C3%A9veloppement-f%C5%93tal) | extraits | articles, organes |
+| `chcoeur` | Embryology.ch | [Universités suisses, cloisonnement du cœur](https://www.embryology.ch/fr/organogenese/systeme-cardiovasculaire/cloisonnement-du-coeur/) | directe | organes |
+| `chnaissance` | Embryology.ch | [Universités suisses, modifications à la naissance](https://www.embryology.ch/fr/organogenese/systeme-respiratoire/modifications-naissance/) | directe | organes |
+| `chintestin` | Embryology.ch | [Universités suisses, intestin moyen](https://www.embryology.ch/fr/organogenese/systeme-digestif/intestin-moyen/) | directe | organes |
+| `chrein` | Embryology.ch | [Universités suisses, système urinaire](https://www.embryology.ch/fr/organogenese/systeme-urinaire/preambule/) | directe | organes |
+| `chcerveau` | Embryology.ch | [Universités suisses, développement du télencéphale](https://www.embryology.ch/fr/organogenese/systeme-nerveux/developpement-du-telencephale/) | directe | organes |
 | `embryo68` | NCBI Bookshelf | [Embryologie, semaines 6 à 8](https://www.ncbi.nlm.nih.gov/books/NBK563181/) | extraits | articles, organes |
 | `embryotube` | NCBI Bookshelf | [Embryologie, tube neural](https://www.ncbi.nlm.nih.gov/books/NBK542285/) | extraits | articles, organes |
 | `embryopoumon` | NCBI Bookshelf | [Embryologie, poumons](https://www.ncbi.nlm.nih.gov/books/NBK544372/) | extraits | articles, organes |
