@@ -1,6 +1,6 @@
 # TiBaBa
 
-Application iPhone de suivi de grossesse, entièrement en français. Elle fonctionne hors ligne, sans compte, sans publicité et sans collecte de données.
+Application iPhone qui accompagne la grossesse, la naissance et les premiers mois, entièrement en français. Elle fonctionne hors ligne, sans compte, sans publicité et sans collecte de données.
 
 > TiBaBa informe et organise. Ce n’est pas un dispositif médical et elle ne remplace pas un professionnel de santé. En cas de doute, appelez votre maternité ou le 15.
 
@@ -12,11 +12,13 @@ _Captures du simulateur, avec des données fictives._
 ## Ce que fait l’app
 
 - **Aujourd’hui** : terme en semaines et en jours, taille moyenne de bébé, conseil, prochain rendez-vous, chemin parcouru.
-- **Bébé en 3D** : douze stades à tourner et agrandir, placenta, comparaison de taille, repères sur le cerveau, les sens et les organes.
+- **Bébé en 3D** : 42 semaines à tourner et agrandir, mouvements, organes, apparence au choix, galerie d’échographies de synthèse.
+- **Histoires et bibliothèque** : 294 conseils et 241 articles sourcés.
 - **Guide de 1 à 42 SA** : bébé, vous, nutrition, examens, démarches, deuxième parent.
 - **Agenda** : mois, semaine et parcours de suivi français, avec les démarches CGSS pour La Réunion.
 - **Journal** : humeur, notes, photos, mesures, symptômes, courbes, album PDF.
 - **Outils** : mouvements, contractions, valise, achats, projet de naissance, prénoms, congés, signes d’alerte.
+- **Après la naissance** : repas, changes, sommeil, croissance, vaccins, rétablissement de la mère, pour un ou plusieurs enfants.
 - **iPhone** : widgets, activité en direct, Siri, Face ID, Calendrier, Santé, notifications.
 
 iOS 18 ou plus récent. Swift, SwiftUI, SwiftData, RealityKit et Swift Charts, sans dépendance externe.
@@ -33,7 +35,7 @@ open TiBaBa.xcodeproj
 
 Le moteur de calcul se teste aussi sous Linux : `swift test --package-path Packages/TiBaBaCore`.
 
-Pour parcourir l’app avec des données fictives, ajoutez l’argument de lancement `-demo`.
+Pour parcourir l’app avec des données fictives, ajoutez l’argument de lancement `-demo`, ou `-demo -demoBorn 18` pour la vie avec un bébé de 18 jours.
 
 ## Signer et installer
 
@@ -65,4 +67,4 @@ Ne déposez jamais un certificat, un profil ou une clé dans le dépôt.
 
 ## Documentation
 
-[Architecture](ARCHITECTURE.md) · [Design](DESIGN.md) · [Tests](TESTING.md) · [Sources médicales](SOURCES.md) · [Confidentialité](PRIVACY.md) · [Versions](CHANGELOG.md) · [Avancement](PROGRESS.md) · [Reprise](HANDOFF.md)
+[Architecture](ARCHITECTURE.md) · [Design](DESIGN.md) · [Tests](TESTING.md) · [Sources médicales](SOURCES.md) · [Audit des contenus](docs/AUDIT.md) · [Confidentialité](PRIVACY.md) · [Versions](CHANGELOG.md) · [Avancement](PROGRESS.md) · [Reprise](HANDOFF.md)

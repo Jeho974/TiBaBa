@@ -1,5 +1,38 @@
 # Journal des versions
 
+## 2.0.0
+
+TiBaBa accompagne maintenant la grossesse, la naissance et les premiers mois. Les données et les sauvegardes des versions 1.x sont reprises sans perte.
+
+### Bébé
+- **42 modèles 3D**, un par semaine, au lieu de douze.
+- **Mouvements** : bras, jambes, mains, tête, posture et yeux selon le stade. Pause, arrêt, retour à la position de départ, respect de « Réduire les animations ».
+- **Apparence** : teintes de peau, yeux, cheveux, lumière et environnement utérin au choix.
+- **Dix organes et systèmes** à isoler, avec leur développement semaine par semaine.
+- **Galerie d’échographies de synthèse** : 18 planches 2D et 3D avec repères.
+- **Tailles** : fruits, légumes ou animaux, en alternance ou au choix.
+
+### Lire et apprendre
+- **Histoires du jour**, à faire défiler, garder ou partager.
+- **294 conseils**, un différent chaque jour.
+- **Bibliothèque de 241 articles** sourcés, avec recherche, filtres, favoris et état de validation affiché.
+
+### Après la naissance
+- **Déclaration de naissance** volontaire, pour un ou plusieurs bébés. La grossesse est archivée et l’opération peut être annulée.
+- **Mon rétablissement** : humeur, fatigue, douleurs, sommeil, pertes, rendez-vous postnataux, contacts.
+- **Repas** : chronomètre gauche et droite, biberons, bilan de 24 heures, graphiques.
+- **Changes** en un geste.
+- **Sommeil** : chronomètre, siestes et nuits, semaine heure par heure, règles du couchage sûr.
+- **Croissance** : poids, taille, tour de tête, âge corrigé. Aucune courbe de référence : leur licence n’a pas pu être vérifiée.
+- **Vaccins et examens** de l’enfant, calendrier français 2026, avec export.
+- **Mode nuit**, widget des soins, activité en direct et raccourcis Siri. L’affichage des soins sur l’écran verrouillé demande votre accord.
+- **Plusieurs enfants** et grossesses successives.
+
+### Aussi
+- Navigation adaptée à l’étape de vie.
+- Sauvegarde au format 3, qui lit les formats 1 et 2. Export des soins en tableau.
+- Corrections : boutons de l’écran Consultation en grand texte, en-tête des prénoms, étiquettes des courbes.
+
 ## 1.0.2
 
 Fiabilité d’abord, d’après une relecture indépendante de la 1.0.1.

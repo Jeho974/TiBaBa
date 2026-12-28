@@ -230,6 +230,15 @@ import TiBaBaCore
             XCTAssertEqual(BabyScene.pose(rig, at: 5, week: w, blend: 0), rig.rest); if w > 7 { XCTAssertNotEqual(BabyScene.pose(rig, at: 5, week: w, blend: 1), rig.rest) }
         }
     }
+    /// Mesures relevées dans le journal (lignes PERF). Les bornes sont larges : elles n’arrêtent qu’une vraie régression.
+    func testPerformanceNumbers() async throws {
+        func memory() -> Double { var i = task_vm_info_data_t(), n = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / 4); _ = withUnsafeMutablePointer(to: &i) { $0.withMemoryRebound(to: integer_t.self, capacity: Int(n)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &n) } }; return Double(i.phys_footprint) / 1_048_576 }
+        let clock = ContinuousClock(), scene = BabyScene(), before = memory()
+        for w in [6, 12, 24, 40] { let t = await clock.measure { await scene.load(week: w) }; print("PERF modèle \(w) SA : \(t)"); XCTAssertLessThan(t, .seconds(8)) }
+        for w in 1...42 { await scene.load(week: w) }
+        print("PERF mémoire : \(Int(before)) Mo avant, \(Int(memory())) Mo après les 42 semaines")
+        let s = clock.measure { for q in ["allaitement", "fièvre", "couche", "sommeil bébé", "vaccin"] { _ = Library.searchArticles(q) } }; print("PERF cinq recherches dans les articles : \(s)"); XCTAssertLessThan(s, .seconds(2))
+    }
     func testMotionStaysWithinLimits() {
         for (j, r) in BabyMotion.reach { for w in [6, 8, 12, 24, 30, 42] { for i in 0..<400 { let a = BabyMotion.angles(j, at: Double(i) * 0.37, week: w); for k in 0..<3 { XCTAssertLessThanOrEqual(abs(a[k]), abs(r[k]) + 0.01); XCTAssertGreaterThanOrEqual(a[k] * r[k], -0.001) } } } }
         for i in 0..<200 { let t = Float(i) * 0.1; XCTAssertEqual(BabyMotion.eyelids(at: t, week: 25), 0) }; XCTAssertTrue((0..<140).contains { BabyMotion.eyelids(at: Float($0) * 0.1, week: 30) > 0.95 }); XCTAssertEqual(BabyMotion.angles("bras_g", at: 3, week: 6), .zero)

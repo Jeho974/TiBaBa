@@ -28,8 +28,17 @@ New York (sérif d’Apple) pour les titres, les nombres et les récits. San Fra
 - Une phrase courte plutôt qu’un pictogramme obscur.
 - Le rouge n’apparaît que pour l’urgence et la suppression.
 
+## Après la naissance
+- Les gestes répétés tiennent dans de grands boutons (au moins 100 points de haut), utilisables d’une main.
+- Le bouton lune rend tout l’écran sombre pour la nuit, sans changer le réglage de l’app.
+- Trois couleurs de données (`careA`, `careB`, `careC`), les mêmes dans tous les graphiques, toujours nommées en légende.
+- Aucun objectif, score ni comparaison : l’app dit ce qui a été noté.
+
+## Histoires
+Plein écran, une idée par page. Elles n’avancent jamais seules : on touche pour continuer.
+
 ## Mouvement et retours tactiles
 Flottement lent du bébé, particules, apparition en cascade. « Réduire les animations » les supprime. Vibration à la sélection, au coup compté et à la tâche faite.
 
 ## Images
-Toutes les illustrations sont originales, produites par script dans Blender : douze stades de bébé (`sculpt.py`, `build_baby.py`), fruits, objets, logo et icône (`props.py`). Aucune ressource ne provient d’une autre app. Les pictogrammes d’interface sont les SF Symbols d’Apple.
+Toutes les illustrations sont originales, produites par script dans Blender : 42 stades de bébé (`sculpt.py`, `rig.py`, `build_weeks.py`), organes (`build_organs.py`), échographies de synthèse (`echo.py`), fruits, légumes, animaux, objets, logo et icône (`props.py`). Aucune ressource ne provient d’une autre app. Les pictogrammes d’interface sont les SF Symbols d’Apple.

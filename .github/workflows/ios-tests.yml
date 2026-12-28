@@ -30,7 +30,7 @@ jobs:
       - name: Tests unitaires
         run: |
           set -o pipefail
-          xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData -only-testing:TiBaBaTests -resultBundlePath build/unit.xcresult 2>&1 | tee build/logs/unit.log | grep -E "Test Case.*(passed|failed)|error:|Executed|\*\*"
+          xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData -only-testing:TiBaBaTests -resultBundlePath build/unit.xcresult 2>&1 | tee build/logs/unit.log | grep -E "Test Case.*(passed|failed)|error:|Executed|PERF|\*\*"
           ! grep -E "Swift(Data|UI)?/.*Fatal error" build/logs/unit.log # arrêt brutal après le dernier test
       - name: Parcours d’interface
         timeout-minutes: 32 # avant la limite du job, pour garder le rapport
