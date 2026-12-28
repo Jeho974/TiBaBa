@@ -79,6 +79,13 @@ import XCTest
         XCTAssertTrue(a.buttons["Déverrouiller"].waitForExistence(timeout: 10)); XCTAssertTrue(a.buttons["Déverrouiller"].isHittable)
         XCTAssertFalse(a.buttons["closeSettings"].exists && a.buttons["closeSettings"].isHittable)
     }
+    /// Remplacer toutes les données pendant que les écrans les affichent ne doit rien casser.
+    func testRestoreWhileScreensAreOpen() {
+        let a = launch(["-demo", "-uirestore"]); XCTAssertTrue(any(a, "weekLink").waitForExistence(timeout: 20))
+        for t in ["Agenda", "Journal", "Outils", "Aujourd’hui"] where a.tabBars.buttons[t].exists { a.tabBars.buttons[t].tap() }
+        XCTAssertTrue(a.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Restauration'")).firstMatch.waitForExistence(timeout: 15))
+        for (t, id) in [("Agenda", "agendaMode"), ("Journal", "journalMode"), ("Outils", "warnings"), ("Aujourd’hui", "nextAppointment")] { a.tabBars.buttons[t].tap(); XCTAssertTrue(any(a, id).waitForExistence(timeout: 8), t) }
+    }
     func testAddScanMeasures() {
         let a = demo("echographies"); let add = a.buttons["addScan"]; XCTAssertTrue(add.waitForExistence(timeout: 20)); add.tap()
         let g = a.textFields["scanGrams"]; XCTAssertTrue(g.waitForExistence(timeout: 5)); XCTAssertFalse(a.buttons["saveScan"].isEnabled); g.tap(); g.typeText("512"); a.buttons["saveScan"].tap()

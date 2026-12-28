@@ -75,10 +75,10 @@ enum Database {
     @MainActor static func restore(_ b: Backup, into context: ModelContext, defaults: UserDefaults = .standard, beforeSave: () throws -> Void = {}) throws {
         try b.validate()
         for d in b.journal.flatMap({ $0.photos ?? [] }) + (b.loosePhotos ?? []) { guard UIImage(data: d.data) != nil else { throw Backup.ReadError.invalid("photos") } }
-        // Les modifications en attente sont enregistrées à part, pour qu’un retour en arrière ne les perde pas.
         if context.hasChanges { try context.save() }
-        let auto = context.autosaveEnabled; context.autosaveEnabled = false; defer { context.autosaveEnabled = auto }
-        do { try deleteAll(context); fill(context, b); try beforeSave(); try context.save() } catch { context.rollback(); throw error }
+        // Contexte séparé, simplement abandonné en cas d’échec : `rollback()` après des suppressions en cascade fait planter SwiftData (iOS 26.5).
+        let work = ModelContext(context.container); work.autosaveEnabled = false
+        try deleteAll(work); fill(work, b); try beforeSave(); try work.save()
         if let s = b.settings {
             defaults.set(s.appearance, forKey: Pref.appearance); defaults.set(s.weekly, forKey: Pref.weekly); defaults.set(s.discreet, forKey: Pref.discreet); defaults.set(s.reminders, forKey: Pref.reminders)
             // Une sauvegarde peut activer le verrouillage, jamais le retirer.
@@ -117,7 +117,11 @@ enum Database {
 extension ModelContext {
     /// Enregistre ou, en cas d’échec, annule la modification et le dit. Aucune erreur n’est passée sous silence.
     @MainActor @discardableResult func commit(_ model: AppModel, _ done: String? = nil) -> Bool {
-        do { try save(); if let done { model.say(done) }; return true } catch { rollback(); model.say("Enregistrement impossible. Vérifiez l’espace disponible."); return false }
+        do { try save(); if let done { model.say(done) }; return true } catch {
+            // Une suppression en attente n’est pas annulée (voir `Database.restore`) : elle sera retentée au prochain enregistrement.
+            if deletedModelsArray.isEmpty { rollback() }
+            model.say("Enregistrement impossible. Vérifiez l’espace disponible."); return false
+        }
     }
 }
 

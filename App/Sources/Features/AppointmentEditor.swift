@@ -111,7 +111,7 @@ struct AppointmentEditor: View {
         do {
             var copied = true; do { try CalendarSync.shared.save(a) } catch { copied = false }
             try context.save(); model.publish(context); model.say(copied ? "Rendez-vous enregistré" : "Enregistré ici, mais pas dans Calendrier"); dismiss()
-        } catch { context.rollback(); self.error = "Enregistrement impossible. Vérifiez l’espace disponible." }
+        } catch { if context.deletedModelsArray.isEmpty { context.rollback() }; self.error = "Enregistrement impossible. Vérifiez l’espace disponible." }
     }
     private func remove() {
         guard let a = existing else { return }

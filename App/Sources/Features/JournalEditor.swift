@@ -134,7 +134,7 @@ struct JournalEditor: View {
         do {
             try context.save(); model.say("Page enregistrée"); dismiss()
             if health, HealthSync.enabled { Task { do { try await HealthSync.save(weightKg: c.kg, systolic: c.sys, diastolic: c.dia, date: e.date) } catch { model.say("Enregistré ici, mais pas dans Santé") } } }
-        } catch { context.rollback(); self.error = "Enregistrement impossible. Vérifiez l’espace disponible." }
+        } catch { if context.deletedModelsArray.isEmpty { context.rollback() }; self.error = "Enregistrement impossible. Vérifiez l’espace disponible." }
     }
 }
 

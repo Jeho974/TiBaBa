@@ -24,6 +24,12 @@ struct RootView: View {
         .environment(\.locale, Locale(identifier: "fr_FR"))
         .onOpenURL { model.open($0) }
         .task { do { try Database.seedChecklists(context) } catch { model.say("Les listes n’ont pas pu être préparées") }; model.publish(context) }
+        .task {
+            // Essai automatisé : restaure une sauvegarde pendant que l’app est affichée.
+            guard model.demo, ProcessInfo.processInfo.arguments.contains("-uirestore") else { return }
+            try? await Task.sleep(for: .seconds(3))
+            do { var b = try Database.backup(context); b.parentName = "Restauration"; try Database.restore(b, into: context); model.publish(context); model.say("Sauvegarde restaurée") } catch { model.say("La restauration a échoué") }
+        }
         .accessibilityHidden(covered)
         .onAppear { model.active = phase == .active; Shield.update(covered, model: model, appearance: appearance) }
         .onChange(of: covered) { _, c in Shield.update(c, model: model, appearance: appearance) }

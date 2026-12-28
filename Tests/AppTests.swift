@@ -73,6 +73,12 @@ import TiBaBaCore
         XCTAssertEqual(try Database.backup(c, now: stamp, defaults: prefs), before); XCTAssertNil(prefs.string(forKey: Pref.appearance))
         try Database.restore(other, into: c, defaults: prefs); XCTAssertEqual(try c.fetch(FetchDescriptor<Profile>()).map(\.parentName), ["Autre"]); XCTAssertEqual(try c.fetchCount(FetchDescriptor<Photo>()), 0)
     }
+    /// Sur un vrai fichier : la restauration remplace une base remplie et survit à une réouverture.
+    func testRestoreOverFilledStoreOnDisk() throws {
+        let url = temp(), prefs = suite("disk"), wanted = try Database.backup(full(), now: stamp, defaults: prefs)
+        do { let k = try Database.container(url: url); try DemoData.fill(k.mainContext, today: Day(2026, 9, 14), week: 30); try Database.restore(wanted, into: k.mainContext, defaults: prefs); XCTAssertEqual(try Database.backup(k.mainContext, now: stamp, defaults: prefs), wanted); withExtendedLifetime(k) {} }
+        let again = try Database.container(url: url); XCTAssertEqual(try Database.backup(again.mainContext, now: stamp, defaults: prefs), wanted); withExtendedLifetime(again) {}
+    }
     func testDamagedPhotoIsRefusedBeforeAnyChange() throws {
         let c = try full(), before = try c.fetchCount(FetchDescriptor<JournalEntry>()); var b = try Database.backup(c, now: stamp); b.loosePhotos = [.init(kind: "belly", date: stamp, caption: "", data: Data("pas une image".utf8))]
         XCTAssertThrowsError(try Database.restore(b, into: c, defaults: suite("photo"))) { XCTAssertEqual($0 as? Backup.ReadError, .invalid("photos")) }; XCTAssertEqual(try c.fetchCount(FetchDescriptor<JournalEntry>()), before)
