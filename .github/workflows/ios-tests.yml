@@ -46,7 +46,7 @@ jobs:
           ( set +e; while true; do sleep 4; P=$(pgrep -x TiBaBa | head -1); [ -n "$P" ] && sample "$P" 1 -file "build/logs/pile-$(date +%H%M%S).txt" >/dev/null 2>&1; done ) & S=$!
           R=0; xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$U" -derivedDataPath build/DerivedData $SEL -parallel-testing-enabled NO -resultBundlePath build/ui.xcresult 2>&1 | tee build/logs/ui.log | grep -E "Test Case.*(passed|failed)|error:|Executed|PERF|\*\*" | cut -c1-400 || R=$?
           kill $S || true
-          for f in $(ls build/logs/pile-*.txt | head -5); do echo "== $f"; grep -A170 "com.apple.main-thread" "$f" | sed "s/^ *//;s/  (in /(/" | cut -c1-210 | head -170; done
+          python3 Tools/stacks.py $(ls build/logs/pile-*.txt | head -16) || true
           exit $R
       - name: Parcours d’interface
         timeout-minutes: 32 # avant la limite du job, pour garder le rapport

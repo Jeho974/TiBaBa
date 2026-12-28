@@ -50,5 +50,5 @@ jobs:
       - name: Expliquer un échec
         if: failure()
         run: |
-          for f in $(ls build/logs/pile-*.txt 2>/dev/null | tail -3); do echo "== $f"; grep -A170 "com.apple.main-thread" "$f" | sed "s/^ *//;s/  (in /(/" | cut -c1-210 | head -170; done
+          python3 Tools/stacks.py $(ls build/logs/pile-*.txt 2>/dev/null | head -16) || true
           grep -aA90 "FlowTests.swift:.*error" build/logs/test.log | cut -c1-190 | head -500 || true
