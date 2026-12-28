@@ -16,6 +16,14 @@ import XCTest
         XCTAssertTrue(a.buttons["finish"].waitForExistence(timeout: 5)); a.buttons["finish"].tap()
         XCTAssertTrue(any(a, "weekLink").waitForExistence(timeout: 10)); XCTAssertTrue(a.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Camille'")).firstMatch.exists)
     }
+    /// Le modèle doit arriver à chaque ouverture, volet ouvert ou non.
+    func testBabyModelAlwaysArrives() {
+        for open in ["bebe/28/mouvements", "bebe/28/taille", "bebe/28/organes", "bebe/34", "bebe/28/mouvements", "bebe/28/taille"] {
+            let a = demo(open), stage = any(a, "babyStage"); XCTAssertTrue(stage.waitForExistence(timeout: 20), open); let t = Date()
+            expectation(for: NSPredicate(format: "value == 'Modèle en 3D'"), evaluatedWith: stage); waitForExpectations(timeout: 25) { if $0 != nil { XCTFail("\(open) : \(String(describing: stage.value))") } }
+            print("PERF bébé visible, \(open) : \(Date().timeIntervalSince(t)) s")
+        }
+    }
     func testEveryTabOpens() {
         let a = demo(); XCTAssertTrue(any(a, "weekLink").waitForExistence(timeout: 20))
         for (tab, id) in [("Agenda", "agendaMode"), ("Bébé", "weekDial"), ("Journal", "journalMode"), ("Outils", "warnings"), ("Aujourd’hui", "weekLink")] { a.tabBars.buttons[tab].tap(); XCTAssertTrue(any(a, id).waitForExistence(timeout: 8), tab) }

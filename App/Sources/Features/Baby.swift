@@ -36,8 +36,8 @@ struct BabyView: View {
         ZStack {
             ZStack { WombGlow().overlay(light.veil); Drift() }.ignoresSafeArea()
             Group {
-                if flat { Floating { BabyImage(week: shown) }.padding(36).padding(.bottom, 60) } else { Floating { BabyStage(scene: scene, week: shown) } }
-            }.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { stageHeight = $0 }.padding(.top, 40).padding(.bottom, 200).accessibilityElement().accessibilityLabel("Illustration du bébé à \(shown) semaines d’aménorrhée").accessibilityHint("Glissez pour tourner, écartez deux doigts pour zoomer").accessibilityAdjustableAction { scene.rotate(dx: $0 == .increment ? 0.5 : -0.5, dy: 0) }.accessibilityIdentifier("babyStage")
+                if flat { Floating { BabyImage(week: shown) }.padding(36).padding(.bottom, 60) } else { Floating { BabyStage(scene: scene, week: shown).background { if scene.empty { BabyImage(week: shown).padding(36).transition(.opacity) } } } }
+            }.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { stageHeight = $0 }.padding(.top, 40).padding(.bottom, 200).accessibilityElement().accessibilityLabel("Illustration du bébé à \(shown) semaines d’aménorrhée").accessibilityHint("Glissez pour tourner, écartez deux doigts pour zoomer").accessibilityAdjustableAction { scene.rotate(dx: $0 == .increment ? 0.5 : -0.5, dy: 0) }.accessibilityValue(flat ? "Illustration" : scene.empty ? "Chargement" : "Modèle en 3D").accessibilityIdentifier("babyStage")
             VStack(spacing: 0) {
                 top
                 Spacer(minLength: 8)

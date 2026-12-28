@@ -7,10 +7,13 @@ on:
   pull_request:
     paths-ignore: ["**.md", "Tools/**", "docs/**"]
   workflow_dispatch:
+    inputs:
+      only: { description: "Un seul essai, par exemple FlowTests/testKickCounter", type: string, default: "" }
+      device: { description: "Simulateur", type: string, default: "iPhone 17 Pro" }
 permissions:
   contents: read
 concurrency:
-  group: tests-${{ github.ref }}
+  group: tests-${{ github.ref }}-${{ inputs.only }}
   cancel-in-progress: true
 jobs:
   test:
@@ -22,22 +25,35 @@ jobs:
         with: { persist-credentials: false }
       - id: setup
         uses: ./.github/actions/setup
+        with: { device: "${{ inputs.device || 'iPhone 17 Pro' }}" }
       - name: Compiler les tests
         id: compile
         run: |
           set -o pipefail; mkdir -p build/logs
           xcodebuild build-for-testing -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- > build/logs/build.log 2>&1 || { grep -E "error:" build/logs/build.log | sort -u | head -60; exit 1; }
       - name: Tests unitaires
+        if: ${{ !inputs.only }}
         run: |
           set -o pipefail
           xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData -only-testing:TiBaBaTests -resultBundlePath build/unit.xcresult 2>&1 | tee build/logs/unit.log | grep -E "Test Case.*(passed|failed)|error:|Executed|PERF|\*\*"
           ! grep -E "Swift(Data|UI)?/.*Fatal error" build/logs/unit.log # arrêt brutal après le dernier test
+      - name: Essai ciblé
+        if: ${{ inputs.only }}
+        env: { ONLY: "${{ inputs.only }}", U: "${{ steps.setup.outputs.udid }}" }
+        run: |
+          set -o pipefail; SEL=""; for t in $ONLY; do SEL="$SEL -only-testing:TiBaBaUITests/$t"; done
+          # Relève ce que fait l’app toutes les six secondes, pour expliquer un éventuel blocage.
+          ( while true; do sleep 6; P=$(pgrep -x TiBaBa | head -1); [ -n "$P" ] && sample "$P" 1 -file "build/logs/pile-$(date +%H%M%S).txt" >/dev/null 2>&1; done ) & S=$!
+          R=0; xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$U" -derivedDataPath build/DerivedData $SEL -parallel-testing-enabled NO -resultBundlePath build/ui.xcresult 2>&1 | tee build/logs/ui.log | grep -E "Test Case.*(passed|failed)|error:|Executed|PERF|\*\*" | cut -c1-400 || R=$?
+          kill $S || true
+          if [ $R -ne 0 ]; then for f in $(ls build/logs/pile-*.txt | tail -6); do echo "== $f"; grep -A45 "com.apple.main-thread" "$f" | cut -c1-190 | head -60; done; fi
+          exit $R
       - name: Parcours d’interface
         timeout-minutes: 32 # avant la limite du job, pour garder le rapport
-        if: always() && steps.compile.outcome == 'success'
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && !inputs.only }}
         run: |
           set -o pipefail
-          xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData -only-testing:TiBaBaUITests/FlowTests -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 420 -resultBundlePath build/ui.xcresult 2>&1 | tee build/logs/ui.log | grep -E "Test Case.*(passed|failed)|error:|Executed|AUDIT|measured|\*\*"
+          xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData -only-testing:TiBaBaUITests/FlowTests -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 420 -resultBundlePath build/ui.xcresult 2>&1 | tee build/logs/ui.log | grep -E "Test Case.*(passed|failed)|error:|Executed|AUDIT|PERF|measured|\*\*"
       - name: Rapport
         if: always()
         run: |

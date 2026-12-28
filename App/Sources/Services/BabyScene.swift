@@ -86,6 +86,9 @@ extension Organ {
     var look = BabyLook()
     private(set) var failed = false
     private(set) var loading = false
+    /// Vrai tant qu’aucun modèle n’a été affiché : l’illustration le remplace.
+    private(set) var empty = true
+    @ObservationIgnored private var loads: [URL: Task<Entity?, Never>] = [:]
     @ObservationIgnored let root = Entity()
     @ObservationIgnored let spin = Entity()
     @ObservationIgnored private(set) var stage: Int?
@@ -131,20 +134,24 @@ extension Organ {
         if stage != s || spin.children.isEmpty {
             stage = s
             if bodies[s] == nil {
-                loading = true; defer { loading = false }
-                guard let url = Self.file("bebe", week: s), let e = try? await Entity(contentsOf: url) else {
-                    // Un écran quitté pendant le chargement n’est pas un modèle illisible.
-                    if stage == s { if Task.isCancelled { stage = nil } else { failed = true } }
-                    return
-                }
-                Self.polish(e); bodies[s] = e
+                loading = true; defer { if stage == s { loading = false } }
+                guard let e = await model("bebe", week: s) else { if stage == s { failed = true }; return }
+                if bodies[s] == nil { Self.polish(e); bodies[s] = e }
             }
             guard stage == s, let e = bodies[s] else { return }
             failed = false; keep(s)
             for c in Array(spin.children) { c.removeFromParent() }
-            spin.addChild(e); rig = Self.rig(in: e); blend = 0
+            spin.addChild(e); rig = Self.rig(in: e); blend = 0; loading = false; empty = false
         }
         await loadOrgans(); dress(); if organ != nil { frame() }; apply(week: week)
+    }
+    /// Un fichier n’est lu qu’une fois, même demandé deux fois en même temps, et la lecture survit à la fermeture de l’écran.
+    private func model(_ name: String, week: Int) async -> Entity? {
+        guard let url = Self.file(name, week: week) else { return nil }
+        if let running = loads[url] { return await running.value }
+        let load = Task { try? await Entity(contentsOf: url) }
+        loads[url] = load; defer { loads[url] = nil }
+        return await load.value
     }
     private func keep(_ s: Int) {
         recent.removeAll { $0 == s }; recent.append(s)
@@ -153,7 +160,7 @@ extension Organ {
     /// Les organes ne sont chargés que lorsqu’on les demande.
     func loadOrgans() async {
         guard let organ, let s = stage, s >= organ.modelFrom else { return }
-        if organs[s] == nil, let url = Self.file("organes", week: s), let e = try? await Entity(contentsOf: url), organs[s] == nil { e.name = "organes"; organs[s] = e }
+        if organs[s] == nil, let e = await model("organes", week: s), organs[s] == nil { e.name = "organes"; organs[s] = e }
         guard stage == s, let e = organs[s], e.parent == nil else { return }
         spin.addChild(e)
     }
