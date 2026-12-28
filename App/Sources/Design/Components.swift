@@ -185,20 +185,30 @@ extension Date {
 
 /// Lueur organique du ventre maternel, utilisée derrière le bébé.
 struct WombGlow: View {
+    /// Fins vaisseaux en transparence. Types explicites : l’expression d’origine dépassait les capacités de certaines versions de Xcode.
+    private static func vessels(_ c: inout GraphicsContext, size s: CGSize, width w: CGFloat) {
+        var rng = Seeded(seed: 11)
+        let reach: CGFloat = w * 0.62 * 1.25, step: CGFloat = w * 0.07
+        for i in 0..<16 {
+            let a: Double = Double(i) / 16 * 2 * Double.pi
+            var pt = CGPoint(x: s.width / 2 + CGFloat(cos(a)) * reach, y: s.height * 0.46 + CGFloat(sin(a)) * reach)
+            var p = Path(); p.move(to: pt)
+            var dir: Double = a + Double.pi
+            for _ in 0..<6 {
+                dir += Double.random(in: -0.55...0.55, using: &rng)
+                let n = CGPoint(x: pt.x + CGFloat(cos(dir)) * step, y: pt.y + CGFloat(sin(dir)) * step)
+                let mid = CGPoint(x: (pt.x + n.x) / 2 + 8, y: (pt.y + n.y) / 2 - 6)
+                p.addQuadCurve(to: n, control: mid); pt = n
+            }
+            c.stroke(p, with: .color(Color(hex: 0x8E2F4E).opacity(0.22)), style: StrokeStyle(lineWidth: 2.4, lineCap: .round))
+        }
+    }
     var body: some View {
         GeometryReader { g in
             let w = g.size.width
             ZStack {
                 RadialGradient(colors: [Color(hex: 0xFFD9C9), Color(hex: 0xF3A79B), Color(hex: 0xC9647A), Color(hex: 0x7C3557), Color(hex: 0x3B1A35)], center: .init(x: 0.5, y: 0.46), startRadius: 0, endRadius: w * 0.98)
-                Canvas { c, s in
-                    // Fins vaisseaux en transparence.
-                    var rng = Seeded(seed: 11)
-                    for i in 0..<16 {
-                        let a = Double(i) / 16 * 2 * .pi, r0 = w * 0.62; var p = Path(); var pt = CGPoint(x: s.width / 2 + cos(a) * r0 * 1.25, y: s.height * 0.46 + sin(a) * r0 * 1.25); p.move(to: pt); var dir = a + .pi
-                        for _ in 0..<6 { dir += Double.random(in: -0.55...0.55, using: &rng); let n = CGPoint(x: pt.x + cos(dir) * w * 0.07, y: pt.y + sin(dir) * w * 0.07); p.addQuadCurve(to: n, control: CGPoint(x: (pt.x + n.x) / 2 + 8, y: (pt.y + n.y) / 2 - 6)); pt = n }
-                        c.stroke(p, with: .color(Color(hex: 0x8E2F4E).opacity(0.22)), style: .init(lineWidth: 2.4, lineCap: .round))
-                    }
-                }.blur(radius: 1.6)
+                Canvas { c, s in Self.vessels(&c, size: s, width: w) }.blur(radius: 1.6)
             }
         }.accessibilityHidden(true)
     }

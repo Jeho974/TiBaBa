@@ -32,7 +32,7 @@ jobs:
       - name: Compiler
         run: |
           mkdir -p build/logs
-          xcodebuild build-for-testing -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$SIM" -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- > build/logs/build.log 2>&1 || { grep -E "error:" build/logs/build.log | sort -u | head -40; exit 1; }
+          xcodebuild build-for-testing -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$SIM" -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- OTHER_SWIFT_FLAGS="-Xfrontend -solver-expression-time-threshold=900" > build/logs/build.log 2>&1 || { grep -E "error:" build/logs/build.log | sort -u | head -40; exit 1; } # délai allongé : ces Mac sont plus lents
       - name: Tests unitaires et parcours
         timeout-minutes: 40
         run: |
