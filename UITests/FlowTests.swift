@@ -70,7 +70,10 @@ import XCTest
     }
     func testEraseEverythingReturnsToWelcome() {
         let a = demo(); XCTAssertTrue(a.buttons["settings"].waitForExistence(timeout: 20)); a.buttons["settings"].tap()
-        let e = a.buttons["eraseAll"]; for _ in 0..<8 where !(e.exists && e.isHittable) { a.swipeUp() }; e.tap(); let ok = a.buttons["Tout effacer"].firstMatch; XCTAssertTrue(ok.waitForExistence(timeout: 5), seen(a)); ok.tap()
+        let e = a.buttons["eraseAll"]; reach(a, e, 8)
+        // Trop près du bord, le geste irait à la barre d’accueil du téléphone.
+        if e.frame.maxY > a.frame.height - 60 { a.swipeUp() }
+        e.tap(); let ok = a.buttons["Tout effacer"].firstMatch; XCTAssertTrue(ok.waitForExistence(timeout: 5), seen(a)); ok.tap()
         XCTAssertTrue(a.buttons["start"].waitForExistence(timeout: 10))
     }
     /// Le verrouillage doit recouvrir aussi une feuille ouverte.
