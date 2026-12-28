@@ -128,7 +128,7 @@ import XCTest
     private func has(_ a: XCUIApplication, _ text: String) -> XCUIElement { a.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch }
 
     /// Ce que l’écran contient, pour expliquer un échec dans le journal.
-    private func seen(_ a: XCUIApplication) -> String { String(a.debugDescription.prefix(9000)) }
+    private func seen(_ a: XCUIApplication) -> String { String(a.debugDescription.suffix(9000)) }
 
     func testDeclareBirthThenUndo() {
         let a = launch(["-demo", "-demoWeek", "40", "-open", "naissance"]); let n = a.textFields["babyName"]; XCTAssertTrue(n.waitForExistence(timeout: 20)); reach(a, n, 3)
@@ -184,7 +184,7 @@ import XCTest
         XCTAssertTrue(r.waitForExistence(timeout: 8)); r.tap(); let v = any(b, "articleValidation"); XCTAssertTrue(b.navigationBars.buttons.firstMatch.waitForExistence(timeout: 5)); reach(b, v); XCTAssertTrue(v.exists)
     }
     func testOrgansAndGallery() {
-        let a = demo("bebe/24/organes"); let o = a.buttons["organ-heart"]; XCTAssertTrue(o.waitForExistence(timeout: 25), seen(a)); o.tap(); XCTAssertTrue(has(a, "Cœur").waitForExistence(timeout: 5), seen(a))
+        let a = demo("bebe/24/organes"); let o = a.buttons["organ-coeur"]; XCTAssertTrue(o.waitForExistence(timeout: 25), seen(a)); o.tap(); XCTAssertTrue(has(a, "Cœur").waitForExistence(timeout: 5), seen(a))
         let b = demo("bebe/22/galerie"); let e = b.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'echo-'")).firstMatch; XCTAssertTrue(e.waitForExistence(timeout: 20)); XCTAssertTrue(has(b, "synthèse").exists)
     }
     func testTwinsKeepSeparateCare() {
