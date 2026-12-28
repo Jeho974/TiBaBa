@@ -118,7 +118,7 @@ struct ParentToday: View {
     /// Rappel de la déclaration à la mairie, pendant les dix premiers jours.
     @ViewBuilder private func registry(_ c: Child) -> some View {
         let limit = BirthRules.registryDeadline(c.birth)
-        if !c.archive.isEmpty, model.today <= limit {
+        if model.today <= limit {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Déclarer la naissance à la mairie").font(.display(.title3, .semibold)).ink()
                 Text("Au plus tard le \(limit.formatted(.full)), à la mairie du lieu de naissance. Si ce jour est férié, le délai va jusqu’au premier jour ouvré suivant.").font(.subheadline).ink().lineSpacing(3)

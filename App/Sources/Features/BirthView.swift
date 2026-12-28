@@ -108,7 +108,10 @@ struct ChildEditor: View {
     private func save() {
         let n = draft.newborn, c = child ?? Child(name: "", birth: date.day)
         c.name = n.name.trimmingCharacters(in: .whitespacesAndNewlines); c.sex = n.sex; c.birth = date.day; c.birthMinutes = n.minutes; c.due = preterm ? due.day : nil; c.grams = n.grams; c.millimeters = n.millimeters; c.headMm = n.headMm; c.info = n.info; c.photo = n.photo
-        if child == nil { c.order = (try? context.fetchCount(FetchDescriptor<Child>())) ?? 0; context.insert(c); if let j = try? Birth.journey(context), j.activeChild.isEmpty { j.activeChild = c.uid } }
+        if child == nil {
+            // Première ouverture avec un bébé déjà né : pas de grossesse à suivre.
+            if (try? context.fetchCount(FetchDescriptor<Profile>())) == 0 { let p = Profile(); p.pregnancy = Pregnancy(dating: .dueDate(c.due ?? c.birth)); context.insert(p); if (try? context.fetchCount(FetchDescriptor<CheckItem>())) == 0 { Database.insertChecklists(context) }; if let j = try? Birth.journey(context) { j.stage = .parent } }
+            c.order = (try? context.fetchCount(FetchDescriptor<Child>())) ?? 0; context.insert(c); if let j = try? Birth.journey(context), j.activeChild.isEmpty { j.activeChild = c.uid } }
         if context.commit(model, "Fiche enregistrée") { model.publish(context); dismiss() }
     }
     private func remove() { guard let child else { return }; dismiss(); do { try Birth.remove(child, context: context); if context.commit(model, "Fiche supprimée") { model.publish(context) } } catch { model.renewContext(); model.say("La suppression a échoué") } }

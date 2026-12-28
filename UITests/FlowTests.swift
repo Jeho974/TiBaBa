@@ -135,6 +135,10 @@ import XCTest
         a.buttons["settings"].tap(); let u = a.buttons["undoBirth"]; XCTAssertTrue(a.buttons["closeSettings"].waitForExistence(timeout: 5)); reach(a, u); u.tap(); a.buttons["Annuler la déclaration"].firstMatch.tap()
         XCTAssertTrue(any(a, "weekLink").waitForExistence(timeout: 12)); XCTAssertTrue(a.tabBars.buttons["Agenda"].exists)
     }
+    func testStartWithABabyAlreadyBorn() {
+        let a = launch([]); XCTAssertTrue(a.buttons["alreadyBorn"].waitForExistence(timeout: 20)); a.buttons["alreadyBorn"].tap(); XCTAssertTrue(a.buttons["saveChild"].waitForExistence(timeout: 5)); a.buttons["saveChild"].tap()
+        XCTAssertTrue(any(a, "childHero").waitForExistence(timeout: 10)); XCTAssertTrue(a.tabBars.buttons["Suivi"].exists)
+    }
     func testParentTabsOpen() {
         let a = born(); XCTAssertTrue(any(a, "childHero").waitForExistence(timeout: 20))
         for (tab, id) in [("Mon bébé", "childName"), ("Suivi", "now-Repas"), ("Journal", "journalMode"), ("Outils", "warnings"), ("Aujourd’hui", "childHero")] { a.tabBars.buttons[tab].tap(); XCTAssertTrue(any(a, id).waitForExistence(timeout: 8), tab) }

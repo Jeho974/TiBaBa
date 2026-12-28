@@ -68,6 +68,7 @@ struct OnboardingView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduce
     @State private var step = 0
+    @State private var born = false
     @State private var draft = DatingDraft()
     @State private var mom = ""; @State private var partner = ""; @State private var baby = ""; @State private var sex = ""
     @State private var reunion = true
@@ -88,6 +89,7 @@ struct OnboardingView: View {
                 }
             }
         }.animation(reduce ? nil : .smooth(duration: 0.5), value: step).sensoryFeedback(.impact(weight: .light), trigger: step)
+            .sheet(isPresented: $born) { ChildEditor(child: nil) }
     }
 
     @ViewBuilder private var backdrop: some View {
@@ -112,6 +114,7 @@ struct OnboardingView: View {
                 Text("Neuf mois,\nune rencontre").font(.system(size: 40, weight: .medium, design: .serif)).multilineTextAlignment(.center).minimumScaleFactor(0.7)
                 Text("Suivez votre bébé semaine après semaine. Tout reste sur votre iPhone.").font(.body).multilineTextAlignment(.center).opacity(0.92)
                 Button("Commencer") { step = 1 }.buttonStyle(MainButtonStyle(tint: Color(hex: 0x8E3A5C))).padding(.top, 10).accessibilityIdentifier("start")
+                Button("Bébé est déjà né") { born = true }.font(.headline).frame(minHeight: 44).accessibilityIdentifier("alreadyBorn")
             }.foregroundStyle(.white).padding(.horizontal, 28).padding(.bottom, 24)
         }
     }
