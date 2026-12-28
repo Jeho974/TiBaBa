@@ -89,8 +89,9 @@ import XCTest
     }
     /// Une restauration qui échoue laisse les données et l’app utilisables.
     func testFailedRestoreKeepsTheAppUsable() {
-        let a = launch(["-demo", "-uirestorefail"]); XCTAssertTrue(any(a, "weekLink").waitForExistence(timeout: 20)); a.tabBars.buttons["Journal"].tap()
-        XCTAssertTrue(any(a, "contextRenewed").waitForExistence(timeout: 15))
+        let a = launch(["-demo", "-uirestorefail"]); XCTAssertTrue(any(a, "contextRenewed").waitForExistence(timeout: 25))
+        // L’interface est reconstruite : l’ancienne ne doit pas rester en dessous.
+        sleep(2); XCTAssertEqual(a.tabBars.count, 1); XCTAssertEqual(a.tabBars.buttons.matching(NSPredicate(format: "label == 'Journal'")).count, 1, String(a.debugDescription.prefix(5000)))
         for (t, id) in [("Agenda", "agendaMode"), ("Journal", "journalMode"), ("Aujourd’hui", "nextAppointment")] { a.tabBars.buttons[t].tap(); XCTAssertTrue(any(a, id).waitForExistence(timeout: 8), t) }
     }
     func testAddScanMeasures() {
