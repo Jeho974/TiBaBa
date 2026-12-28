@@ -22,6 +22,7 @@ Le journal de *iOS Screenshots* contient chaque image réduite : une ligne `@@IM
 - RealityKit rend les teintes en valeurs linéaires : les tests comparent donc des valeurs linéaires.
 - Un travail « cancelled » sans étape lancée signifie qu’aucun Mac n’était libre. Relancer avec `gh api -X POST repos/Jeho974/TiBaBa/actions/runs/ID/rerun-failed-jobs`.
 - Après une modification de `Tools/content`, lancer `build_content.py` puis `audit.py` : le second refait le tableau de `SOURCES.md` et `docs/AUDIT.md`.
+- Bébé 3D : la semaine et l’organe se chargent en parallèle. `loadOrgans` revérifie le cache après l’attente, sinon deux modèles d’organes s’affichent, dont un non filtré. Le cadrage au-dessus de la carte dépend de `BabyScene.cover`.
 
 ## Suite possible
 Voir la section « Reste à faire » de `PROGRESS.md`.
@@ -31,4 +32,3 @@ Voir la section « Reste à faire » de `PROGRESS.md`.
 2. Le commit visé par le tag ne doit pas contenir `[skip ci]` : pour la 1.0.1, il en portait un et la publication n’a pas démarré.
 3. Sur GitHub, créer la release avec le tag `vX.Y.Z` sur `main`, son titre et ses notes. Une session cloud ne peut ni pousser de tag, ni modifier une release.
 4. `ios-release.yml` y ajoute l’IPA non signé, l’archive et les empreintes. S’il n’a pas démarré, le lancer à la main sur le tag.
-- Bébé 3D : la semaine et l’organe se chargent en parallèle. `loadOrgans` revérifie le cache après l’attente, sinon deux modèles d’organes s’affichent, dont un non filtré. Le cadrage au-dessus de la carte dépend de `BabyScene.cover`.
