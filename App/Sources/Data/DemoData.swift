@@ -5,7 +5,8 @@ import UIKit
 /// Données entièrement fictives, pour les tests et les captures d’écran.
 enum DemoData {
     @MainActor static func fill(_ c: ModelContext, today: Day, week: Int) throws {
-        try Database.eraseAll(c); try Database.seedChecklists(c)
+        // Une base neuve n’a rien à effacer : les chronomètres en cours sont gardés, comme après un vrai redémarrage.
+        if try c.fetchCount(FetchDescriptor<Profile>()) > 0 { try Database.eraseAll(c) }; try Database.seedChecklists(c)
         let p = Profile(); p.parentName = "Camille"; p.partnerName = "Alex"; p.babyName = ""
         let preg = Pregnancy(dating: .lastPeriod(today - (week * 7 + 3), cycle: 28)); p.pregnancy = preg; p.maternityPhone = "0262000000"; c.insert(p)
         func at(_ d: Int, _ h: Int, _ m: Int = 0) -> Date { (today + d).date(hour: h, minute: m) }

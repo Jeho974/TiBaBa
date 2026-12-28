@@ -54,7 +54,7 @@ struct BabyView: View {
     /// Ouverture directe depuis un lien interne.
     /// iOS ignore une feuille demandée avant que la fenêtre soit affichée.
     private func present(_ f: @escaping () -> Void) { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6, execute: f) }
-    private func openRequested() { guard let p = model.babyPanel else { return }; model.babyPanel = nil; switch p { case "organes": select(.organs); case "galerie": present { gallery = true }; case "apparence": present { styling = true }; case "taille": select(.size); default: select(.moves) } }
+    private func openRequested() { guard let p = model.babyPanel else { return }; model.babyPanel = nil; switch p { case "organes": present { if panel != .organs { select(.organs) } }; case "galerie": present { gallery = true }; case "apparence": present { styling = true }; case "taille": select(.size); default: select(.moves) } }
 
     private var top: some View {
         HStack(alignment: .top) {

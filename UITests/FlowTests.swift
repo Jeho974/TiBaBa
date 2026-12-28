@@ -70,7 +70,7 @@ import XCTest
     }
     func testEraseEverythingReturnsToWelcome() {
         let a = demo(); XCTAssertTrue(a.buttons["settings"].waitForExistence(timeout: 20)); a.buttons["settings"].tap()
-        let e = a.buttons["eraseAll"]; for _ in 0..<8 where !(e.exists && e.isHittable) { a.swipeUp() }; e.tap(); a.buttons["Tout effacer"].firstMatch.tap()
+        let e = a.buttons["eraseAll"]; for _ in 0..<8 where !(e.exists && e.isHittable) { a.swipeUp() }; e.tap(); let ok = a.buttons["Tout effacer"].firstMatch; XCTAssertTrue(ok.waitForExistence(timeout: 5), seen(a)); ok.tap()
         XCTAssertTrue(a.buttons["start"].waitForExistence(timeout: 10))
     }
     /// Le verrouillage doit recouvrir aussi une feuille ouverte.
@@ -127,9 +127,12 @@ import XCTest
     private func reach(_ a: XCUIApplication, _ e: XCUIElement, _ n: Int = 12) { for _ in 0..<n where !(e.exists && e.isHittable) { a.swipeUp() } }
     private func has(_ a: XCUIApplication, _ text: String) -> XCUIElement { a.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch }
 
+    /// Ce que l’écran contient, pour expliquer un échec dans le journal.
+    private func seen(_ a: XCUIApplication) -> String { String(a.debugDescription.prefix(9000)) }
+
     func testDeclareBirthThenUndo() {
         let a = launch(["-demo", "-demoWeek", "40", "-open", "naissance"]); let n = a.textFields["babyName"]; XCTAssertTrue(n.waitForExistence(timeout: 20)); reach(a, n, 3)
-        n.tap(); n.typeText("Zoe"); let go = a.buttons["declareBirth"]; reach(a, go); go.tap(); let ok = a.buttons["Oui, bébé est né"].firstMatch; XCTAssertTrue(ok.waitForExistence(timeout: 5)); ok.tap()
+        n.tap(); n.typeText("Zoe\n"); let go = a.buttons["declareBirth"]; reach(a, go); XCTAssertTrue(go.exists, seen(a)); go.tap(); let ok = a.buttons["Oui, bébé est né"].firstMatch; XCTAssertTrue(ok.waitForExistence(timeout: 5)); ok.tap()
         XCTAssertTrue(any(a, "childHero").waitForExistence(timeout: 10)); XCTAssertTrue(a.tabBars.buttons["Suivi"].exists); XCTAssertFalse(a.tabBars.buttons["Agenda"].exists)
         a.tabBars.buttons["Journal"].tap(); XCTAssertTrue(any(a, "journalMode").waitForExistence(timeout: 8)); a.tabBars.buttons["Aujourd’hui"].tap()
         a.buttons["settings"].tap(); let u = a.buttons["undoBirth"]; XCTAssertTrue(a.buttons["closeSettings"].waitForExistence(timeout: 5)); reach(a, u); u.tap(); a.buttons["Annuler la déclaration"].firstMatch.tap()
@@ -181,7 +184,7 @@ import XCTest
         XCTAssertTrue(r.waitForExistence(timeout: 8)); r.tap(); let v = any(b, "articleValidation"); XCTAssertTrue(b.navigationBars.buttons.firstMatch.waitForExistence(timeout: 5)); reach(b, v); XCTAssertTrue(v.exists)
     }
     func testOrgansAndGallery() {
-        let a = demo("bebe/24/organes"); let o = a.buttons["organ-heart"]; XCTAssertTrue(o.waitForExistence(timeout: 25)); o.tap(); XCTAssertTrue(has(a, "Cœur").exists)
+        let a = demo("bebe/24/organes"); let o = a.buttons["organ-heart"]; XCTAssertTrue(o.waitForExistence(timeout: 25), seen(a)); o.tap(); XCTAssertTrue(has(a, "Cœur").waitForExistence(timeout: 5), seen(a))
         let b = demo("bebe/22/galerie"); let e = b.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'echo-'")).firstMatch; XCTAssertTrue(e.waitForExistence(timeout: 20)); XCTAssertTrue(has(b, "synthèse").exists)
     }
     func testTwinsKeepSeparateCare() {
