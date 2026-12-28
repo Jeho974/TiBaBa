@@ -107,10 +107,9 @@ struct CareSheet<Content: View>: View {
     @State private var confirm = false
     var body: some View {
         NavigationStack {
-            Form { Group { content; if delete != nil { Section { Button("Supprimer", role: .destructive) { confirm = true }.foregroundStyle(Tint.alert).accessibilityIdentifier("deleteCare") } } }.listRowBackground(Tint.surface) }
+            Form { Group { content; if delete != nil { Section { Button("Supprimer", role: .destructive) { confirm = true }.foregroundStyle(Tint.alert).accessibilityIdentifier("deleteCare").confirmationDialog("Supprimer cette note ?", isPresented: $confirm, titleVisibility: .visible) { Button("Supprimer", role: .destructive) { dismiss(); delete?() } } } } }.listRowBackground(Tint.surface) }
                 .scrollContentBackground(.hidden).scrollDismissesKeyboard(.interactively).paper().navigationTitle(title).navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Annuler") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Enregistrer") { if save() { dismiss() } }.disabled(!ready).accessibilityIdentifier("saveCare") } }
-                .confirmationDialog("Supprimer cette note ?", isPresented: $confirm, titleVisibility: .visible) { Button("Supprimer", role: .destructive) { dismiss(); delete?() } }
         }.tint(Tint.rose).presentationDetents([.large])
     }
 }

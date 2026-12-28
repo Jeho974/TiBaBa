@@ -89,7 +89,7 @@ final class ParenthoodBackupTests: XCTestCase {
 }
 
 final class DisplayTests: XCTestCase {
-    func testPhoneNumbers() { XCTAssertEqual(Format.phone("0262000000"), "02\u{202F}62\u{202F}00\u{202F}00\u{202F}00"); XCTAssertEqual(Format.phone("0800003456"), "0\u{202F}800\u{202F}00\u{202F}34\u{202F}56"); XCTAssertEqual(Format.phone("3114"), "3114"); XCTAssertEqual(Format.phone("+262262000000"), "+262262000000") }
+    func testPhoneNumbers() { XCTAssertEqual(Format.phone("0262000000"), "02\u{00A0}62\u{00A0}00\u{00A0}00\u{00A0}00"); XCTAssertEqual(Format.phone("0800003456"), "0\u{00A0}800\u{00A0}00\u{00A0}34\u{00A0}56"); XCTAssertEqual(Format.phone("3114"), "3114"); XCTAssertEqual(Format.phone("+262262000000"), "+262262000000") }
     func testOneStoryPerTheme() {
         let p = Pregnancy(dating: .dueDate(Day(2027, 1, 29)))
         for d in 0..<294 { let s = Stories.daily(for: p.status(on: p.origin + d)); XCTAssertEqual(Set(s.map(\.theme)).count, s.count, "\(d)"); XCTAssertGreaterThanOrEqual(s.count, 3, "\(d)") }

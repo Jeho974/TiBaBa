@@ -134,7 +134,7 @@ private struct FeedEditor: View {
                     HStack { Text("Quantité"); Spacer(); TextField("0", text: $ml).keyboardType(.numberPad).multilineTextAlignment(.trailing).font(.title3.weight(.semibold)).frame(maxWidth: 90).accessibilityLabel("Quantité en millilitres").accessibilityIdentifier("bottleMl"); Text("ml").inkSoft() }
                     HStack { step("−10", -10); step("+10", 10); step("+30", 30) }
                     if let problem { CareError(text: problem) }
-                    TextField("Lait : maternel, 1er âge…", text: $milk).accessibilityLabel("Type de lait")
+                    HStack { Text("Type de lait"); Spacer(); TextField("Maternel, 1er âge…", text: $milk).multilineTextAlignment(.trailing).accessibilityLabel("Type de lait") }
                 } footer: { Text("Notez ce que bébé a bu. Aucune quantité n’est proposée par l’app.") }
             }
             Section { CareNote(text: $note) }

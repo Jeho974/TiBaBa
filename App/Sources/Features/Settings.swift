@@ -42,7 +42,7 @@ struct SettingsView: View {
                     Section {
                         ForEach(children) { c in Button { child = c } label: { HStack(spacing: 12) { ChildPhoto(data: c.photo, size: 40); Text(c.title).ink(); Spacer(); Text(c.age(on: model.today)?.text ?? "").inkSoft() } }.accessibilityIdentifier("settingsChild-\(c.order)") }
                         Button { adding = true } label: { Label("Ajouter un enfant", systemImage: "plus") }.accessibilityIdentifier("addChild")
-                        if parent { NavigationLink("Nouvelle grossesse") { NewPregnancyView(profile: profile) }.accessibilityIdentifier("newPregnancy"); if children.contains(where: { !$0.archive.isEmpty }) { Button("Annuler la déclaration de naissance", role: .destructive) { undo = true }.foregroundStyle(Tint.alert).accessibilityIdentifier("undoBirth") } }
+                        if parent { NavigationLink("Nouvelle grossesse") { NewPregnancyView(profile: profile) }.accessibilityIdentifier("newPregnancy"); if children.contains(where: { !$0.archive.isEmpty }) { Button("Annuler la déclaration de naissance", role: .destructive) { undo = true }.foregroundStyle(Tint.alert).accessibilityIdentifier("undoBirth").confirmationDialog("Revenir à la grossesse ?", isPresented: $undo, titleVisibility: .visible) { Button("Annuler la déclaration", role: .destructive, action: undoBirth) } message: { Text(undoText) } } }
                     } header: { header("Mes enfants") }
                 }
                 if !parent { Section {
@@ -69,7 +69,7 @@ struct SettingsView: View {
                     ShareLink(item: ExportFile(kind: .csv, context: context), preview: SharePreview("Journal TiBaBa")) { Label("Exporter le journal en tableau", systemImage: "tablecells") }
                     if !children.isEmpty { ShareLink(item: ExportFile(kind: .care, context: context), preview: SharePreview("Soins de bébé")) { Label("Exporter les soins en tableau", systemImage: "tablecells") } }
                     Button { importing = true } label: { Label("Restaurer une sauvegarde", systemImage: "arrow.down.doc") }
-                    Button(role: .destructive) { erase = true } label: { Label("Effacer toutes mes données", systemImage: "trash") }.accessibilityIdentifier("eraseAll")
+                    Button(role: .destructive) { erase = true } label: { Label("Effacer toutes mes données", systemImage: "trash") }.accessibilityIdentifier("eraseAll").confirmationDialog("Effacer toutes vos données ?", isPresented: $erase, titleVisibility: .visible) { Button("Tout effacer", role: .destructive, action: eraseAll) } message: { Text("Journal, photos, rendez-vous, enfants, soins, listes et réglages seront supprimés de cet iPhone. Cette action est définitive.") }
                 } header: { header("Vos données") } footer: { Text("La sauvegarde contient tout : suivi, journal, photos, documents et réglages. Elle est lisible par toute personne qui a le fichier : gardez-la dans un endroit sûr.") }
                 if let error { Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Tint.alert) } }
                 Section {
@@ -80,9 +80,7 @@ struct SettingsView: View {
             .scrollContentBackground(.hidden).paper().navigationTitle("Réglages").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("OK") { dismiss() }.accessibilityIdentifier("closeSettings") } }
             .onDisappear { if profile.modelContext != nil { context.commit(model); model.publish(context) } }
-            .confirmationDialog("Effacer toutes vos données ?", isPresented: $erase, titleVisibility: .visible) { Button("Tout effacer", role: .destructive, action: eraseAll) } message: { Text("Journal, photos, rendez-vous, enfants, soins, listes et réglages seront supprimés de cet iPhone. Cette action est définitive.") }
             .sheet(item: $child) { ChildEditor(child: $0) }.sheet(isPresented: $adding) { ChildEditor(child: nil) }
-            .confirmationDialog("Revenir à la grossesse ?", isPresented: $undo, titleVisibility: .visible) { Button("Annuler la déclaration", role: .destructive, action: undoBirth) } message: { Text(undoText) }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.json], onCompletion: read)
             .alert("Remplacer vos données actuelles ?", isPresented: Binding(get: { restore != nil }, set: { if !$0 { restore = nil } }), presenting: restore) { b in Button("Remplacer", role: .destructive) { apply(b) }; Button("Annuler", role: .cancel) {} } message: { b in Text("Sauvegarde du \(b.exportedAt.day.formatted()) : \(b.contents). Ce que contient l’app aujourd’hui sera remplacé.\(b.isPartial ? " Ce fichier vient d’une ancienne version : il ne contient ni photos, ni documents, et ceux de l’app seront supprimés." : "")") }
             .alert("Accès refusé", isPresented: Binding(get: { refused != nil }, set: { if !$0 { refused = nil } })) { Button("Ouvrir les réglages iOS") { if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) } }; Button("Plus tard", role: .cancel) {} } message: { Text("Autorisez \(refused ?? "") pour TiBaBa dans les réglages de l’iPhone.") }

@@ -61,12 +61,11 @@ struct BirthView: View {
             Section {
                 if babies.count < 5 { Button { withAnimation { babies.append(.init()) } } label: { Label("Ajouter un autre bébé", systemImage: "plus") }.accessibilityIdentifier("addBaby") }
                 if let e = error ?? problem { CareError(text: e) }
-                Button("Accueillir bébé") { confirm = true }.buttonStyle(MainButtonStyle()).disabled(problem != nil).listRowInsets(.init(top: 8, leading: 0, bottom: 8, trailing: 0)).accessibilityIdentifier("declareBirth")
+                Button("Accueillir bébé") { confirm = true }.buttonStyle(MainButtonStyle()).disabled(problem != nil).listRowInsets(.init(top: 8, leading: 0, bottom: 8, trailing: 0)).accessibilityIdentifier("declareBirth").confirmationDialog("Passer à la vie avec bébé ?", isPresented: $confirm, titleVisibility: .visible) { Button("Oui, bébé est né", action: declare) } message: { Text("Les notifications de grossesse s’arrêtent. Vous pourrez revenir en arrière dans les réglages.") }
             } footer: { Text("Une naissance avant terme, une hospitalisation ou un deuil peuvent rendre cette étape difficile. Rien ne presse : l’app reste comme elle est tant que vous ne validez pas.") }
         }.listRowBackground(Tint.surface) }
         .scrollContentBackground(.hidden).scrollDismissesKeyboard(.interactively).paper().navigationTitle("Naissance").navigationBarTitleDisplayMode(.inline)
         .onAppear { if babies.isEmpty { date = model.now; babies = (0..<max(1, pregnancy.babies)).map { i in var n = NewbornDraft(); if i == 0 { n.name = profile.babyName; n.sex = profile.babySex }; return n } } }
-        .confirmationDialog("Passer à la vie avec bébé ?", isPresented: $confirm, titleVisibility: .visible) { Button("Oui, bébé est né", action: declare) } message: { Text("Les notifications de grossesse s’arrêtent. Vous pourrez revenir en arrière dans les réglages.") }
     }
     private func declare() {
         do {
@@ -98,11 +97,10 @@ struct ChildEditor: View {
             Form { Group {
                 Section { DatePicker("Date de naissance", selection: $date, in: ...max(model.now, date), displayedComponents: .date); Toggle("Je connais la date prévue", isOn: $preterm.animation()).tint(Tint.roseFill); if preterm { DatePicker("Date prévue", selection: $due, displayedComponents: .date) } } footer: { Text("La date prévue sert à calculer l’âge corrigé si bébé est né avant 37 SA.") }
                 NewbornFields(draft: $draft)
-                if child != nil { Section { Button("Supprimer cet enfant et ses soins", role: .destructive) { confirm = true }.foregroundStyle(Tint.alert).accessibilityIdentifier("deleteChild") } }
+                if child != nil { Section { Button("Supprimer cet enfant et ses soins", role: .destructive) { confirm = true }.foregroundStyle(Tint.alert).accessibilityIdentifier("deleteChild").confirmationDialog("Supprimer \(child?.title ?? "") ?", isPresented: $confirm, titleVisibility: .visible) { Button("Supprimer définitivement", role: .destructive, action: remove) } message: { Text("Ses repas, changes, sommeils, mesures et vaccins seront supprimés. Le journal et les photos de grossesse restent.") } } }
             }.listRowBackground(Tint.surface) }
             .scrollContentBackground(.hidden).scrollDismissesKeyboard(.interactively).paper().navigationTitle(child?.title ?? "Ajouter un enfant").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Annuler") { dismiss() } }; ToolbarItem(placement: .confirmationAction) { Button("Enregistrer", action: save).disabled(draft.problem != nil).accessibilityIdentifier("saveChild") } }
-            .confirmationDialog("Supprimer \(child?.title ?? "") ?", isPresented: $confirm, titleVisibility: .visible) { Button("Supprimer définitivement", role: .destructive, action: remove) } message: { Text("Ses repas, changes, sommeils, mesures et vaccins seront supprimés. Le journal et les photos de grossesse restent.") }
         }.tint(Tint.rose)
     }
     private func save() {
