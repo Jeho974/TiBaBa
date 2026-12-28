@@ -32,12 +32,13 @@ private struct GrowthContent: View {
             Picker("Mesure", selection: $metric.animation(.snappy)) { ForEach(GrowthMetric.allCases) { Text($0.rawValue).tag($0) } }.pickerStyle(.segmented).accessibilityIdentifier("growthMetric")
             if let last = p.last {
                 let sel = touched.flatMap { t in p.min { abs($0.date.timeIntervalSince(t)) < abs($1.date.timeIntervalSince(t)) } } ?? last
-                VStack(alignment: .leading, spacing: 4) {
+                HStack(alignment: .center, spacing: 12) { VStack(alignment: .leading, spacing: 4) {
                     Text(metric.text(sel.value)).font(.system(size: 44, weight: .medium, design: .serif)).foregroundStyle(metric.color).contentTransition(.numericText()).accessibilityIdentifier("growthLast")
                     Text("\(sel.date.day.formatted()) · \(child.age(on: sel.date.day)?.text ?? "")").font(.subheadline).inkSoft()
-                }.accessibilityElement(children: .combine)
+                }.accessibilityElement(children: .combine); Spacer(minLength: 0)
+                    Button { adding = true } label: { Image(systemName: "plus").font(.title3.weight(.semibold)).foregroundStyle(.white).frame(width: 52, height: 52).background(Tint.roseFill, in: .circle) }.buttonStyle(PressStyle()).accessibilityLabel("Ajouter une mesure").accessibilityIdentifier("addGrowth")
+                }
                 if p.count > 1 { chart(p) } else { Text("La courbe se dessinera dès la deuxième mesure.").font(.subheadline).inkSoft() }
-                add
             } else { EmptyState(art: "tool-pieds", title: "Pas encore de mesure", text: "Recopiez les mesures du carnet de santé après chaque examen."); add }
         }
         if let c = child.corrected(on: model.today) { Notice(text: "Né avant 37 SA. Âge corrigé : \(c.text). C’est celui qu’utilise le médecin pour suivre sa croissance, jusqu’à deux ans.") }

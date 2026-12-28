@@ -184,7 +184,7 @@ import XCTest
         XCTAssertTrue(r.waitForExistence(timeout: 8)); r.tap(); let v = any(b, "articleValidation"); XCTAssertTrue(b.navigationBars.buttons.firstMatch.waitForExistence(timeout: 5)); reach(b, v); XCTAssertTrue(v.exists)
     }
     func testOrgansAndGallery() {
-        let a = demo("bebe/24/organes"); let o = a.buttons["organ-coeur"]; XCTAssertTrue(o.waitForExistence(timeout: 25), seen(a)); o.tap(); XCTAssertTrue(has(a, "Cœur").waitForExistence(timeout: 5), seen(a))
+        let a = demo("bebe/24/organes"); let o = a.buttons["organ-coeur"]; XCTAssertTrue(o.waitForExistence(timeout: 25), seen(a)); let stage = any(a, "organStage"); XCTAssertTrue(stage.waitForExistence(timeout: 5), seen(a)); let brain = stage.label; o.tap(); expectation(for: NSPredicate(format: "label != %@", brain), evaluatedWith: stage); waitForExpectations(timeout: 5); XCTAssertTrue(has(a, "Cœur").waitForExistence(timeout: 5), seen(a))
         let b = demo("bebe/22/galerie"); let e = b.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'echo-'")).firstMatch; XCTAssertTrue(e.waitForExistence(timeout: 20)); XCTAssertTrue(has(b, "synthèse").exists)
     }
     func testTwinsKeepSeparateCare() {

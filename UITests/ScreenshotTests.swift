@@ -19,7 +19,7 @@ import XCTest
         start(["-demo", "-demoWeek", "24", "-open", "bebe/24/organes"]); sleep(3); shot("03-organes"); tap("organ-coeur"); sleep(2); shot("03-organes-coeur"); app.swipeUp(); sleep(1); shot("03-organes-coeur-2")
         start(["-demo", "-demoWeek", "28", "-open", "bebe/28/mouvements"]); sleep(3); shot("03-mouvements-a"); sleep(2); shot("03-mouvements-b")
         start(["-demo", "-demoWeek", "28", "-open", "bebe/28/taille"]); sleep(3); shot("03-tailles")
-        start(["-demo", "-demoWeek", "30", "-open", "bebe/30/apparence"]); sleep(3); shot("03-apparence"); tap("skin-brown"); sleep(1); shot("03-apparence-brun")
+        start(["-demo", "-demoWeek", "30", "-open", "bebe/30/apparence"]); sleep(3); shot("03-apparence"); tap("skin-brun"); sleep(1); shot("03-apparence-brun")
         start(["-demo", "-demoWeek", "22", "-open", "bebe/22/galerie"]); sleep(3); shot("03-galerie"); app.swipeUp(); sleep(1); shot("03-galerie-2")
         let e = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'echo-'")).firstMatch; if e.exists, e.isHittable { e.tap(); sleep(2); shot("03-galerie-detail") }
     }

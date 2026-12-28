@@ -79,8 +79,9 @@ struct BabyView: View {
     private func select(_ p: Panel) {
         if p == .scans { gallery = true; return }
         let closing = panel == p
-        withAnimation(.smooth) { panel = closing ? nil : p }
+        // L’organe d’abord : la carte ne doit jamais s’ouvrir vide.
         if closing || p != .organs { pick(nil) } else { pick(scene.organ ?? .brain) }
+        withAnimation(.smooth) { panel = closing ? nil : p }
     }
     private func pick(_ o: Organ?) { scene.organ = o; scene.isolated = false; if !flat { scene.look(at: o?.view) } }
 
@@ -147,7 +148,7 @@ struct CardScroll<Content: View>: View {
     @State private var height: CGFloat = 0
     var body: some View {
         ScrollView { content.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 } }
-            .scrollIndicators(height > limit ? .visible : .hidden).scrollDisabled(height <= limit).frame(height: height == 0 ? nil : min(height, limit)).frame(maxHeight: limit)
+            .scrollIndicators(height > limit ? .visible : .hidden).scrollDisabled(height <= limit).frame(height: height == 0 ? limit : min(height, limit))
     }
 }
 
@@ -162,7 +163,7 @@ private struct OrganCard: View {
     var body: some View {
         let s = stages[index], rose = Color(hex: 0x9E4063)
         HStack(alignment: .firstTextBaseline) {
-            VStack(alignment: .leading, spacing: 2) { Text(organ.title).font(.caption.weight(.semibold)).foregroundStyle(rose); Text(s.title).font(.display(.headline)).accessibilityAddTraits(.isHeader) }
+            VStack(alignment: .leading, spacing: 2) { Text(organ.title).font(.caption.weight(.semibold)).foregroundStyle(rose); Text(s.title).font(.display(.headline)).accessibilityAddTraits(.isHeader).accessibilityIdentifier("organStage") }
             Spacer(minLength: 8)
             if !flat, week >= organ.modelFrom { Button { withAnimation { scene.isolated.toggle() } } label: { Label(scene.isolated ? "Avec le corps" : "Isoler", systemImage: scene.isolated ? "person.fill" : "scope").font(.footnote.weight(.semibold)).foregroundStyle(rose).frame(minHeight: 44) }.accessibilityIdentifier("isolateOrgan") }
         }
