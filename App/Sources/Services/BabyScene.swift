@@ -65,7 +65,7 @@ extension Organ {
     var modelFrom: Int { switch self { case .brain, .heart, .nerves, .senses: 6; case .lungs, .digestive: 7; case .kidneys, .skeleton: 8; case .muscles: 9 } }
     var icon: String { switch self { case .brain: "brain.head.profile"; case .heart: "heart"; case .lungs: "lungs"; case .digestive: "fork.knife"; case .kidneys: "drop"; case .skeleton: "figure.stand"; case .muscles: "figure.arms.open"; case .nerves: "bolt.horizontal"; case .senses: "ear" } }
     /// Zoom et angle qui montrent l’organe. Le centre est lu dans le modèle.
-    var view: (zoom: Float, yaw: Float) { switch self { case .brain: (1.7, 0.9); case .heart: (2.6, 0.5); case .lungs: (2.4, 0.5); case .digestive: (2.2, 0.5); case .kidneys: (2.4, 0.9); case .skeleton, .muscles, .nerves: (1.15, 0.75); case .senses: (1.7, 0.35) } }
+    var view: (zoom: Float, yaw: Float) { switch self { case .brain: (1.8, 0.9); case .heart: (2.9, 0.5); case .lungs: (2.6, 0.5); case .digestive: (2.1, 0.5); case .kidneys: (2.6, 0.9); case .skeleton, .muscles, .nerves: (1.15, 0.75); case .senses: (1.7, 0.35) } }
 }
 
 /// État de la scène 3D, indépendant de la vue pour être testé.
@@ -189,7 +189,7 @@ extension Organ {
 
     func apply(week: Int, animated: Bool = true) {
         var t = Transform(); t.rotation = simd_quatf(angle: pitch, axis: [1, 0, 0]) * simd_quatf(angle: yaw, axis: [0, 1, 0]) * simd_quatf(angle: headDown ? .pi : 0, axis: [0, 0, 1])
-        let k = Self.scale(week: week) * zoom * (1 - cover)
+        let k = Self.scale(week: week) * zoom * (1 - cover * 0.75)
         t.scale = .init(repeating: k); t.translation = [0, cover / 2 * Self.span, 0] - t.rotation.act(focus) * k
         if animated { spin.move(to: t, relativeTo: spin.parent, duration: 0.35, timingFunction: .easeOut) } else { spin.transform = t }
     }
@@ -253,6 +253,6 @@ struct BabyStage: View {
         .onChange(of: [scene.yaw, scene.pitch, scene.zoom]) { scene.apply(week: week, animated: last == .zero && pinch == nil) }
         .onChange(of: scene.surroundings) { scene.dress() }.onChange(of: scene.headDown) { scene.apply(week: week) }
         .gesture(DragGesture(minimumDistance: 4).onChanged { g in scene.rotate(dx: Float(g.translation.width - last.width) * 0.009, dy: Float(g.translation.height - last.height) * 0.006); last = g.translation }.onEnded { _ in last = .zero })
-        .simultaneousGesture(MagnifyGesture().onChanged { g in if pinch == nil { pinch = scene.zoom }; scene.zoom = min(2.6, max(0.7, (pinch ?? 1) * Float(g.magnification))) }.onEnded { _ in pinch = nil })
+        .simultaneousGesture(MagnifyGesture().onChanged { g in if pinch == nil { pinch = scene.zoom }; scene.zoom = min(3.5, max(0.7, (pinch ?? 1) * Float(g.magnification))) }.onEnded { _ in pinch = nil })
     }
 }

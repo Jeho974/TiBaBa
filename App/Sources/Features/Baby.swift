@@ -37,7 +37,7 @@ struct BabyView: View {
             ZStack { WombGlow().overlay(light.veil); Drift() }.ignoresSafeArea()
             Group {
                 if flat { Floating { BabyImage(week: shown) }.padding(36).padding(.bottom, 60) } else { Floating { BabyStage(scene: scene, week: shown) } }
-            }.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { stageHeight = $0; fit() }.padding(.top, 40).padding(.bottom, 200).accessibilityElement().accessibilityLabel("Illustration du bébé à \(shown) semaines d’aménorrhée").accessibilityHint("Glissez pour tourner, écartez deux doigts pour zoomer").accessibilityAdjustableAction { scene.rotate(dx: $0 == .increment ? 0.5 : -0.5, dy: 0) }.accessibilityIdentifier("babyStage")
+            }.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { stageHeight = $0 }.padding(.top, 40).padding(.bottom, 200).accessibilityElement().accessibilityLabel("Illustration du bébé à \(shown) semaines d’aménorrhée").accessibilityHint("Glissez pour tourner, écartez deux doigts pour zoomer").accessibilityAdjustableAction { scene.rotate(dx: $0 == .increment ? 0.5 : -0.5, dy: 0) }.accessibilityIdentifier("babyStage")
             VStack(spacing: 0) {
                 top
                 Spacer(minLength: 8)
@@ -48,6 +48,7 @@ struct BabyView: View {
         }
         .onAppear { week = model.babyWeek ?? (week == 0 ? current : week); model.babyWeek = nil; scene.look = look; scene.moving = motion == "oui"; openRequested() }
         .onChange(of: look) { scene.look = look }.onChange(of: motion) { scene.moving = motion == "oui" }.onChange(of: model.babyPanel) { openRequested() }
+        .onChange(of: cover, initial: true) { scene.cover = cover }
         .sheet(isPresented: $info) { about.tint(Tint.rose).presentationDetents([.medium, .large]) }
         .sheet(isPresented: $comparing) { WeekCompare(left: shown < current ? shown : max(5, current - 8), right: max(shown, current)).tint(Tint.rose) }
         .sheet(isPresented: $styling) { StyleSheet(scene: scene, week: shown, illustration: $illustration).tint(Tint.rose).presentationDetents([.medium, .large]).presentationBackgroundInteraction(.enabled(upThrough: .medium)) }
@@ -83,10 +84,10 @@ struct BabyView: View {
         let closing = panel == p
         // L’organe d’abord : la carte ne doit jamais s’ouvrir vide.
         if closing || p != .organs { pick(nil) } else { pick(scene.organ ?? .brain) }
-        withAnimation(.smooth) { panel = closing ? nil : p }; fit()
+        withAnimation(.smooth) { panel = closing ? nil : p }
     }
     /// Le bébé, ou l’organe, reste visible au-dessus de la carte.
-    private func fit() { scene.cover = panel == nil || stageHeight == 0 ? 0 : Float(min(0.6, (cardHeight + 10) / stageHeight)) }
+    private var cover: Float { panel == nil || stageHeight == 0 ? 0 : Float(min(0.6, (cardHeight + 10) / stageHeight)) }
     private func pick(_ o: Organ?) { scene.organ = o; scene.isolated = false }
 
     @ViewBuilder private func card(_ p: Panel) -> some View {
@@ -98,14 +99,14 @@ struct BabyView: View {
                 case .size: SizeCard(week: shown, stored: $sizes)
                 default:
                     Text("Ses mouvements").font(.display(.headline)).accessibilityAddTraits(.isHeader); Text(guide.moves).font(.subheadline).lineSpacing(3)
-                    if !flat, scene.stage ?? 0 >= 7 {
+                    if !flat, shown >= 7 {
                         Button { motion = motion == "oui" ? "non" : "oui" } label: { Label(motion == "oui" ? "Mettre en pause" : "Animer", systemImage: motion == "oui" ? "pause.fill" : "play.fill") }.buttonStyle(SoftButtonStyle(fill: Color(hex: 0xF6DCDA), text: Color(hex: 0x9E4063))).disabled(reduce).accessibilityIdentifier("toggleMotion")
                         Text(reduce ? "« Réduire les animations » est actif sur votre iPhone : le modèle reste immobile." : "Animation illustrative : ce ne sont pas les gestes de votre bébé.").font(.caption)
                     }
                 }
             }.foregroundStyle(ink).frame(maxWidth: .infinity, alignment: .leading).environment(\.colorScheme, .light)
         }.padding(18).background(Color(hex: 0xFFF6F1), in: .rect(cornerRadius: 24, style: .continuous))
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardHeight = $0; fit() }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardHeight = $0 }
     }
 
     private var bottom: some View {
