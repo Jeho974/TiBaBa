@@ -16,7 +16,7 @@ import XCTest
         for w in [4, 6, 8, 12, 34, 40] { start(["-demo", "-demoWeek", "\(w)", "-open", "bebe"]); sleep(3); shot("03-bebe-\(w)") }
     }
     func test04BabyPanels() {
-        start(["-demo", "-demoWeek", "24", "-open", "bebe/24/organes"]); sleep(3); shot("03-organes"); tap("organ-heart"); sleep(2); shot("03-organes-coeur"); app.swipeUp(); sleep(1); shot("03-organes-coeur-2")
+        start(["-demo", "-demoWeek", "24", "-open", "bebe/24/organes"]); sleep(3); shot("03-organes"); tap("organ-coeur"); sleep(2); shot("03-organes-coeur"); app.swipeUp(); sleep(1); shot("03-organes-coeur-2")
         start(["-demo", "-demoWeek", "28", "-open", "bebe/28/mouvements"]); sleep(3); shot("03-mouvements-a"); sleep(2); shot("03-mouvements-b")
         start(["-demo", "-demoWeek", "28", "-open", "bebe/28/taille"]); sleep(3); shot("03-tailles")
         start(["-demo", "-demoWeek", "30", "-open", "bebe/30/apparence"]); sleep(3); shot("03-apparence"); tap("skin-brown"); sleep(1); shot("03-apparence-brun")
