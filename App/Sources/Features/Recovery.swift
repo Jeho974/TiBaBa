@@ -30,7 +30,7 @@ struct RecoveryView: View {
                     Text("Il n’y a rien à réussir ici. Notez ce qui vous aide, passez le reste.").inkSoft()
                     Button { target = .new } label: { Label("Noter comment je vais", systemImage: "square.and.pencil") }.buttonStyle(MainButtonStyle(tint: Color(hex: 0x7A5796))).accessibilityIdentifier("addRecovery")
                 }
-                HStack { Text("Naissance").font(.headline).ink(); Spacer(); Picker("Naissance", selection: Binding(get: { mode }, set: { journeys.first?.birthMode = $0.rawValue; context.commit(model) })) { ForEach(BirthMode.allCases) { Text($0.title).tag($0) } }.accessibilityIdentifier("birthMode") }.padding(.horizontal, 18).padding(.vertical, 8).surface()
+                HStack { Text("Naissance").font(.headline).ink(); Spacer(); Picker("Naissance", selection: Binding(get: { mode }, set: { journeys.first?.birthMode = $0.rawValue; context.commit(model) })) { ForEach(BirthMode.allCases) { Text($0.title).tag($0) } }.fixedSize().accessibilityIdentifier("birthMode") }.padding(.horizontal, 18).padding(.vertical, 8).surface()
                 signs
                 if entries.count > 1 { chart }
                 visits
@@ -61,7 +61,7 @@ struct RecoveryView: View {
                 Chart(p, id: \.date) { x in LineMark(x: .value("Date", x.date), y: .value(metric.rawValue, x.value)).foregroundStyle(metric.color).lineStyle(.init(lineWidth: 3, lineCap: .round)); PointMark(x: .value("Date", x.date), y: .value(metric.rawValue, x.value)).foregroundStyle(metric.color) }
                     .chartYScale(domain: 0...(metric == .sleep ? max(10, (p.map(\.value).max() ?? 10)) : 5.2))
                     .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { _ in AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(Locale(identifier: "fr_FR"))).foregroundStyle(Tint.inkSoft) } }
-                    .chartYAxis { AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) { _ in AxisGridLine().foregroundStyle(Tint.line); AxisValueLabel().foregroundStyle(Tint.inkSoft) } }.frame(height: 190)
+                    .chartYAxis { AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) { _ in AxisGridLine().foregroundStyle(Tint.line); AxisValueLabel().foregroundStyle(Tint.inkSoft) } }.dynamicTypeSize(...DynamicTypeSize.xxxLarge).frame(height: 190)
                     .accessibilityElement().accessibilityLabel("Courbe : \(metric.rawValue)").accessibilityValue("\(p.count) valeurs")
                 Text("Ces notes vous aident à raconter vos semaines. TiBaBa ne les interprète pas.").font(.footnote).inkSoft()
             }

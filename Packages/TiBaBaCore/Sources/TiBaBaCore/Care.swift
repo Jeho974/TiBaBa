@@ -110,11 +110,11 @@ public enum CareStats {
     public static func overlaps(_ s: SleepSample, with others: [SleepSample]) -> Bool { others.contains { $0.start < s.end && s.start < $0.end } }
     public static func ago(_ date: Date, now: Date) -> String {
         let m = Int(max(0, now.timeIntervalSince(date)) / 60)
-        if m < 1 { return "à l’instant" }; if m < 60 { return "il y a \(m) min" }
-        if m < 1440 { return "il y a \(m / 60) h" + (m % 60 == 0 ? "" : String(format: " %02d", m % 60)) }
+        if m < 1 { return "à l’instant" }; if m < 60 { return "il y a \(m)\u{00A0}min" }
+        if m < 1440 { return "il y a \(m / 60)\u{00A0}h" + (m % 60 == 0 ? "" : String(format: "\u{00A0}%02d", m % 60)) }
         return "il y a " + Format.plural(m / 1440, "jour")
     }
-    public static func hours(_ t: TimeInterval) -> String { let m = Int((max(0, t) / 60).rounded()); return m < 60 ? "\(m) min" : "\(m / 60) h" + (m % 60 == 0 ? "" : String(format: " %02d", m % 60)) }
+    public static func hours(_ t: TimeInterval) -> String { let m = Int((max(0, t) / 60).rounded()); return m < 60 ? "\(m)\u{00A0}min" : "\(m / 60)\u{00A0}h" + (m % 60 == 0 ? "" : String(format: "\u{00A0}%02d", m % 60)) }
 }
 
 /// Signes d’alerte après la naissance (HAS 2014 et fiches Santé.fr).
@@ -122,7 +122,7 @@ extension WarningSign {
     public static let mother: [WarningSign] = [
         .init(id: "m-sang", title: "Saignements très abondants", detail: "Plusieurs grandes serviettes complètement imbibées en deux heures, sans diminution. Appelez le 15 ou le 112.", urgency: .emergency, reference: "sortie"),
         .init(id: "m-souffle", title: "Difficulté à respirer ou douleur dans la poitrine", detail: "Appelez immédiatement le 15 ou le 112.", urgency: .emergency, reference: "sortie"),
-        .init(id: "m-fievre", title: "Fièvre au-dessus de 38 °C", detail: "Appelez votre médecin, votre sage-femme ou la maternité le jour même.", urgency: .maternity, reference: "sortie"),
+        .init(id: "m-fievre", title: "Fièvre au-dessus de 38\u{00A0}°C", detail: "Appelez votre médecin, votre sage-femme ou la maternité le jour même.", urgency: .maternity, reference: "sortie"),
         .init(id: "m-jambe", title: "Jambe rouge, gonflée et douloureuse", detail: "Un avis médical rapide est nécessaire, surtout si un seul côté est touché.", urgency: .maternity, reference: "sortie"),
         .init(id: "m-pertes", title: "Pertes malodorantes ou cicatrice qui change", detail: "Rougeur, écoulement ou douleur qui augmente au niveau de la césarienne, de l’épisiotomie ou d’une déchirure.", urgency: .maternity, reference: "sortie"),
         .init(id: "m-sein", title: "Sein rouge et très douloureux", detail: "Demandez conseil rapidement, avec ou sans fièvre.", urgency: .soon, reference: "sortie"),
@@ -132,7 +132,7 @@ extension WarningSign {
     public static let newborn: [WarningSign] = [
         .init(id: "b-souffle", title: "Bébé respire mal, devient bleu ou ne réagit pas", detail: "Appelez immédiatement le 15 ou le 112.", urgency: .emergency, reference: "fievreenfant"),
         .init(id: "b-convulsion", title: "Convulsions, ou bébé tout mou", detail: "Appelez le 15 ou le 112 sans attendre.", urgency: .emergency, reference: "fievreenfant"),
-        .init(id: "b-fievre", title: "Plus de 38 °C, ou moins de 36,5 °C", detail: "Avant 3 mois, une fièvre impose une consultation le jour même, de préférence aux urgences.", urgency: .maternity, reference: "sortie"),
+        .init(id: "b-fievre", title: "Plus de 38\u{00A0}°C, ou moins de 36,5\u{00A0}°C", detail: "Avant 3 mois, une fièvre impose une consultation le jour même, de préférence aux urgences.", urgency: .maternity, reference: "sortie"),
         .init(id: "b-secoue", title: "Bébé a été secoué, ou a fait une chute", detail: "Appelez le 15. Secouer un bébé peut causer des lésions très graves, même sans trace visible.", urgency: .emergency, reference: "sortie"),
         .init(id: "b-selles", title: "Selles blanches, rouges, ou noires après les premiers jours", detail: "Des selles décolorées ou du sang demandent un avis médical urgent.", urgency: .maternity, reference: "selles"),
         .init(id: "b-jaune", title: "Peau ou yeux jaunes qui s’accentuent", detail: "Surtout si bébé boit mal, dort beaucoup ou si la jaunisse dure plus d’une semaine.", urgency: .maternity, reference: "jaunisse"),

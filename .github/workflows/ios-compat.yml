@@ -38,17 +38,16 @@ jobs:
         run: |
           mkdir -p build/logs
           xcodebuild build-for-testing -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$SIM" -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- OTHER_SWIFT_FLAGS="-Xfrontend -solver-expression-time-threshold=900" > build/logs/build.log 2>&1 || { grep -E "error:" build/logs/build.log | sort -u | head -40; exit 1; } # délai allongé : ces Mac sont plus lents
+      - name: Attendre que le Mac soit calme
+        run: Tools/ci/calm.sh
       - name: Tests unitaires et parcours
         timeout-minutes: 40
         env: { ONLY: "${{ inputs.only }}" }
         run: |
           set -o pipefail; T="-only-testing:TiBaBaTests -only-testing:TiBaBaUITests/FlowTests"; [ -z "$ONLY" ] || { T=""; for t in $ONLY; do T="$T -only-testing:TiBaBaUITests/$t"; done; }
-          # En essai ciblé, relève ce que fait l’app, pour expliquer un éventuel blocage.
-          [ -z "$ONLY" ] || { ( set +e; while true; do sleep 4; P=$(pgrep -x TiBaBa | head -1); [ -n "$P" ] && sample "$P" 1 -file "build/logs/pile-$(date +%H%M%S).txt" >/dev/null 2>&1; done ) & }
           xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$SIM" -derivedDataPath build/DerivedData $T -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 2>&1 | tee build/logs/test.log | grep -E "Test Case.*(passed|failed)|error:|Executed|PERF|\*\*"
           ! grep -E "Swift(Data|UI)?/.*Fatal error" build/logs/test.log
       - name: Expliquer un échec
         if: failure()
         run: |
-          python3 Tools/stacks.py $(ls build/logs/pile-*.txt 2>/dev/null | head -16) || true
           grep -aA90 "FlowTests.swift:.*error" build/logs/test.log | cut -c1-190 | head -500 || true

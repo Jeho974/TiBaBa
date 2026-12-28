@@ -158,7 +158,7 @@ struct TrendsView: View {
             .chartYScale(domain: range).chartXSelection(value: $touched)
             .chartPlotStyle { $0.padding(.leading, 14) }
             .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { _ in AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(Locale(identifier: "fr_FR"))).foregroundStyle(Tint.inkSoft) } }
-            .chartYAxis { AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) { _ in AxisGridLine().foregroundStyle(Tint.line); AxisValueLabel().foregroundStyle(Tint.inkSoft) } }
+            .chartYAxis { AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) { _ in AxisGridLine().foregroundStyle(Tint.line); AxisValueLabel().foregroundStyle(Tint.inkSoft) } }.dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .frame(height: height).sensoryFeedback(.selection, trigger: touched.map { Day($0) })
         }
     }

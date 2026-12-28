@@ -67,7 +67,7 @@ private struct SleepContent: View {
     private var safe: some View {
         VStack(alignment: .leading, spacing: 10) {
             Label("Dormir en sécurité", systemImage: "bed.double.fill").font(.display(.title3, .semibold)).foregroundStyle(Tint.sage)
-            ForEach(["Toujours sur le dos, même pour la sieste.", "Matelas ferme, lit à barreaux, turbulette.", "Rien d’autre dans le lit : ni oreiller, ni couverture, ni peluche.", "Chambre entre 18 et 20 °C, dans celle des parents les six premiers mois.", "Pas de partage du lit."], id: \.self) { t in Label(t, systemImage: "checkmark").font(.subheadline).ink() }
+            ForEach(["Toujours sur le dos, même pour la sieste.", "Matelas ferme, lit à barreaux, turbulette.", "Rien d’autre dans le lit : ni oreiller, ni couverture, ni peluche.", "Chambre entre 18 et 20\u{00A0}°C, dans celle des parents les six premiers mois.", "Pas de partage du lit."], id: \.self) { t in Label(t, systemImage: "checkmark").font(.subheadline).ink() }
             if let a = Library.article("dodosur") { NavigationLink(value: ToolRoute.article(a)) { Text("Lire l’article").font(.subheadline.weight(.semibold)).foregroundStyle(Tint.sage).frame(minHeight: 44) } }
             SourceLink(id: "couchage")
         }.padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Tint.sageSoft, in: .rect(cornerRadius: 28, style: .continuous))
@@ -82,7 +82,7 @@ private struct SleepWeek: View {
         VStack(spacing: 6) {
             ForEach((0..<7).map { today - $0 }, id: \.self) { d in
                 HStack(spacing: 10) {
-                    Text(["L", "M", "M", "J", "V", "S", "D"][d.isoWeekday - 1]).font(.caption.weight(d == today ? .bold : .regular)).foregroundStyle(d == today ? Tint.mauve : Tint.inkSoft).frame(width: 16)
+                    Text(["L", "M", "M", "J", "V", "S", "D"][d.isoWeekday - 1]).font(.caption.weight(d == today ? .bold : .regular)).foregroundStyle(d == today ? Tint.mauve : Tint.inkSoft).dynamicTypeSize(...DynamicTypeSize.xxxLarge).frame(width: 22)
                     GeometryReader { g in
                         let from = d.date(hour: 0), length = (d + 1).date(hour: 0).timeIntervalSince(from)
                         ZStack(alignment: .leading) {
@@ -92,7 +92,7 @@ private struct SleepWeek: View {
                     }.frame(height: 18)
                 }.accessibilityElement().accessibilityLabel(d.formatted(.full)).accessibilityValue("\(CareStats.hours(parts.filter { $0.day == d }.reduce(0) { $0 + $1.end.timeIntervalSince($1.start) })) de sommeil")
             }
-            HStack { ForEach(["0 h", "6 h", "12 h", "18 h", "24 h"], id: \.self) { h in Text(h).font(.caption2).inkSoft(); if h != "24 h" { Spacer() } } }.padding(.leading, 26).accessibilityHidden(true)
+            HStack { ForEach(["0 h", "6 h", "12 h", "18 h", "24 h"], id: \.self) { h in Text(h).font(.caption2).inkSoft(); if h != "24 h" { Spacer() } } }.padding(.leading, 32).accessibilityHidden(true)
         }
     }
 }

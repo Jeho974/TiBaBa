@@ -153,7 +153,7 @@ struct MemoriesView: View {
                     Button { model.tab = .journal } label: { Label("Ouvrir le journal et l’album", systemImage: "book.closed") }.buttonStyle(SoftButtonStyle())
                     NavigationLink(value: ToolRoute.agenda) { Label("Revoir les rendez-vous et documents", systemImage: "calendar") }.buttonStyle(SoftButtonStyle())
                     let done = checks.filter(\.done)
-                    if !done.isEmpty { DisclosureGroup { VStack(alignment: .leading, spacing: 8) { ForEach(Array(done.enumerated()), id: \.offset) { _, c in Label(c.title, systemImage: "checkmark").font(.subheadline).ink() } }.frame(maxWidth: .infinity, alignment: .leading).padding(.top, 8) } label: { Text("Ce que vous aviez préparé (\(done.count))").font(.headline).ink() }.tint(Tint.rose).padding(18).surface() }
+                    if !done.isEmpty { DisclosureGroup { VStack(alignment: .leading, spacing: 8) { ForEach(Array(done.enumerated()), id: \.offset) { _, c in Label(c.title, systemImage: "checkmark").font(.subheadline).ink() } }.frame(maxWidth: .infinity, alignment: .leading).padding(.top, 8) } label: { Text("Ce que vous aviez préparé (\(done.count))").font(.headline).ink().multilineTextAlignment(.leading) }.tint(Tint.rose).padding(18).surface() }
                 }
             } }
         }.padding(20) }.paper().navigationTitle("Souvenirs").navigationBarTitleDisplayMode(.inline)

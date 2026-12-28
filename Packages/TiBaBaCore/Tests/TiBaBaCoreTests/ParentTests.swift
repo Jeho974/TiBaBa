@@ -54,7 +54,7 @@ final class CareTests: XCTestCase {
         XCTAssertEqual([x.feeds, x.bottles, x.ml, x.wet, x.dirty, x.diapers], [1, 1, 60, 2, 1, 2]); XCTAssertEqual(x.sleep, 6400); XCTAssertEqual(x.breastSeconds, 600)
         XCTAssertEqual(CareStats.days(d...d).count, 1); XCTAssertEqual(CareStats.last24h(at: now).feeds, 0)
         XCTAssertTrue(CareStats.overlaps(.init(start: now, end: now + 60, kind: .nap), with: [.init(start: now + 30, end: now + 90, kind: .nap)])); XCTAssertFalse(CareStats.overlaps(.init(start: now, end: now + 60, kind: .nap), with: [.init(start: now + 60, end: now + 90, kind: .nap)]))
-        XCTAssertEqual(CareStats.ago(now - 7500, now: now), "il y a 2 h 05"); XCTAssertEqual(CareStats.hours(3600), "1 h"); XCTAssertEqual(SleepKind.suggested(hour: 21), .night); XCTAssertEqual(SleepKind.suggested(hour: 14), .nap)
+        XCTAssertEqual(CareStats.ago(now - 7500, now: now), "il y a 2\u{00A0}h\u{00A0}05"); XCTAssertEqual(CareStats.hours(3600), "1\u{00A0}h"); XCTAssertEqual(SleepKind.suggested(hour: 21), .night); XCTAssertEqual(SleepKind.suggested(hour: 14), .nap)
     }
 }
 

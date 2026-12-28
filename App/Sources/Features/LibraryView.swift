@@ -4,6 +4,7 @@ import TiBaBaCore
 
 /// Bibliothèque : recherche, thèmes, période, durée de lecture et favoris.
 struct LibraryView: View {
+    @ScaledMetric(relativeTo: .title3) private var cardWidth: CGFloat = 208
     enum Length: String, CaseIterable, Identifiable { case any = "Toutes", short = "1 min", medium = "2 min et plus"; var id: String { rawValue } }
     let moment: LibraryMoment
     var start: String?
@@ -49,7 +50,7 @@ struct LibraryView: View {
             VStack(alignment: .leading, spacing: 12) {
                 SectionTitle(moment.title)
                 ScrollView(.horizontal) { HStack(alignment: .top, spacing: 12) { ForEach(picks) { a in
-                    NavigationLink(value: ToolRoute.article(a)) { VStack(alignment: .leading, spacing: 10) { Image(systemName: a.icon).font(.title2).foregroundStyle(a.theme.accent); Spacer(minLength: 10); Text(a.title).font(.display(.title3, .semibold)).ink(); Text(a.summary).font(.footnote).inkSoft().lineLimit(4); Text("\(a.minutes) min").font(.caption.weight(.semibold)).foregroundStyle(a.theme.accent) }.multilineTextAlignment(.leading).padding(18).frame(width: 208, alignment: .leading).frame(minHeight: 200).background(a.theme.fill, in: .rect(cornerRadius: 28, style: .continuous)) }.buttonStyle(PressStyle()).accessibilityElement(children: .combine)
+                    NavigationLink(value: ToolRoute.article(a)) { VStack(alignment: .leading, spacing: 10) { Image(systemName: a.icon).font(.title2).foregroundStyle(a.theme.accent); Spacer(minLength: 10); Text(a.title).font(.display(.title3, .semibold)).ink(); Text(a.summary).font(.footnote).inkSoft().lineLimit(4); Text("\(a.minutes) min").font(.caption.weight(.semibold)).foregroundStyle(a.theme.accent) }.multilineTextAlignment(.leading).padding(18).frame(width: min(290, cardWidth), alignment: .leading).frame(minHeight: 200).background(a.theme.fill, in: .rect(cornerRadius: 28, style: .continuous)) }.buttonStyle(PressStyle()).accessibilityElement(children: .combine)
                 } }.padding(.horizontal, 20) }.scrollIndicators(.hidden).padding(.horizontal, -20)
             }
         }

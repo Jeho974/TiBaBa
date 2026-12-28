@@ -31,7 +31,7 @@ struct NamesView: View {
             VStack(alignment: .leading, spacing: 0) {
                 ScrollView(.horizontal) { HStack(spacing: 8) { ForEach(Scope.allCases, id: \.self) { s in Button { withAnimation(.snappy) { scope = s } } label: { Text(s == .hearts && !favorites.isEmpty ? "\(s.rawValue) · \(favorites.count)" : s.rawValue).font(.subheadline.weight(.semibold)).foregroundStyle(scope == s ? .white : Tint.ink).padding(.horizontal, 15).frame(minHeight: 44).background(scope == s ? Tint.roseFill : Tint.surface, in: .capsule) }.buttonStyle(PressStyle()).accessibilityAddTraits(scope == s ? .isSelected : []) } }.padding(.horizontal, 20) }.scrollIndicators(.hidden).padding(.horizontal, -20).padding(.bottom, 14)
                 if scope == .hearts { hearts } else {
-                    HStack { Text(Format.plural(results.count, "prénom")).font(.subheadline).inkSoft(); Spacer(); Picker("Origine", selection: $origin) { Text("Toutes origines").tag(String?.none); ForEach(origins, id: \.self) { Text($0).tag(String?.some($0)) } } }
+                    HStack { Text(Format.plural(results.count, "prénom")).font(.subheadline).inkSoft(); Spacer(); Picker("Origine", selection: $origin) { Text("Toutes origines").tag(String?.none); ForEach(origins, id: \.self) { Text($0).tag(String?.some($0)) } }.fixedSize() }
                     if results.isEmpty { EmptyState(art: "tool-cubes", title: "Pas encore dans le catalogue", text: "Vous pouvez l’ajouter à vos choix.", button: search.isEmpty ? nil : ("Ajouter « \(search) »", { own = search; add() })) }
                     LazyVStack(alignment: .leading, spacing: 0) { ForEach(results) { n in row(n) } }
                 }

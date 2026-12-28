@@ -50,7 +50,7 @@ public enum CarePlan {
         let consults: [(Int, String)] = [
             (4, "Résultats du premier bilan, tension, poids et bien-être. L’occasion d’organiser l’entretien prénatal précoce et l’échographie suivante."),
             (5, "Mesure de la hauteur utérine, écoute du cœur du bébé, tension, analyse d’urines. Parlez de vos premiers mouvements ressentis."),
-            (6, "La consultation s’accompagne d’un bilan sanguin. À partir du 1er jour du 6e mois, vos frais médicaux sont pris en charge à 100 % au titre de la maternité."),
+            (6, "La consultation s’accompagne d’un bilan sanguin. À partir du 1er jour du 6e mois, vos frais médicaux sont pris en charge à 100\u{00A0}% au titre de la maternité."),
             (7, "Croissance du bébé, tension, sommeil et confort. Un bon moment pour commencer les séances de préparation."),
             (8, "Point sur la position du bébé et sur les modalités de l’accouchement. La consultation d’anesthésie se programme en parallèle."),
             (9, "Dernière consultation avant la naissance : col, position, projet de naissance, conduite à tenir en cas de contractions ou de perte des eaux."),

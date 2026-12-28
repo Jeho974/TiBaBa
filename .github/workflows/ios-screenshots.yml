@@ -42,7 +42,9 @@ jobs:
           xcrun simctl bootstatus "$U" -b > /dev/null; xcrun simctl ui "$U" appearance "$LOOK"
           xcrun simctl status_bar "$U" override --time 09:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
           SEL="-only-testing:TiBaBaUITests/ScreenshotTests"; if [ -n "$ONLY" ]; then SEL=""; for t in $ONLY; do SEL="$SEL -only-testing:TiBaBaUITests/ScreenshotTests/$t"; done; fi
-          xcodebuild test -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$U" -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- $SEL -retry-tests-on-failure -test-iterations 2 -parallel-testing-enabled NO -resultBundlePath build/shots.xcresult > build/logs/shots.log 2>&1 || { grep -E "error:|failed" build/logs/shots.log | sort -u | head -40; FAIL=1; }
+          xcodebuild build-for-testing -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$U" -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- > build/logs/build.log 2>&1 || { grep -E "error:" build/logs/build.log | sort -u | head -40; exit 1; }
+          Tools/ci/calm.sh
+          xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$U" -derivedDataPath build/DerivedData $SEL -retry-tests-on-failure -test-iterations 2 -parallel-testing-enabled NO -resultBundlePath build/shots.xcresult > build/logs/shots.log 2>&1 || { grep -E "error:|failed" build/logs/shots.log | sort -u | head -40; FAIL=1; }
           [ -d build/shots.xcresult ] && PRINT=1 Tools/ci/shots.sh build/shots.xcresult build/shots
           exit ${FAIL:-0}
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

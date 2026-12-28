@@ -183,7 +183,7 @@ struct LeaveView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Congé supplémentaire de naissance").font(.display(.title)).ink().accessibilityAddTraits(.isHeader)
                     Text("Depuis le 1er juillet 2026, chaque parent peut prendre un ou deux mois de plus, ensemble ou à tour de rôle, après le congé maternité ou paternité.").ink().lineSpacing(4)
-                    Text("Pour les salariés du privé, il est indemnisé à 70 % du salaire plafonné le premier mois, puis à 60 % le second. Il commence au plus tard neuf mois après la naissance. L’employeur est prévenu un mois avant, ou quinze jours si ce congé suit directement le congé de paternité.").ink().lineSpacing(4)
+                    Text("Pour les salariés du privé, il est indemnisé à 70\u{00A0}% du salaire plafonné le premier mois, puis à 60\u{00A0}% le second. Il commence au plus tard neuf mois après la naissance. L’employeur est prévenu un mois avant, ou quinze jours si ce congé suit directement le congé de paternité.").ink().lineSpacing(4)
                     SourceLink(id: "supplementaire")
                 }
                 Notice(text: "Estimation à confirmer avec votre employeur et votre caisse (\(profile.inReunion ? "CGSS de La Réunion" : "CPAM")). Les règles diffèrent pour les fonctionnaires et les indépendantes.")

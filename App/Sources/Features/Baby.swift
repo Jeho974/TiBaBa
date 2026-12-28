@@ -8,6 +8,7 @@ struct BabyView: View {
     }
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduce
+    @Environment(\.dynamicTypeSize) private var typeSize
     let profile: Profile, pregnancy: Pregnancy
     @AppStorage(Pref.skin) private var skin = BabyLook.Skin.rose
     @AppStorage(Pref.iris) private var iris = BabyLook.Iris.slate
@@ -65,7 +66,7 @@ struct BabyView: View {
                 Text("\(shown) SA").font(.system(size: 42, weight: .medium, design: .serif)).contentTransition(.numericText(value: Double(shown)))
                 Text(sizeText).font(.subheadline.weight(.medium)).opacity(0.94)
                 if Growth.at(week: shown).lengthText != nil { Text("en moyenne").font(.caption).opacity(0.94) }
-            }.accessibilityElement(children: .combine)
+            }.shadow(color: Color(hex: 0x3B1A35).opacity(0.7), radius: 5).accessibilityElement(children: .combine)
             Spacer()
             VStack(spacing: 10) {
                 Button { info = true } label: { bubble("info", "À propos") }.accessibilityLabel("À propos de cette représentation")
@@ -74,7 +75,7 @@ struct BabyView: View {
             }
         }.foregroundStyle(.white).padding(.horizontal, 20).padding(.top, 8)
     }
-    private var sizeText: String { let g = Growth.at(week: shown); return [g.lengthText, g.weightText].compactMap { $0 }.joined(separator: " · ").nonEmpty ?? "Un point minuscule" }
+    private var sizeText: String { let g = Growth.at(week: shown); return [g.lengthText, g.weightText].compactMap { $0 }.joined(separator: typeSize.isAccessibilitySize ? "\n" : " · ").nonEmpty ?? "Un point minuscule" }
     private func bubble(_ icon: String, _ title: String) -> some View {
         VStack(spacing: 3) { Image(systemName: icon).font(.headline).frame(width: 44, height: 44).glassIfAvailable(Circle()).environment(\.colorScheme, .dark); Text(title).font(.caption2.weight(.semibold)).lineLimit(1).shadow(color: .black.opacity(0.75), radius: 3).dynamicTypeSize(...DynamicTypeSize.xLarge) }.foregroundStyle(.white).frame(minWidth: 60).contentShape(.rect)
     }
@@ -92,7 +93,7 @@ struct BabyView: View {
 
     @ViewBuilder private func card(_ p: Panel) -> some View {
         let ink = Color(hex: 0x3E2338)
-        CardScroll(limit: 210) {
+        CardScroll(limit: typeSize.isAccessibilitySize ? 240 : 210) {
             VStack(alignment: .leading, spacing: 10) {
                 switch p {
                 case .organs: if let o = scene.organ { OrganCard(organ: o, week: shown, guide: guide, scene: scene, flat: flat) { w in withAnimation(.snappy) { week = w } } }
@@ -128,7 +129,7 @@ struct BabyView: View {
     }
     private func chip(_ t: String, _ icon: String, _ on: Bool, width: CGFloat?, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(spacing: 4) { Image(systemName: icon).font(.title3).frame(height: 26); Text(t).font(.caption2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7).dynamicTypeSize(...DynamicTypeSize.xxLarge) }.padding(.horizontal, 4).foregroundStyle(on ? Color(hex: 0x7C3557) : .white).frame(minWidth: width, maxWidth: width == nil ? .infinity : nil, minHeight: 58).background(on ? Color(hex: 0xFFF1EA) : .white.opacity(0.16), in: .rect(cornerRadius: 18, style: .continuous))
+            VStack(spacing: 4) { Image(systemName: icon).font(.title3).frame(height: 26); Text(t).font(.caption2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7) }.dynamicTypeSize(...DynamicTypeSize.xxLarge).padding(.horizontal, 4).foregroundStyle(on ? Color(hex: 0x7C3557) : .white).frame(minWidth: width, maxWidth: width == nil ? .infinity : nil, minHeight: 58).background(on ? Color(hex: 0xFFF1EA) : .white.opacity(0.16), in: .rect(cornerRadius: 18, style: .continuous))
         }.buttonStyle(PressStyle()).accessibilityLabel(t).accessibilityAddTraits(on ? .isSelected : [])
     }
 

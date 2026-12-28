@@ -69,7 +69,7 @@ private struct GrowthContent: View {
         .chartYScale(domain: (lo - pad)...(hi + pad)).chartXSelection(value: $touched)
         .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { _ in AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(Locale(identifier: "fr_FR"))).foregroundStyle(Tint.inkSoft) } }
         .chartYAxis { AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) { _ in AxisGridLine().foregroundStyle(Tint.line); AxisValueLabel().foregroundStyle(Tint.inkSoft) } }
-        .chartPlotStyle { $0.padding(.leading, 10) }.frame(height: 230)
+        .chartPlotStyle { $0.padding(.leading, 10) }.dynamicTypeSize(...DynamicTypeSize.xxxLarge).frame(height: 230)
         .accessibilityElement().accessibilityLabel("Courbe : \(metric.rawValue)").accessibilityValue("\(p.count) mesures, de \(metric.text(p[0].value)) à \(metric.text(p.last!.value))")
     }
 }

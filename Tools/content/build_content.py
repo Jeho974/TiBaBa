@@ -6,8 +6,13 @@ CHECKED = '2026-12-28'; VALIDATION = 'Non relu par un professionnel de santé'
 REFS = set(re.findall(r'\.init\("([a-z0-9]+)", ', open(C + '/Sources.swift').read()))
 
 def lines(f): return [l for l in open(f).read().splitlines() if l.strip()]
+def glue(v, k=''):
+    """Un nombre et son unité ne sont jamais séparés en fin de ligne."""
+    if isinstance(v, dict): return {a: glue(b, a) for a, b in v.items()}
+    if isinstance(v, list): return [glue(b, k) for b in v]
+    return re.sub(r'(?<=\d) (?=(°C|%|h|min|kg|g|cm|mm|ml)(?![\w]))', '\u00a0', v) if isinstance(v, str) and k not in ('keywords', 'aliases', 'id') else v
 def write(name, data):
-    json.dump(data, open(f'{R}/{name}.json', 'w'), ensure_ascii=False, indent=0); print(name, len(data))
+    json.dump(glue(data), open(f'{R}/{name}.json', 'w'), ensure_ascii=False, indent=0); print(name, len(data))
 def table(f, keys):
     out = []
     for l in lines(f):
