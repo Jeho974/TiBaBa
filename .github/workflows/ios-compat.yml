@@ -44,11 +44,11 @@ jobs:
         run: |
           set -o pipefail; T="-only-testing:TiBaBaTests -only-testing:TiBaBaUITests/FlowTests"; [ -z "$ONLY" ] || { T=""; for t in $ONLY; do T="$T -only-testing:TiBaBaUITests/$t"; done; }
           # En essai ciblé, relève ce que fait l’app, pour expliquer un éventuel blocage.
-          [ -z "$ONLY" ] || { ( while true; do sleep 6; P=$(pgrep -x TiBaBa | head -1); [ -n "$P" ] && sample "$P" 1 -file "build/logs/pile-$(date +%H%M%S).txt" >/dev/null 2>&1; done ) & }
+          [ -z "$ONLY" ] || { ( set +e; while true; do sleep 4; P=$(pgrep -x TiBaBa | head -1); [ -n "$P" ] && sample "$P" 1 -file "build/logs/pile-$(date +%H%M%S).txt" >/dev/null 2>&1; done ) & }
           xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$SIM" -derivedDataPath build/DerivedData $T -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 2>&1 | tee build/logs/test.log | grep -E "Test Case.*(passed|failed)|error:|Executed|PERF|\*\*"
           ! grep -E "Swift(Data|UI)?/.*Fatal error" build/logs/test.log
       - name: Expliquer un échec
         if: failure()
         run: |
-          for f in $(ls build/logs/pile-*.txt 2>/dev/null | tail -6); do echo "== $f"; grep -A45 "com.apple.main-thread" "$f" | cut -c1-190 | head -60; done
+          for f in $(ls build/logs/pile-*.txt 2>/dev/null | tail -3); do echo "== $f"; grep -A170 "com.apple.main-thread" "$f" | sed "s/^ *//;s/  (in /(/" | cut -c1-210 | head -170; done
           grep -aA90 "FlowTests.swift:.*error" build/logs/test.log | cut -c1-190 | head -500 || true

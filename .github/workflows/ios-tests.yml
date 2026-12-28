@@ -43,10 +43,10 @@ jobs:
         run: |
           set -o pipefail; SEL=""; for t in $ONLY; do SEL="$SEL -only-testing:TiBaBaUITests/$t"; done
           # Relève ce que fait l’app toutes les six secondes, pour expliquer un éventuel blocage.
-          ( while true; do sleep 6; P=$(pgrep -x TiBaBa | head -1); [ -n "$P" ] && sample "$P" 1 -file "build/logs/pile-$(date +%H%M%S).txt" >/dev/null 2>&1; done ) & S=$!
+          ( set +e; while true; do sleep 4; P=$(pgrep -x TiBaBa | head -1); [ -n "$P" ] && sample "$P" 1 -file "build/logs/pile-$(date +%H%M%S).txt" >/dev/null 2>&1; done ) & S=$!
           R=0; xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$U" -derivedDataPath build/DerivedData $SEL -parallel-testing-enabled NO -resultBundlePath build/ui.xcresult 2>&1 | tee build/logs/ui.log | grep -E "Test Case.*(passed|failed)|error:|Executed|PERF|\*\*" | cut -c1-400 || R=$?
           kill $S || true
-          if [ $R -ne 0 ]; then for f in $(ls build/logs/pile-*.txt | tail -6); do echo "== $f"; grep -A45 "com.apple.main-thread" "$f" | cut -c1-190 | head -60; done; fi
+          if [ $R -ne 0 ]; then for f in $(ls build/logs/pile-*.txt | tail -3); do echo "== $f"; grep -A170 "com.apple.main-thread" "$f" | sed "s/^ *//;s/  (in /(/" | cut -c1-210 | head -170; done; fi
           exit $R
       - name: Parcours d’interface
         timeout-minutes: 32 # avant la limite du job, pour garder le rapport
