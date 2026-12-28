@@ -1,3 +1,4 @@
+import RealityKit
 import SwiftData
 import SwiftUI
 import XCTest
@@ -33,6 +34,60 @@ import TiBaBaCore
         reopened.mainContext.insert(ScanMeasure(date: .now)); try reopened.mainContext.save(); XCTAssertEqual(try reopened.mainContext.fetchCount(FetchDescriptor<ScanMeasure>()), 1)
         withExtendedLifetime(reopened) {}
         XCTAssertEqual(TiBaBaMigrations.stages.count, TiBaBaMigrations.schemas.count - 1)
+    }
+    /// Une base de la version 1.0.2, remplie, s’ouvre avec le schéma actuel sans rien perdre.
+    func testMigrationFrom102KeepsEverything() throws {
+        let url = temp(), prefs = suite("v2")
+        do {
+            let s = Schema(versionedSchema: SchemaV2.self), c = try ModelContainer(for: s, configurations: ModelConfiguration(schema: s, url: url, cloudKitDatabase: .none)), x = c.mainContext
+            let p = Profile(); p.parentName = "Camille"; p.pregnancy = Pregnancy(dating: .dueDate(Day(2027, 1, 10))); x.insert(p); x.insert(CheckItem(list: "bag", group: "Bébé", title: "Bonnet", order: 0))
+            let e = JournalEntry(date: stamp); e.note = "Une page"; x.insert(e); let ph = Photo(kind: "belly", date: stamp, data: Data([1, 2, 3])); x.insert(ph); ph.entry = e
+            let m = ScanMeasure(date: stamp); m.grams = 405; x.insert(m); x.insert(SavedItem(kind: "article", key: "travail")); try x.save(); withExtendedLifetime(c) {}
+        }
+        let c = try Database.container(url: url), x = c.mainContext, b = try Database.backup(x, now: stamp, defaults: prefs)
+        XCTAssertEqual(b.parentName, "Camille"); XCTAssertEqual(b.pregnancy?.dueDate, Day(2027, 1, 10)); XCTAssertEqual(b.journal.first?.note, "Une page"); XCTAssertEqual(b.journal.first?.photos?.first?.data, Data([1, 2, 3])); XCTAssertEqual(b.scans?.first?.grams, 405); XCTAssertEqual(b.saved?.first?.key, "travail"); XCTAssertEqual(b.checklists.count, 1)
+        XCTAssertEqual(b.parenthood?.phase, .pregnancy); XCTAssertEqual(b.parenthood?.children.count, 0)
+        x.insert(Child(name: "Alix", birth: Day(2027, 1, 8))); try x.save(); XCTAssertEqual(try x.fetchCount(FetchDescriptor<Child>()), 1); withExtendedLifetime(c) {}
+    }
+    /// Une sauvegarde de la version 1.0.2 (schéma 2) reste lisible et ne fait pas basculer l’app.
+    func testBackupFrom102() throws {
+        let c = try full(), prefs = suite("b2"); var b = try Database.backup(c, now: stamp, defaults: prefs); b.schema = 2; b.parenthood = nil; b.settings?.extras = nil
+        let d = try context(); try Database.restore(Backup.read(b.json()), into: d, defaults: prefs); XCTAssertEqual(try d.fetchCount(FetchDescriptor<JournalEntry>()), b.journal.count); XCTAssertEqual(try d.fetchCount(FetchDescriptor<Child>()), 0)
+    }
+    private func newborns() -> [Birth.Newborn] { [.init(name: "Alix", sex: "f", grams: 3250, millimeters: 500, headMm: 345, minutes: 615), .init(name: "", sex: "")] }
+    /// La naissance archive la grossesse sans rien effacer, puis peut être annulée.
+    func testBirthArchivesAndCanBeUndone() throws {
+        let c = try full(), p = try XCTUnwrap(c.fetch(FetchDescriptor<Profile>()).first), day = Day(2027, 1, 12), pages = try c.fetchCount(FetchDescriptor<JournalEntry>()), photos = try c.fetchCount(FetchDescriptor<Photo>()), rdv = try c.fetchCount(FetchDescriptor<Appointment>())
+        XCTAssertThrowsError(try Birth.declare(newborns(), on: Day(2027, 3, 30), mode: .vaginal, profile: p, today: day, context: c)); XCTAssertThrowsError(try Birth.declare([], on: day, mode: .vaginal, profile: p, today: day, context: c))
+        let kids = try Birth.declare(newborns(), on: day, mode: .cesarean, profile: p, today: day, context: c); try c.save()
+        let j = try Birth.journey(c); XCTAssertEqual(j.stage, .parent); XCTAssertEqual(j.activeChild, kids[0].uid); XCTAssertEqual(kids.map(\.title), ["Alix", "Bébé 2"])
+        let a = try XCTUnwrap(c.fetch(FetchDescriptor<PregnancyArchive>()).first); XCTAssertEqual(a.pregnancy, p.pregnancy); XCTAssertEqual(a.list.count, try c.fetchCount(FetchDescriptor<CheckItem>()))
+        XCTAssertEqual(try c.fetchCount(FetchDescriptor<JournalEntry>()), pages); XCTAssertEqual(try c.fetchCount(FetchDescriptor<Photo>()), photos); XCTAssertEqual(try c.fetchCount(FetchDescriptor<Appointment>()), rdv)
+        c.insert(FeedEntry(child: kids[1].uid, sample: .init(kind: .bottle, start: stamp, end: stamp, ml: 60))); try c.save(); XCTAssertEqual(try Birth.careCount(c, child: kids[1].uid), 1)
+        try Birth.undo(c); try c.save(); XCTAssertEqual(try Birth.journey(c).stage, .pregnancy); XCTAssertEqual(try c.fetchCount(FetchDescriptor<Child>()), 0); XCTAssertEqual(try c.fetchCount(FetchDescriptor<FeedEntry>()), 0); XCTAssertEqual(try c.fetchCount(FetchDescriptor<JournalEntry>()), pages)
+    }
+    func testSecondPregnancyKeepsTheFirst() throws {
+        let c = try full(), p = try XCTUnwrap(c.fetch(FetchDescriptor<Profile>()).first), first = p.pregnancy
+        try Birth.declare(newborns(), on: Day(2027, 1, 12), mode: .vaginal, profile: p, today: Day(2027, 1, 12), context: c); try c.save()
+        let new = Pregnancy(dating: .dueDate(Day(2029, 5, 1))); try Birth.startPregnancy(new, profile: p, context: c); try c.save()
+        XCTAssertEqual(p.pregnancy, new); XCTAssertEqual(try Birth.journey(c).stage, .pregnancy); XCTAssertEqual(try c.fetchCount(FetchDescriptor<Child>()), 2); XCTAssertEqual(try c.fetch(FetchDescriptor<PregnancyArchive>()).first?.pregnancy, first)
+        XCTAssertEqual(try c.fetchCount(FetchDescriptor<CheckItem>()), Library.checklists.count); XCTAssertFalse(try c.fetch(FetchDescriptor<CheckItem>()).contains { $0.done })
+        try Birth.declare([.init(name: "Sacha")], on: Day(2029, 4, 20), mode: .vaginal, profile: p, today: Day(2029, 4, 20), context: c); try c.save(); try Birth.undo(c); try c.save()
+        XCTAssertEqual(try c.fetchCount(FetchDescriptor<Child>()), 2) // l’annulation ne touche que la dernière naissance
+    }
+    func testRemovingOneChildKeepsTheOther() throws {
+        let c = try full(), p = try XCTUnwrap(c.fetch(FetchDescriptor<Profile>()).first), kids = try Birth.declare(newborns(), on: Day(2027, 1, 12), mode: .vaginal, profile: p, today: Day(2027, 1, 12), context: c)
+        for k in kids { c.insert(DiaperEntry(child: k.uid, sample: .init(date: stamp, kind: .wet))) }; try c.save(); let other = kids[1].uid
+        try Birth.remove(kids[0], context: c); try c.save(); XCTAssertEqual(try Birth.journey(c).activeChild, other); XCTAssertEqual(try c.fetch(FetchDescriptor<DiaperEntry>()).map(\.child), [other]); XCTAssertEqual(try Birth.journey(c).stage, .parent)
+    }
+    func testParentBackupIsComplete() throws {
+        let c = try full(), prefs = suite("parent"), other = suite("parent2"), p = try XCTUnwrap(c.fetch(FetchDescriptor<Profile>()).first), k = try Birth.declare(newborns(), on: Day(2027, 1, 12), mode: .cesarean, profile: p, today: Day(2027, 1, 12), context: c)[0]
+        k.photo = try c.fetch(FetchDescriptor<Photo>()).first?.data; prefs.set("ambre", forKey: Pref.skin); prefs.set("animal", forKey: Pref.sizes)
+        c.insert(FeedEntry(child: k.uid, sample: .init(kind: .breast, start: stamp, end: stamp + 900, left: 500, right: 300), note: "Calme")); c.insert(DiaperEntry(child: k.uid, sample: .init(date: stamp, kind: .mixed))); c.insert(SleepEntry(child: k.uid, sample: .init(start: stamp, end: stamp + 3600, kind: .nap, wakes: 1)))
+        let g = GrowthEntry(child: k.uid, date: stamp); g.grams = 3400; c.insert(g); c.insert(VaccineDose(child: k.uid, key: "hexa-1", date: stamp)); let r = RecoveryEntry(date: stamp); r.mood = 3; r.flow = .light; r.discomforts = ["Cicatrice"]; c.insert(r); c.insert(ViewedStory(key: "bebe:30:2", date: stamp)); try c.save()
+        let one = try Database.backup(c, now: stamp, defaults: prefs), d = try context(); try Database.restore(Backup.read(one.json()), into: d, defaults: other)
+        XCTAssertEqual(try Database.backup(d, now: stamp, defaults: other), one); XCTAssertEqual(one.parenthood?.careCount, 6)
+        try Database.eraseAll(d); let empty = try XCTUnwrap(Database.backup(d, now: stamp, defaults: other).parenthood); XCTAssertEqual(empty, Backup.Parenthood())
     }
     func testUnreadableStoreFailsWithoutBeingDeleted() throws {
         let url = temp(), junk = Data("pas une base".utf8); try junk.write(to: url)
@@ -133,6 +188,42 @@ import TiBaBaCore
         let now = Day(2026, 4, 10).date(), many = (0..<90).map { (uid: "\($0)", title: "x", date: now.addingTimeInterval(Double($0 + 3) * 86400), reminder: Int?.some(60), done: false) }
         let p = Reminders.plan(appointments: many, pregnancy: preg, weekly: true, now: now); XCTAssertEqual(p.count, 60); XCTAssertEqual(p, p.sorted { $0.date < $1.date })
     }
+    func testParentRemindersAreNeutralAndBounded() {
+        let birth = Day(2027, 1, 8), p = Reminders.planParent(children: [("a", birth), ("b", birth)], mother: true, now: birth.date(hour: 8)); XCTAssertFalse(p.isEmpty); XCTAssertLessThanOrEqual(p.count, 30); XCTAssertEqual(Set(p.map(\.id)).count, p.count)
+        for x in p { XCTAssertFalse((x.title + x.body).lowercased().contains("vaccin")) }; XCTAssertTrue(Reminders.planParent(children: [], mother: true, now: .now).isEmpty)
+    }
+    func testCareTimersSurviveRelaunch() {
+        let d = UserDefaults(suiteName: "test-care")!; d.removePersistentDomain(forName: "test-care"); let t = Date(timeIntervalSince1970: 1_800_000_000)
+        let a = CareTimers(defaults: d); a.startBreast(.left, child: "x", now: t); a.startSleep(child: "y", now: t); a.wake(child: "y")
+        let b = CareTimers(defaults: d); XCTAssertEqual(b["x"].breast.seconds(.left, at: t + 60), 60); XCTAssertEqual(b["y"].sleepStart, t); XCTAssertEqual(b["y"].wakes, 1)
+        b.startBreast(.right, child: "x", now: t + 60); b.pauseBreast(child: "x", now: t + 90); XCTAssertEqual(b["x"].breast.seconds(at: t + 900), 90); b.clearBreast(child: "x"); b.clearSleep(child: "y"); XCTAssertNil(d.data(forKey: CareTimers.key))
+    }
+    /// RealityKit doit retrouver le squelette et les matières des modèles, à tous les stades.
+    func testModelsAreAnimated() async throws {
+        for w in [1, 5, 6, 8, 9, 10, 14, 20, 26, 28, 34, 42] {
+            let s = BabyScene(); await s.load(week: w); XCTAssertFalse(s.failed, "\(w)"); XCTAssertEqual(s.stage, w); let e = try XCTUnwrap(s.spin.children.first), r = BabyScene.rig(in: e)
+            if w < 6 { XCTAssertNil(r, "\(w)"); continue }
+            let rig = try XCTUnwrap(r, "\(w)"); XCTAssertTrue(rig.names.contains("tete"), rig.names.joined(separator: ",")); XCTAssertEqual(rig.names.contains("paupiere_g"), w >= 26); XCTAssertEqual(rig.model.model?.materials.count, w >= 28 ? 5 : w >= 26 ? 4 : 1, "\(w)")
+            XCTAssertNotNil(e.findEntity(named: "placenta")); XCTAssertNotNil(e.findEntity(named: "cordon"))
+            XCTAssertEqual(BabyScene.pose(rig, at: 5, week: w, blend: 0), rig.rest); if w > 7 { XCTAssertNotEqual(BabyScene.pose(rig, at: 5, week: w, blend: 1), rig.rest) }
+        }
+    }
+    func testMotionStaysWithinLimits() {
+        for (j, r) in BabyMotion.reach { for w in [6, 8, 12, 24, 30, 42] { for i in 0..<400 { let a = BabyMotion.angles(j, at: Double(i) * 0.37, week: w); for k in 0..<3 { XCTAssertLessThanOrEqual(abs(a[k]), abs(r[k]) + 0.01); XCTAssertGreaterThanOrEqual(a[k] * r[k], -0.001) } } } }
+        for i in 0..<200 { let t = Float(i) * 0.1; XCTAssertEqual(BabyMotion.eyelids(at: t, week: 25), 0) }; XCTAssertTrue((0..<140).contains { BabyMotion.eyelids(at: Float($0) * 0.1, week: 30) > 0.95 }); XCTAssertEqual(BabyMotion.angles("bras_g", at: 3, week: 6), .zero)
+    }
+    func testStillSceneReturnsToRest() async throws {
+        let s = BabyScene(); await s.load(week: 30); let rig = try XCTUnwrap(BabyScene.rig(in: s.spin.children[0]))
+        for _ in 0..<200 { s.tick(0.05, still: false) }; XCTAssertNotEqual(rig.model.jointTransforms, rig.rest); for _ in 0..<60 { s.tick(0.05, still: true) }; XCTAssertEqual(rig.model.jointTransforms, rig.rest)
+        for _ in 0..<60 { s.tick(0.05, still: false) }; s.moving = false; for _ in 0..<60 { s.tick(0.05, still: false) }; XCTAssertEqual(rig.model.jointTransforms, rig.rest)
+    }
+    func testOrgansAndLook() async throws {
+        let s = BabyScene(); await s.load(week: 24); s.organ = .heart; await s.loadOrgans(); s.dress(); let e = try XCTUnwrap(s.spin.children.first { $0.name == "organes" })
+        for o in Organ.allCases { let x = try XCTUnwrap(e.findEntity(named: o.rawValue), o.rawValue); XCTAssertEqual(x.isEnabled, o == .heart) }
+        s.isolated = true; s.dress(); XCTAssertFalse(s.spin.children[0].isEnabled); s.organ = nil; s.dress(); XCTAssertTrue(s.spin.children[0].isEnabled); XCTAssertFalse(e.isEnabled)
+        let m = try XCTUnwrap(BabyScene.rig(in: s.spin.children[0])?.model); s.look.skin = .brown; s.dress(); XCTAssertEqual((m.model?.materials.first as? PhysicallyBasedMaterial)?.baseColor.tint, BabyLook.Skin.brown.tint)
+        for w in [25, 26, 27, 28] { await s.load(week: w) }; XCTAssertLessThanOrEqual(s.cached, BabyScene.cacheSize)
+    }
     func testJournalInput() {
         XCTAssertEqual(JournalInput(weight: "62,5", systolic: "", diastolic: "").kg, 62.5); XCTAssertNil(JournalInput(weight: "", systolic: "118", diastolic: "75").problem)
         XCTAssertNotNil(JournalInput(weight: "abc", systolic: "", diastolic: "").problem); XCTAssertNotNil(JournalInput(weight: "6", systolic: "", diastolic: "").problem)
@@ -150,7 +241,12 @@ import TiBaBaCore
     }
     func testEveryIllustrationExists() {
         for w in BabyArt.stages { XCTAssertNotNil(UIImage(named: String(format: "bebe-%02d", w))); XCTAssertNotNil(Bundle.main.url(forResource: String(format: "bebe-%02d", w), withExtension: "usdz"), "\(w)") }
-        for w in 4...42 { if let a = Growth.at(week: w).comparison?.art { XCTAssertNotNil(UIImage(named: a), a) } }
+        XCTAssertEqual(BabyArt.stages.count, 42)
+        for k in SizeKind.allCases { for w in 5...42 { if let a = SizeGuide.item(k, week: w)?.art { XCTAssertNotNil(UIImage(named: a), a) } } }
+        for e in EchoPlate.all { XCTAssertNotNil(UIImage(named: "echo-" + e.id), e.id) }
+        for t in StoryTheme.allCases { XCTAssertNotNil(UIImage(named: t.art), t.art) }
+        for o in Organ.allCases { XCTAssertNotNil(UIImage(systemName: o.icon), o.icon) }
+        for w in 6...42 { XCTAssertNotNil(BabyScene.file("organes", week: w), "\(w)") }
         for k in ChecklistKind.allCases { XCTAssertNotNil(UIImage(named: k.art)) }
         for a in Library.articles { XCTAssertNotNil(UIImage(systemName: a.icon), a.icon) }
         for c in CareCategory.allCases { XCTAssertNotNil(UIImage(systemName: c.icon), c.icon) }

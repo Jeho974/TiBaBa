@@ -1,32 +1,338 @@
-1 | 14 | Un verre d’eau au réveil, un autre à chaque pause : de petits rituels suffisent pour bien s’hydrater. | alimentation
-1 | 14 | Fatiguée ? Votre corps construit un placenta entier. Vous reposer, c’est aussi avancer. | suivi
-1 | 14 | Avant de prendre un médicament, même courant, posez la question à votre pharmacien. | has2005
-1 | 14 | Manger peu mais souvent aide à garder les nausées à distance. | nausees
-1 | 14 | Notez vos questions au fil des jours dans la boîte à outils : elles seront prêtes pour la consultation. | suivi
-1 | 14 | Mains lavées, viande bien cuite, crudités rincées : trois gestes contre la toxoplasmose. | toxo
-1 | 14 | Vous avez le droit de garder la nouvelle pour vous, ou de la partager tout de suite. | premiersjours
-1 | 42 | Aucune quantité d’alcool n’est reconnue sans risque pendant la grossesse. | bienetre
-1 | 42 | Cinq minutes de respiration lente, une main sur le ventre : une pause simple, à tout moment. | bienetre
-1 | 42 | Une inquiétude qui revient mérite d’être dite. Votre sage-femme est là pour l’entendre. | psy
-1 | 42 | Levez-vous et marchez cinq minutes pour chaque demi-heure passée assise. | bienetre
-1 | 42 | Tabac : arrêter est bénéfique à tout moment de la grossesse. Tabac info service répond au 39 89. | bienetre
-12 | 27 | Le deuxième trimestre est souvent le bon moment pour bouger : essayez une marche de trente minutes. | bienetre
-12 | 27 | L’entretien prénatal précoce peut se faire en couple. Y avez-vous pensé ? | parentalite
-12 | 27 | Pliez les genoux, pas le dos, quand vous soulevez quelque chose. | has2005
-14 | 30 | Une photo de profil chaque semaine, au même endroit, raconte joliment le chemin parcouru. | premiersjours
-15 | 30 | Des lentilles et un fruit riche en vitamine C : un duo gagnant pour le fer. | alimentation
-16 | 27 | Pas encore de coups ? Entre 18 et 22 SA, chaque grossesse a son rythme. | mensuel
-18 | 42 | Parlez, lisez, chantez : votre bébé apprend à reconnaître votre voix. | premiersjours
-1 | 42 | À l’automne et en hiver, le vaccin contre la grippe est recommandé à tout moment de la grossesse. | vaccinsspf
-20 | 36 | Le vaccin contre la coqueluche, entre 20 et 36 SA, protège votre bébé dès sa naissance. | vaccins
-20 | 42 | Dormez sur le côté si cela vous soulage, un coussin entre les genoux. | bienetre
-1 | 42 | Un tout-petit à la maison ? Lavez-vous les mains après chaque change et gardez votre cuillère pour vous. | manger
-24 | 42 | Vous connaissez les habitudes de votre bébé. S’il bouge nettement moins, appelez la maternité sans attendre. | has2005
-24 | 42 | Maux de tête forts, vision trouble, visage gonflé : appelez votre maternité tout de suite. | preeclampsie
-28 | 42 | Les séances de préparation sont prises en charge à 100 %. Réservez-les tôt. | parentalite
-28 | 42 | Surélevez vos jambes quelques minutes en fin de journée. | has2005
-30 | 42 | Cuisinez en double et congelez : un cadeau pour vos premiers jours à trois. | premiersjours
-32 | 42 | Enregistrez le numéro de la maternité dans votre téléphone et dans celui de votre accompagnant. | guide
-34 | 42 | Bébé dort sur le dos, dans son lit, sans oreiller ni couverture. | guide
-35 | 42 | Si vous perdez les eaux, partez à la maternité, même sans contraction. | accouchement
-37 | 42 | Vous pouvez éteindre le téléphone. Les nouvelles attendront. | premiersjours
+# # semaine, puis sept lignes (jour 1 à 7) : thème | texte | source
+# P prévention, B bien-être, R préparation, A alimentation, O organisation, C couple, D démarches
+# 1
+O | Notez la date du premier jour de vos règles : c’est elle qui servira à compter la grossesse. | terme
+P | Un projet de bébé ? Parlez-en à votre médecin ou à votre sage-femme : l’acide folique se prescrit dès maintenant. | bienetre
+A | Épinards, mâche, lentilles, pois chiches : ces aliments apportent naturellement de la vitamine B9. | bienetre
+P | L’alcool traverse le placenta. Le plus simple est de l’arrêter dès le projet de grossesse. | bienetre
+C | Prenez une soirée pour parler de ce projet à deux : vos envies, vos craintes, votre rythme. | bienetre
+P | Vous fumez ? Le 39 89 met en relation avec un tabacologue, sans jugement. | bienetre
+B | Une marche de quinze minutes, trois fois cette semaine : un premier pas facile à tenir. | bienetre
+# 2
+P | Vous prenez un traitement régulier ? Ne l’arrêtez pas de vous-même : demandez d’abord s’il convient à une grossesse. | has2005
+A | Variez les couleurs dans l’assiette. Les fruits et légumes de saison sont souvent les moins chers. | bienetre
+O | Faites le point sur vos vaccins avec votre médecin : certains se font avant une grossesse, pas pendant. | vaccinsspf
+B | Couchez-vous et levez-vous à des heures proches chaque jour : le sommeil aime la régularité. | bienetre
+P | Peintures, solvants, pesticides : confiez ces travaux à quelqu’un d’autre et aérez bien la pièce. | bienetre
+C | Le deuxième parent peut aussi arrêter l’alcool ou le tabac. À deux, l’effort paraît plus léger. | bienetre
+R | Ouvrez un carnet, papier ou dans l’app : il accueillera vos questions et vos premiers souvenirs. | parentalite
+# 3
+P | Les compléments en vente libre ne sont pas anodins. Attendez l’avis d’un professionnel avant d’en prendre. | complements
+A | Buvez surtout de l’eau, à table et entre les repas. Les autres boissons restent occasionnelles. | bienetre
+B | Vous guettez des signes ? L’attente use les nerfs. Prévoyez une activité qui vous absorbe vraiment. | bienetre
+P | Limitez les cosmétiques à l’essentiel et choisissez des compositions courtes. | bienetre
+O | Repérez dès maintenant la sage-femme ou le médecin que vous aimeriez consulter près de chez vous. | parent
+A | Le foie et les pâtés de foie apportent beaucoup de vitamine A. Mieux vaut les éviter dès à présent. | bienetre
+C | Convenez ensemble de la façon dont vous ferez le test, et de ce que vous ferez ensuite, quel que soit le résultat. | bienetre
+# 4
+O | Test positif ? Prenez rendez-vous avec un médecin ou une sage-femme pour confirmer et dater la grossesse. | examens
+P | Avant tout médicament, même sans ordonnance, posez la question à votre pharmacien. | has2005
+A | Viande, volaille et poisson se mangent bien cuits, jusqu’au centre. | bienetre
+B | Joie, peur, incrédulité : tout peut se mélanger. Rien ne vous oblige à ressentir une seule chose. | psy
+C | Décidez à deux à qui annoncer la nouvelle, et quand. Il n’y a pas de bon moment obligatoire. | premiersjours
+P | Une douleur vive du bas-ventre, d’un côté, ou des saignements : consultez sans attendre. | has2005
+R | Écrivez la date du test dans votre journal. Ce petit repère vous fera sourire plus tard. | premiersjours
+# 5
+A | Rincez soigneusement salades, herbes et fruits, même ceux que vous épluchez. | toxo
+B | La fatigue du début surprend souvent. Une sieste courte n’est pas un luxe. | suivi
+P | Chat à la maison ? Gardez-le. Confiez simplement sa litière à quelqu’un d’autre. | toxo
+O | Rassemblez vos anciens résultats d’analyses et votre groupe sanguin : on vous les demandera. | examens
+A | Laissez de côté fromages au lait cru et fromages à croûte fleurie ou lavée. | bienetre
+C | Expliquez à votre partenaire les odeurs qui vous gênent. Changer le menu du soir peut suffire. | nausees
+D | La déclaration de grossesse se fait avant la fin des 14 premières semaines, après l’examen prénatal. | congemat
+# 6
+A | Un biscuit sec avant de se lever aide certaines femmes à traverser les nausées du matin. | nausees
+P | Fruits de mer crus, sushis, saumon fumé : ils reviendront après la naissance. | bienetre
+B | Portez des vêtements amples à la taille : un ventre serré rend les nausées plus pénibles. | nausees
+O | Notez votre premier rendez-vous dans l’agenda et préparez trois questions. | suivi
+P | À La Réunion, videz une fois par semaine tout ce qui retient l’eau autour de la maison. | moustiques
+C | Le deuxième parent peut prendre les courses et la cuisine quelques semaines, le temps que les odeurs s’apaisent. | nausees
+R | Téléchargez ou demandez le guide des futurs parents de l’Assurance maladie : il résume tout le parcours. | guide
+# 7
+A | Mangez moins à la fois, mais plus souvent. L’estomac vide entretient les nausées. | nausees
+P | Le 39 89 reste ouvert à toutes les étapes de la grossesse. Arrêter de fumer est utile à n’importe quel mois. | bienetre
+B | Asseyez-vous cinq minutes près d’une fenêtre ouverte. Respirez lentement, sans chercher à bien faire. | bienetre
+O | La première consultation est longue. Prévoyez du temps, votre carte Vitale et la liste de vos traitements. | suivi
+A | Préférez les plats froids ou tièdes : ils sentent moins fort que les plats chauds. | nausees
+C | Une phrase utile pour le deuxième parent : « De quoi as-tu besoin, là, maintenant ? » | bienetre
+P | Vous ne gardez plus aucun liquide ? Appelez votre médecin le jour même. | nausees
+# 8
+A | Un yaourt pasteurisé, un morceau d’emmental : deux portions de produits laitiers par jour suffisent. | bienetre
+P | Mettez des gants pour jardiner et lavez-vous les mains après, ongles compris. | toxo
+O | Prenez rendez-vous maintenant pour la première échographie : elle se fait entre 11 et 13 SA + 6 jours. | examens
+B | Les larmes montent vite ? Dites-le à quelqu’un de confiance plutôt que de les cacher. | psy
+P | Avec un enfant de moins de trois ans à la maison, ne terminez pas son assiette et ne partagez pas sa cuillère. | bienetre
+R | Demandez où se trouvent les maternités proches et les soins qu’elles proposent. | parent
+C | Réservez un moment sans écran cette semaine, juste pour parler d’autre chose que de la grossesse. | bienetre
+# 9
+P | Dentifrice qui saigne ? Les gencives sont plus sensibles. Gardez une brosse souple et parlez-en à votre dentiste. | dents
+A | Lentilles, pois cassés, haricots rouges : les grains de la cuisine réunionnaise apportent fibres et fer. | bienetre
+O | L’entretien prénatal précoce est obligatoire. Vous pouvez le demander dès le début de la grossesse. | parentalite
+B | Vos seins sont tendus ? Un soutien-gorge sans armature, à la bonne taille, change la journée. | has2005
+D | Votre premier examen terminé, le professionnel peut transmettre la déclaration de grossesse en ligne. | demarches
+C | Le deuxième parent est invité à l’entretien prénatal. Notez la date dans vos deux agendas. | parentalite
+A | Goûtez vos plats en fin de cuisson, jamais avant : la viande crue ou rosée reste à écarter. | toxo
+# 10
+P | Le dépistage de la trisomie 21 est un choix. Vous pouvez l’accepter, le refuser ou demander à réfléchir. | t21
+O | Buvez comme d’habitude avant l’échographie et suivez les consignes du cabinet, s’il en donne. | examens
+A | Pas plus de trois tasses de café par jour, format expresso. Le thé et certains sodas comptent aussi. | bienetre
+B | Levez-vous en deux temps : assise d’abord, puis debout. Les vertiges sont moins fréquents. | has2005
+R | Commencez une boîte à souvenirs : le test, un ticket, une lettre. Elle se remplira toute seule. | premiersjours
+D | Prévenir votre employeur n’est soumis à aucun délai légal avant le congé, mais l’annoncer ouvre des protections. | congemat
+C | Écrivez chacun de votre côté trois souhaits pour les mois à venir, puis échangez vos feuilles. | bienetre
+# 11
+O | Demandez au cabinet si le deuxième parent ou un proche peut assister à l’échographie. | examens
+P | Une fièvre pendant la grossesse mérite toujours un avis médical, même si vous vous sentez assez bien. | infections
+A | Gardez votre réfrigérateur à 4 °C au plus et vérifiez-le avec un petit thermomètre. | bienetre
+B | Marcher après le déjeuner aide à digérer et coupe la fatigue de l’après-midi. | bienetre
+D | L’Assurance maladie vous adresse un calendrier de suivi après la déclaration. Vérifiez votre adresse. | demarches
+R | Renseignez-vous sur les différentes préparations à la naissance : classique, piscine, sophrologie, yoga. | parentalite
+C | Une peur revient souvent ? Dites-la à voix haute à deux. Elle prend moins de place ensuite. | bienetre
+# 12
+O | Gardez tous vos comptes rendus dans une même pochette, prête à emporter. | examens
+P | Lavez-vous les mains après avoir manipulé de la viande crue, puis nettoyez la planche à l’eau très chaude. | toxo
+A | Une petite poignée d’amandes ou de noix non salées fait une bonne collation. | bienetre
+B | L’échographie peut réveiller de l’anxiété. Prévoyez quelque chose de doux juste après. | psy
+D | Votre déclaration doit parvenir à la caisse d’assurance maladie et à la CAF dans les délais. À La Réunion, la caisse est la CGSS. | demarches
+P | L’image du jour ne dit pas tout. Posez vos questions à la personne qui fait l’examen. | examens
+C | Après l’échographie, racontez-vous ce que chacun a ressenti. Ce n’est pas toujours pareil. | bienetre
+# 13
+B | L’énergie revient parfois à cette période. Reprenez doucement, sans rattraper tout le retard. | suivi
+A | Pain complet, riz complet, légumes secs : augmentez les fibres petit à petit, avec assez d’eau. | bienetre
+O | Pensez à votre lieu d’accouchement : certaines maternités demandent une inscription tôt. | parent
+P | Jamais d’anti-inflammatoire comme l’ibuprofène sans avis médical. Demandez toujours une autre solution. | has2005
+R | Listez ce que l’on peut vous prêter pour bébé : lit, vêtements, poussette. | premiersjours
+D | Le congé de maternité d’un premier enfant dure seize semaines : six avant la date prévue, dix après. | congemat
+C | Faites une activité d’avant la grossesse, à deux, pour garder ce qui vous ressemble. | bienetre
+# 14
+O | C’est la dernière ligne droite pour déclarer la grossesse. Vérifiez que tout est bien parti. | congemat
+B | Trente minutes d’activité modérée par jour : marche, natation, gymnastique douce. À fractionner sans problème. | bienetre
+P | Vélo, ski, équitation, sports de combat : le risque de chute ou de choc les met en pause. | bienetre
+A | Deux portions de poisson par semaine, dont une de poisson gras bien cuit, en changeant d’espèce. | bienetre
+R | Première séance de préparation : vous pouvez choisir une sage-femme libérale ou la maternité. | parentalite
+D | Dès le quatrième mois, une consultation dentaire est proposée et prise en charge. Prenez date. | dents
+C | Si vous attendez votre premier enfant, parlez du partage des nuits avant qu’elles ne soient courtes. | bienetre
+# 15
+B | Allongez-vous sur le côté avec un coussin entre les genoux : le bas du dos se relâche. | has2005
+A | Vous n’avez pas à manger pour deux. Fiez-vous à votre faim et mangez lentement. | bienetre
+P | Marlin, espadon et requin sont à éviter pendant la grossesse, à cause des polluants qu’ils concentrent. | bienetre
+O | À partir du quatrième mois, une consultation est prévue chaque mois. Inscrivez-les d’avance. | examens
+R | Prenez une photo de profil de votre ventre, au même endroit chaque mois. | premiersjours
+D | Vous êtes salariée : les examens médicaux obligatoires ouvrent droit à une autorisation d’absence. | congemat
+C | Proposez au deuxième parent de lire la fiche de la semaine avec vous. | premiersjours
+# 16
+P | Brûlures en urinant ou envies très fréquentes : une analyse d’urine permet d’en avoir le cœur net. | infections
+B | Une crème hydratante toute simple apaise les tiraillements de la peau. Aucune ne garantit l’absence de vergetures. | has2005
+A | Une mangue mûre, bien lavée puis épluchée : un goûter frais qui apporte aussi des fibres. | bienetre
+O | Demandez à votre caisse quelles aides sont prévues pour la préparation à la naissance. | demarches
+R | Les premiers mouvements ressemblent parfois à des bulles. Pas de panique si vous ne sentez rien encore. | suivi
+D | Couple non marié : le père peut reconnaître l’enfant en mairie avant la naissance. | reconnaissance
+C | Posez vos mains sur le ventre ensemble quelques minutes. Il n’y a rien à réussir. | premiersjours
+# 17
+A | Œufs bien cuits, blanc et jaune fermes. Pour la mayonnaise, choisissez celle du commerce. | bienetre
+B | Assise longtemps ? Levez-vous toutes les trente minutes et marchez un peu. | bienetre
+P | Attachez toujours votre ceinture en voiture, la sangle basse sous le ventre, jamais dessus. | has2005
+O | Faites l’inventaire des questions qui attendent : l’onglet Consultation les garde au même endroit. | suivi
+R | Écoutez les prénoms à voix haute, avec le nom de famille. Certains se révèlent à l’oreille. | premiersjours
+D | La prime à la naissance dépend de vos ressources. La demande se fait auprès de la CAF. | prime
+C | Laissez au deuxième parent un domaine entier à gérer : la voiture, le budget ou la chambre. | bienetre
+# 18
+P | Protégez votre visage du soleil : chapeau et crème limitent le masque de grossesse. | has2005
+B | Respirez en comptant quatre temps à l’inspiration et six à l’expiration. Cinq cycles suffisent pour ralentir. | parentalite
+A | Un yaourt nature et un fruit remplacent bien les biscuits de quatre heures. | bienetre
+O | Réservez l’échographie du deuxième trimestre : elle a lieu entre 20 et 25 SA. | examens
+R | Notez les sensations nouvelles, avec la date. Votre journal les gardera mieux que votre mémoire. | premiersjours
+D | Le congé de paternité dure vingt-cinq jours, en plus des trois jours de congé de naissance. | congepat
+C | Prévoyez une sortie facile : un pique-nique à l’ombre, un film, un café avec vue. | bienetre
+# 19
+B | Pieds gonflés le soir ? Surélevez vos jambes dès que vous vous asseyez. | has2005
+P | Un vaccin contre la coqueluche est recommandé à chaque grossesse, à partir de 20 SA. Parlez-en au prochain rendez-vous. | vaccinsspf
+A | Le sel iodé couvre une partie de vos besoins en iode. Inutile d’en mettre plus que d’habitude. | bienetre
+O | Pour l’échographie, demandez à l’avance si vous souhaitez connaître le sexe du bébé, ou garder la surprise. | examens
+R | Chantez, lisez, parlez : ces moments créent un lien, même si bébé n’entend pas encore. | premiersjours
+D | Vous changez d’adresse ? Prévenez la caisse, la CAF et la maternité le même jour. | parent
+C | Un massage des pieds, même maladroit, vaut mieux qu’un grand discours. | bienetre
+# 20
+P | Répulsif, moustiquaire, vêtements longs : choisissez un produit adapté à la grossesse avec votre pharmacien. | moustiques
+O | Mi-parcours approche. Relisez votre dossier et vérifiez les examens déjà faits. | examens
+B | La natation porte le poids du ventre et soulage le dos. L’eau calme suffit. | bienetre
+A | Le soja et ses dérivés sont déconseillés pendant la grossesse. La sauce soja reste possible de temps en temps. | bienetre
+R | Commencez les achats par les vêtements de base, en taille naissance et un mois, sans excès. | premiersjours
+D | Demandez à votre employeur si une convention collective prévoit un congé plus long. | congemat
+C | Avant l’examen, mettez-vous d’accord sur la personne qui posera les questions. | bienetre
+# 21
+B | Dormir sur le côté devient plus confortable. Un long coussin soutient aussi le ventre. | has2005
+P | Lavez-vous les mains après chaque change ou mouchage d’un tout-petit : c’est le meilleur rempart contre le CMV. | bienetre
+A | Haricots verts, brèdes, courgettes : bien lavés et cuits, ils remplissent la moitié de l’assiette sans effort. | bienetre
+O | Triez vos papiers une demi-heure : identité, livret de famille, mutuelle. Le reste peut attendre. | naissance
+R | Observez les moments où bébé bouge le plus. Son rythme vous deviendra familier. | has2005
+D | Vérifiez la prise en charge de votre mutuelle pour une chambre particulière. | parent
+C | Dites merci pour une chose précise de la journée. Cela compte pour l’autre, et pour vous. | bienetre
+# 22
+P | Une perte de liquide, même légère, se montre à la maternité. Mieux vaut un aller-retour pour rien. | accouchement
+B | Contractez doucement le périnée quelques secondes, puis relâchez. Votre sage-femme peut vérifier le geste. | parentalite
+A | Brûlures d’estomac ? Laissez passer deux heures avant de vous allonger. | bienetre
+O | Faites réviser la voiture et repérez deux trajets vers la maternité. | accouchement
+R | Regardez comment laver, porter et changer un bébé : la préparation à la naissance le montre en vrai. | parentalite
+D | Vous travaillez debout ou portez des charges ? Demandez un rendez-vous avec le médecin du travail. | congemat
+C | Parlez de vos propres parents : ce que vous voulez garder, ce que vous ferez autrement. | bienetre
+# 23
+A | Le jambon blanc aussi se mange recuit : sur une pizza, dans un gratin ou une omelette bien prise. | bienetre
+P | Maux de tête qui persistent, taches devant les yeux, visage gonflé : appelez votre maternité. | preeclampsie
+B | Un bain tiède détend le dos. Évitez l’eau très chaude et sortez-en doucement. | has2005
+O | Le test de dépistage du diabète gestationnel se fait en général entre 24 et 28 SA, s’il vous est prescrit. | diabete
+R | Interrogez une amie sur ce qui lui a vraiment servi les premières semaines. Vous économiserez des achats. | premiersjours
+D | Conservez une copie de chaque courrier envoyé à la caisse ou à la CAF. | demarches
+C | Le deuxième parent peut raconter une courte histoire près du ventre, chaque soir. | premiersjours
+# 24
+P | Des contractions régulières avant 37 SA se signalent tout de suite, même si elles ne font pas mal. | has2005
+B | Évitez les exercices allongée sur le dos : tournez-vous sur le côté ou restez debout. | has2022
+A | Couvrez les restes, mangez-les dans les trois jours et réchauffez-les jusqu’à ce qu’ils fument. | bienetre
+O | Pour l’hyperglycémie provoquée, prévoyez de quoi lire : l’examen dure environ deux heures. | diabete
+R | Choisissez un siège auto homologué et entraînez-vous à l’installer avant la fin de la grossesse. | premiersjours
+D | À partir du sixième mois, vos soins remboursables sont pris en charge à 100 %. | prise100
+C | Faites la liste des petites corvées et partagez-la autrement, juste pour ce trimestre. | bienetre
+# 25
+B | Des crampes la nuit ? Tirez les orteils vers vous, puis marchez quelques pas. | has2005
+P | Toute chute ou tout choc sur le ventre mérite un appel à la maternité. | has2005
+A | Pensez aux noix, au colza et à l’olive : varier les huiles varie les bonnes graisses. | bienetre
+O | Demandez où garer la voiture à la maternité, et par quelle porte entrer la nuit. | accouchement
+R | Bébé commence à percevoir des sons. Vos voix familières valent toutes les musiques. | audition
+D | Mettez à jour votre compte Ameli : identité bancaire, téléphone, médecin traitant. | demarches
+C | Si l’un de vous dort mal, faites parfois chambre à part sans y voir un signe. | bienetre
+# 26
+P | Bébé a maintenant ses habitudes. Une baisse nette de ses mouvements se vérifie le jour même. | has2005
+B | Faites une pause toutes les deux heures pendant un trajet en voiture, et marchez un peu. | has2005
+A | Une assiette de lentilles avec un fruit riche en vitamine C aide à mieux absorber le fer. | alimentation
+O | Préparez un double des clés pour la personne qui passera chez vous pendant votre absence. | accouchement
+R | Pensez à qui vous souhaitez à vos côtés le jour de la naissance, et à une personne de secours. | parentalite
+D | Le congé parental et la PreParE obéissent à des conditions précises. Commencez à vous renseigner. | prepare
+C | Regardez ensemble une vidéo de portage ou de change proposée par votre sage-femme. | parentalite
+# 27
+A | Le thé limite l’absorption du fer végétal : buvez-le à distance des repas. | bienetre
+P | Votre groupe sanguin est rhésus négatif ? Une injection peut être proposée vers 28 SA. Vérifiez qu’elle est prévue. | has2005
+B | Changez de chaussures : un petit talon stable ou une semelle souple soulage le dos. | has2005
+O | Commencez à cuisiner en double et congelez une part, étiquetée avec la date. | bienetre
+R | Le projet de naissance tient sur une page : vos souhaits, vos peurs, ce qui compte vraiment. | parentalite
+D | La demande de prime à la naissance est étudiée au cours du sixième mois de grossesse. | prime
+C | Essayez une phrase simple avant de dormir : « Aujourd’hui, j’ai aimé… » | bienetre
+# 28
+B | Troisième trimestre : dormez quand vous le pouvez, même vingt minutes en journée. | bienetre
+P | Gardez le numéro de la maternité dans vos favoris, et dans ceux du deuxième parent. | accouchement
+A | Fractionnez : trois repas plus légers et deux collations passent mieux qu’un dîner copieux. | bienetre
+O | Dernière échographie du suivi : visez une date entre 30 et 35 SA, pour vérifier croissance et position. | examens
+R | Visitez la maternité si elle le propose. Repérer les lieux aide à se projeter. | parentalite
+D | Vérifiez la date de début de votre congé avec l’outil Congés de l’app, puis avec votre caisse. | congemat
+C | Décidez ensemble des visites à la maternité : qui, quand, et comment dire non. | bienetre
+# 29
+P | Lavez les petits vêtements avec une lessive sans parfum avant de les ranger. | premiersjours
+B | L’essoufflement est fréquent en fin de grossesse. S’il survient d’un coup ou au repos, consultez. | has2005
+A | Glissez une bouteille d’eau et un encas dans votre sac : les attentes sont parfois longues. | bienetre
+O | Faites une liste de cinq personnes prêtes à aider, avec ce que chacune sait faire. | bienetre
+R | Le lit de bébé : matelas ferme, drap-housse, turbulette. Rien d’autre. | couchage
+D | Le nom de famille de l’enfant se choisit à deux, par une déclaration à remettre en mairie. | naissance
+C | Parlez argent une demi-heure, calmement : congés, achats, aides, garde. | bienetre
+# 30
+B | Un coussin sous le ventre et un autre dans le dos : votre nid pour la nuit. | has2005
+P | Chaleur et humidité : cherchez l’ombre, aérez, et sortez tôt le matin. | bienetre
+A | Des repas moins salés ne font pas disparaître les gonflements, mais bien boire reste utile. | alimentation
+O | Rangez vos ordonnances et résultats du troisième trimestre dans la pochette de maternité. | examens
+R | Demandez comment se passe le premier peau à peau dans votre maternité. | allaitement
+D | Vous attendez un troisième enfant ? Le congé commence huit semaines avant la date prévue. | congemat
+C | Le deuxième parent prévient son employeur au moins un mois avant le début du congé. | congepat
+# 31
+R | Sein ou biberon : renseignez-vous sur les deux. Vous pourrez changer d’avis. | allaitement
+B | Étirez-vous les bras levés le long d’un mur : les côtes respirent un peu mieux. | bienetre
+P | Des démangeaisons intenses aux paumes ou aux pieds demandent une prise de sang rapide. | cholestase
+A | Gardez des féculents à chaque repas : ils tiennent au corps et limitent les fringales. | bienetre
+O | Choisissez la sage-femme qui viendra vous voir à la maison après la naissance. | sortie
+D | Le congé prénatal peut être raccourci de trois semaines au plus, avec l’accord du professionnel qui vous suit. | congemat
+C | Organisez la garde des aînés pour le jour J, avec une solution de nuit. | accouchement
+# 32
+P | Selon la saison, une protection contre le virus de la bronchiolite peut être proposée. Demandez laquelle vous concerne. | vaccinsspf
+O | Réservez la consultation d’anesthésie du dernier trimestre. Elle est utile même sans projet de péridurale. | examens
+B | Écrivez ce qui vous inquiète, puis barrez ce que vous ne pouvez pas contrôler. | psy
+A | Un dîner léger et tôt soulage les remontées acides de la nuit. | bienetre
+R | Installez le coin change à la bonne hauteur, avec tout à portée d’une main. | premiersjours
+D | Reconnaissance, choix du nom : ces démarches sont plus simples avant la naissance qu’après. | reconnaissance
+C | Répétez à deux le trajet vers la maternité, à une heure de circulation. | accouchement
+# 33
+R | Commencez la valise : une tenue par jour pour bébé, une brassière chaude, un bonnet. | guide
+B | Le ventre durcit par moments ? Reposez-vous et observez. Si cela se répète, appelez. | has2005
+P | Consigne simple : sang, liquide, fièvre ou bébé qui bouge moins, on appelle. | has2005
+A | Dattes, figues, pruneaux : des alliés du transit, en petite portion. | bienetre
+O | Laissez une copie du projet de naissance dans la valise et une autre dans le dossier. | parentalite
+D | Mode de garde : contactez la mairie ou un relais petite enfance dès maintenant. | parent
+C | Choisissez ensemble un signe pour dire « j’ai besoin d’une pause » pendant l’accouchement. | parentalite
+# 34
+P | Un prélèvement recherche le streptocoque B en fin de grossesse. S’il est présent, un antibiotique est donné pendant le travail. | infections
+B | Asseyez-vous sur un ballon, le dos droit, et bougez doucement le bassin. | parentalite
+O | Chargez les papiers dans la valise : pièce d’identité, carte Vitale, groupe sanguin, dossier. | guide
+A | Préparez cinq repas complets au congélateur. Vous vous remercierez. | bienetre
+R | Entraînez-vous à fermer la turbulette et le porte-bébé avant d’avoir un vrai bébé dans les bras. | premiersjours
+D | Votre congé approche ? Demandez à votre employeur qu’il transmette l’attestation de salaire. | maternite
+C | Le deuxième parent prépare son propre sac : change, encas, chargeur, monnaie. | accouchement
+# 35
+B | Les nuits hachées fatiguent. Annulez une chose cette semaine, sans vous justifier. | bienetre
+P | Mollet rouge, chaud et douloureux d’un seul côté : c’est une urgence. | has2005
+R | Apprenez trois positions d’allaitement en théorie. Bébé choisira en pratique. | allaitement
+A | Une soupe de légumes ou un bouillon de brèdes hydrate et cale sans peser. | bienetre
+O | Imprimez ou enregistrez les numéros utiles : maternité, sage-femme, voisin, taxi. | accouchement
+D | Il est temps de choisir le médecin qui suivra votre bébé. Les places sont parfois rares. | examensenfant
+C | Racontez-vous comment vous imaginez les premières heures à trois. | bienetre
+# 36
+P | Perte des eaux : on part à la maternité, même sans contraction. | accouchement
+B | Massez-vous le bas du dos avec une balle, contre un mur. Très lentement. | parentalite
+R | Révisez avec votre sage-femme les signes d’un vrai début de travail. | accouchement
+A | Gardez un petit-déjeuner complet : l’énergie de la journée commence là. | bienetre
+O | Faites une dernière lessive des draps, serviettes et bodies. Puis asseyez-vous. | premiersjours
+D | L’enfant se déclare en mairie dans les cinq jours qui suivent la naissance. Décidez qui ira. | naissance
+C | Préparez une liste de lecture pour la maternité, avec des morceaux choisis par chacun. | parentalite
+# 37
+P | Bébé n’est plus considéré comme prématuré, mais ses mouvements comptent toujours autant. | prematurite
+B | L’attente commence. Gardez un petit plaisir prévu chaque jour. | bienetre
+R | Placez une protection sur le siège de la voiture et la valise près de la porte. | accouchement
+A | Une alimentation simple et régulière suffit. Aucun aliment ne déclenche l’accouchement de façon prouvée. | alimentation
+O | Prévenez vos proches que vous donnerez des nouvelles vous-même. Le téléphone sonnera moins. | bienetre
+D | Relisez vos droits : le congé postnatal dure au moins dix semaines pour un ou deux enfants. | congemat
+C | Entraînez-vous à respirer ensemble : l’un compte, l’autre souffle. | parentalite
+# 38
+B | Une marche lente à la fraîche, puis les jambes surélevées : un bon duo de fin de journée. | bienetre
+P | Notez l’heure et la couleur du liquide si vous perdez les eaux. Vert ou brun, partez tout de suite. | accouchement
+R | Vérifiez que le lit de bébé est prêt dans votre chambre, idéalement pour ses six premiers mois. | couchage
+A | Gardez une réserve de courses de base pour dix jours. | bienetre
+O | Rechargez vos téléphones le soir et gardez un câble dans la valise. | accouchement
+D | Gardez à portée de main le livret de famille, s’il existe déjà : la mairie le complétera. | naissance
+C | Le deuxième parent peut tenir la porte aux visites et protéger votre repos. | bienetre
+# 39
+P | Chronométrez quelques contractions si elles deviennent régulières, mais appelez au moindre doute. | accouchement
+B | Vous êtes impatiente ou inquiète ? Les deux sont normaux. Parlez-en à votre sage-femme. | psy
+R | Préparez une tenue confortable pour le retour, à la taille d’un cinquième mois. | guide
+A | Buvez régulièrement, même si cela multiplie les pauses aux toilettes. | bienetre
+O | Mettez une réponse automatique sur votre messagerie professionnelle et fermez-la. | congemat
+D | Relevez les horaires de l’état civil de la commune où se trouve la maternité. | naissance
+C | Offrez-vous un dernier tête-à-tête, même sur le canapé. | bienetre
+# 40
+B | Dormez dès que l’occasion se présente. Le reste attendra. | bienetre
+P | Une envie de pousser, un saignement abondant : appelez le 15 sans attendre. | accouchement
+R | Relisez les gestes du premier jour : peau à peau, première tétée, surveillance. | allaitement
+A | Un encas facile à digérer dans le sac du deuxième parent rend service à deux personnes. | accouchement
+O | Demandez à la maternité quand revenir si rien ne se passe avant le terme. | examens
+D | La date prévue passée, le congé prénatal est prolongé jusqu’à l’accouchement, sans réduire la suite. | maternite
+C | Éteignez les notifications ce soir. Vous n’avez rien à annoncer. | bienetre
+# 41
+P | Au terme, des contrôles rapprochés vérifient que bébé va bien. Allez-y même si tout semble calme. | declenchement
+B | Le corps n’est pas en retard : la date prévue est une estimation. | terme
+R | Demandez comment se déroule un déclenchement, pour ne pas le découvrir le jour même. | declenchement
+A | Mangez ce qui vous fait envie parmi les aliments sûrs. Le plaisir compte aussi. | bienetre
+O | Gardez vos journées légères et proches de la maison. | accouchement
+D | Vérifiez que le deuxième parent a prévenu son employeur de l’arrivée imminente. | congepat
+C | Riez de quelque chose, n’importe quoi. L’attente à deux est plus courte. | bienetre
+# 42
+P | À ce terme, suivez la surveillance prévue et rappelez l’équipe si une seule consigne vous paraît floue. | declenchement
+B | Fermez les yeux, posez une main sur le ventre, écoutez dix respirations. | parentalite
+R | Souvenez-vous : vous pouvez poser des questions à chaque étape, même en salle de naissance. | accnormal
+A | Avant un déclenchement, demandez à l’équipe ce que vous pouvez boire et manger. | declenchement
+O | Vérifiez une dernière fois la valise, puis laissez-la fermée. | guide
+D | Après la naissance, l’app vous demandera si vous voulez ouvrir l’espace parentalité. Rien ne presse. | naissance
+C | Dites-vous ce que vous espérez pour demain. Puis reposez-vous, tous les deux. | bienetre

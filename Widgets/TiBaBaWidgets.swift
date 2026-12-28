@@ -63,7 +63,7 @@ private struct SizeView: View {
         if let s = entry.status {
             let g = Growth.at(week: s.weeks)
             VStack(alignment: .leading, spacing: 2) {
-                if let c = g.comparison { Image(c.art).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: .infinity); Text(c.name.prefix(1).uppercased() + c.name.dropFirst()).font(.system(.headline, design: .serif)).foregroundStyle(Tint.ink).lineLimit(2).minimumScaleFactor(0.8); Text([g.lengthText, "en moyenne"].compactMap { $0 }.joined(separator: " ")).font(.caption2).foregroundStyle(Tint.inkSoft) }
+                if let c = SizeGuide.pick(entry.snapshot?.sizes ?? SizeKind.allCases, week: s.weeks) { Image(c.art).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: .infinity); Text(c.name.prefix(1).uppercased() + c.name.dropFirst()).font(.system(.headline, design: .serif)).foregroundStyle(Tint.ink).lineLimit(2).minimumScaleFactor(0.8); Text([g.lengthText, "en moyenne"].compactMap { $0 }.joined(separator: " ")).font(.caption2).foregroundStyle(Tint.inkSoft) }
                 else { Text("Encore invisible").font(.system(.headline, design: .serif)).foregroundStyle(Tint.ink) }
             }.widgetURL(URL(string: "tibaba://bebe")).containerBackground(Tint.sand, for: .widget)
         } else { Missing() }

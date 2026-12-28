@@ -1,0 +1,352 @@
+[
+{
+"organ": "cerveau",
+"from": 1,
+"title": "Avant le cerveau",
+"text": "Aucun organe n’existe encore. Le tube nerveux, d’où viendra le cerveau, se formera vers 5 à 6 SA.",
+"ref": "embryotube"
+},
+{
+"organ": "cerveau",
+"from": 5,
+"title": "Le tube nerveux se ferme",
+"text": "Une plaque de cellules se replie en tube. Il est fermé à la fin de la quatrième semaine de développement, soit vers 6 SA. Son extrémité haute deviendra le cerveau.",
+"ref": "embryotube"
+},
+{
+"organ": "cerveau",
+"from": 8,
+"title": "Des renflements",
+"text": "L’avant du tube nerveux s’est élargi en plusieurs vésicules. La tête occupe presque la moitié du corps.",
+"ref": "embryo68"
+},
+{
+"organ": "cerveau",
+"from": 14,
+"title": "Une surface encore lisse",
+"text": "Les deux hémisphères grandissent vite, mais leur surface reste presque lisse.",
+"ref": "plis"
+},
+{
+"organ": "cerveau",
+"from": 20,
+"title": "Les premiers plis",
+"text": "Les grands sillons du cerveau apparaissent progressivement, surtout entre 20 et 30 SA.",
+"ref": "plis"
+},
+{
+"organ": "cerveau",
+"from": 30,
+"title": "Des plis plus nombreux",
+"text": "De nouveaux plis se dessinent entre 30 et 36 SA. Ils permettent à une grande surface de tenir dans un petit volume.",
+"ref": "plis"
+},
+{
+"organ": "cerveau",
+"from": 38,
+"title": "Un chantier qui continue",
+"text": "Le cerveau se plisse encore autour de la naissance et continue de se développer pendant des années.",
+"ref": "plis"
+},
+{
+"organ": "coeur",
+"from": 1,
+"title": "Avant le cœur",
+"text": "Aucun cœur n’est encore formé.",
+"ref": "msd"
+},
+{
+"organ": "coeur",
+"from": 5,
+"title": "Un simple tube",
+"text": "Le cœur commence sous la forme d’un tube. Il se met à battre et à faire circuler le sang vers 5 SA.",
+"ref": "msd"
+},
+{
+"organ": "coeur",
+"from": 7,
+"title": "Il se cloisonne",
+"text": "Le tube se replie et se divise peu à peu en quatre cavités.",
+"ref": "embryo68"
+},
+{
+"organ": "coeur",
+"from": 10,
+"title": "Quatre cavités",
+"text": "La structure du cœur est en place. Il va surtout grandir et se renforcer.",
+"ref": "msd"
+},
+{
+"organ": "coeur",
+"from": 20,
+"title": "Bien visible à l’échographie",
+"text": "À l’échographie du deuxième trimestre, le professionnel examine notamment les cavités et les gros vaisseaux.",
+"ref": "msd"
+},
+{
+"organ": "coeur",
+"from": 37,
+"title": "Prêt à changer de circuit",
+"text": "Avant la naissance, le sang contourne en grande partie les poumons. Ce circuit change avec les premières respirations.",
+"ref": "embryopoumon"
+},
+{
+"organ": "poumons",
+"from": 1,
+"title": "Avant les poumons",
+"text": "Les poumons n’ont pas commencé à se former.",
+"ref": "embryopoumon"
+},
+{
+"organ": "poumons",
+"from": 6,
+"title": "Deux bourgeons",
+"text": "Deux petits bourgeons apparaissent, puis se ramifient comme un arbre.",
+"ref": "embryopoumon"
+},
+{
+"organ": "poumons",
+"from": 16,
+"title": "L’arbre des bronches",
+"text": "Les conduits se sont ramifiés. Les zones où passera l’oxygène commencent à se préparer.",
+"ref": "embryopoumon"
+},
+{
+"organ": "poumons",
+"from": 24,
+"title": "Le surfactant apparaît",
+"text": "Les cellules commencent à produire du surfactant, une substance qui empêche les alvéoles de se refermer.",
+"ref": "embryopoumon"
+},
+{
+"organ": "poumons",
+"from": 32,
+"title": "Ils mûrissent",
+"text": "La quantité de surfactant augmente nettement. Cette maturation varie d’un bébé à l’autre.",
+"ref": "embryopoumon"
+},
+{
+"organ": "poumons",
+"from": 37,
+"title": "Presque prêts",
+"text": "Les alvéoles continueront de se multiplier après la naissance.",
+"ref": "embryopoumon"
+},
+{
+"organ": "digestif",
+"from": 1,
+"title": "Avant le tube digestif",
+"text": "Le tube digestif n’est pas encore formé.",
+"ref": "msd"
+},
+{
+"organ": "digestif",
+"from": 6,
+"title": "Un tube primitif",
+"text": "Un tube simple relie le haut et le bas du corps. Une partie de l’intestin se développe d’abord dans le cordon.",
+"ref": "intestin"
+},
+{
+"organ": "digestif",
+"from": 11,
+"title": "L’intestin rentre dans le ventre",
+"text": "L’intestin quitte le cordon et rejoint l’abdomen, en général entre 10 et 12 SA.",
+"ref": "intestin"
+},
+{
+"organ": "digestif",
+"from": 16,
+"title": "Il s’entraîne",
+"text": "Le fœtus avale du liquide amniotique. Le foie et l’estomac sont en place.",
+"ref": "msd"
+},
+{
+"organ": "digestif",
+"from": 28,
+"title": "Le méconium s’accumule",
+"text": "Une matière sombre, le méconium, s’accumule dans l’intestin. Elle sera évacuée le plus souvent dans les 48 heures après la naissance.",
+"ref": "selles"
+},
+{
+"organ": "reins",
+"from": 1,
+"title": "Avant les reins",
+"text": "Les reins définitifs ne sont pas encore apparus.",
+"ref": "embryorein"
+},
+{
+"organ": "reins",
+"from": 7,
+"title": "Ils se construisent",
+"text": "Les reins définitifs commencent à se former en bas du bassin, puis remontent.",
+"ref": "embryorein"
+},
+{
+"organ": "reins",
+"from": 11,
+"title": "Premières urines",
+"text": "Le fœtus commence à produire de l’urine. Elle rejoint le liquide amniotique.",
+"ref": "embryorein"
+},
+{
+"organ": "reins",
+"from": 20,
+"title": "Ils alimentent le liquide",
+"text": "L’urine du bébé forme une grande partie du liquide amniotique, utile au développement des poumons.",
+"ref": "embryorein"
+},
+{
+"organ": "reins",
+"from": 34,
+"title": "Ils fonctionnent, le placenta aussi",
+"text": "Les reins produisent de l’urine, mais c’est encore le placenta qui épure l’essentiel du sang.",
+"ref": "embryorein"
+},
+{
+"organ": "squelette",
+"from": 1,
+"title": "Avant le squelette",
+"text": "Aucun os n’est présent.",
+"ref": "msd"
+},
+{
+"organ": "squelette",
+"from": 8,
+"title": "Un modèle souple",
+"text": "Le futur squelette est d’abord fait de tissus souples et de cartilage. Les bras et les jambes s’allongent, les doigts se séparent.",
+"ref": "embryo68"
+},
+{
+"organ": "squelette",
+"from": 13,
+"title": "L’os remplace le cartilage",
+"text": "Le remplacement du cartilage par de l’os est en cours. Il commence au milieu des os longs.",
+"ref": "msd"
+},
+{
+"organ": "squelette",
+"from": 24,
+"title": "Des os qui s’allongent",
+"text": "Le fémur, l’os de la cuisse, fait partie des mesures habituelles de l’échographie.",
+"ref": "msd"
+},
+{
+"organ": "squelette",
+"from": 36,
+"title": "Un crâne encore mobile",
+"text": "Les os du crâne ne sont pas soudés. Ils peuvent se rapprocher pendant la naissance.",
+"ref": "msd"
+},
+{
+"organ": "muscles",
+"from": 1,
+"title": "Avant les muscles",
+"text": "Aucun muscle n’est formé.",
+"ref": "msd"
+},
+{
+"organ": "muscles",
+"from": 8,
+"title": "Les premières fibres",
+"text": "Les muscles se mettent en place dans le tronc et les membres. Les premiers mouvements sont trop légers pour être sentis.",
+"ref": "embryo68"
+},
+{
+"organ": "muscles",
+"from": 16,
+"title": "Des gestes plus amples",
+"text": "Les bras et les jambes bougent. Beaucoup de femmes sentent les premiers mouvements entre 16 et 20 SA, parfois plus tard.",
+"ref": "msd"
+},
+{
+"organ": "muscles",
+"from": 28,
+"title": "Des coups plus francs",
+"text": "Les muscles se renforcent. Les mouvements se sentent bien ; chaque bébé a son rythme.",
+"ref": "msd"
+},
+{
+"organ": "muscles",
+"from": 36,
+"title": "Moins de place",
+"text": "Les mouvements changent d’allure, mais ils ne doivent pas diminuer nettement. Une baisse se signale le jour même.",
+"ref": "has2005"
+},
+{
+"organ": "nerveux",
+"from": 1,
+"title": "Avant les nerfs",
+"text": "Le système nerveux n’est pas encore apparu.",
+"ref": "embryotube"
+},
+{
+"organ": "nerveux",
+"from": 5,
+"title": "La future moelle épinière",
+"text": "Le tube nerveux donnera le cerveau en haut et la moelle épinière tout le long du dos.",
+"ref": "embryotube"
+},
+{
+"organ": "nerveux",
+"from": 9,
+"title": "Les nerfs gagnent les membres",
+"text": "Les nerfs s’étendent vers les bras et les jambes.",
+"ref": "embryo68"
+},
+{
+"organ": "nerveux",
+"from": 20,
+"title": "Des connexions en grand nombre",
+"text": "Les connexions entre les nerfs, la moelle épinière et le cerveau se multiplient.",
+"ref": "msd"
+},
+{
+"organ": "nerveux",
+"from": 32,
+"title": "Des rythmes",
+"text": "Des périodes calmes et des périodes agitées alternent de façon plus nette.",
+"ref": "msd"
+},
+{
+"organ": "sens",
+"from": 1,
+"title": "Avant les sens",
+"text": "Aucun organe des sens n’est encore formé.",
+"ref": "embryo68"
+},
+{
+"organ": "sens",
+"from": 7,
+"title": "Les yeux et les oreilles s’ébauchent",
+"text": "Les yeux, le nez et les oreilles commencent à se dessiner.",
+"ref": "embryo68"
+},
+{
+"organ": "sens",
+"from": 10,
+"title": "Des paupières fermées",
+"text": "Les paupières se rejoignent et resteront fermées pendant plusieurs mois.",
+"ref": "embryo68"
+},
+{
+"organ": "sens",
+"from": 24,
+"title": "L’ouïe s’éveille",
+"text": "Le fœtus commence à réagir aux sons, surtout graves. Les études situent ce début entre 23 et 28 SA environ.",
+"ref": "audition"
+},
+{
+"organ": "sens",
+"from": 28,
+"title": "Les yeux peuvent s’ouvrir",
+"text": "Les paupières se rouvrent vers 26 à 29 SA. La lumière qui lui parvient est très faible.",
+"ref": "embryo68"
+},
+{
+"organ": "sens",
+"from": 32,
+"title": "Il entend mieux",
+"text": "Les réactions aux sons deviennent plus régulières. Votre voix fait partie de son univers.",
+"ref": "audition"
+}
+]

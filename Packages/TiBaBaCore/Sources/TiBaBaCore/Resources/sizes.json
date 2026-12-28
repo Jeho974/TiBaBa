@@ -1,0 +1,506 @@
+[
+{
+"kind": "animal",
+"from": 5,
+"to": 5,
+"name": "une petite fourmi",
+"art": "animal-fourmi",
+"length": "quelques millimètres"
+},
+{
+"kind": "animal",
+"from": 6,
+"to": 7,
+"name": "une coccinelle",
+"art": "animal-coccinelle",
+"length": "5 à 8 mm"
+},
+{
+"kind": "animal",
+"from": 8,
+"to": 9,
+"name": "une abeille",
+"art": "animal-abeille",
+"length": "1 à 2 cm"
+},
+{
+"kind": "animal",
+"from": 10,
+"to": 12,
+"name": "une petite rainette",
+"art": "animal-rainette",
+"length": "3 à 5 cm"
+},
+{
+"kind": "animal",
+"from": 13,
+"to": 15,
+"name": "une souris, sans la queue",
+"art": "animal-souris",
+"length": "7 à 10 cm"
+},
+{
+"kind": "animal",
+"from": 16,
+"to": 17,
+"name": "un gecko vert de Manapany",
+"art": "animal-gecko",
+"length": "10 à 13 cm avec la queue"
+},
+{
+"kind": "animal",
+"from": 18,
+"to": 19,
+"name": "un moineau",
+"art": "animal-moineau",
+"length": "14 à 16 cm"
+},
+{
+"kind": "animal",
+"from": 20,
+"to": 21,
+"name": "un hérisson",
+"art": "animal-herisson",
+"length": "20 à 25 cm"
+},
+{
+"kind": "animal",
+"from": 22,
+"to": 24,
+"name": "un écureuil roux, sans la queue",
+"art": "animal-ecureuil",
+"length": "20 à 30 cm"
+},
+{
+"kind": "animal",
+"from": 25,
+"to": 29,
+"name": "un tangue",
+"art": "animal-tangue",
+"length": "26 à 39 cm"
+},
+{
+"kind": "animal",
+"from": 30,
+"to": 35,
+"name": "un lapin de garenne",
+"art": "animal-lapin",
+"length": "36 à 58 cm"
+},
+{
+"kind": "animal",
+"from": 36,
+"to": 42,
+"name": "un chat, sans la queue",
+"art": "animal-chat",
+"length": "46 à 51 cm"
+},
+{
+"kind": "legume",
+"from": 5,
+"to": 6,
+"name": "un grain de lentille",
+"art": "fruit-lentille",
+"length": "quelques millimètres"
+},
+{
+"kind": "legume",
+"from": 7,
+"to": 8,
+"name": "un petit pois",
+"art": "legume-pois",
+"length": "environ 1 cm"
+},
+{
+"kind": "legume",
+"from": 9,
+"to": 10,
+"name": "un haricot rouge",
+"art": "legume-haricot",
+"length": "1,5 à 2 cm"
+},
+{
+"kind": "legume",
+"from": 11,
+"to": 12,
+"name": "un radis",
+"art": "legume-radis",
+"length": "3 à 5 cm"
+},
+{
+"kind": "legume",
+"from": 13,
+"to": 15,
+"name": "un petit concombre",
+"art": "legume-cornichon",
+"length": "7 à 10 cm"
+},
+{
+"kind": "legume",
+"from": 16,
+"to": 19,
+"name": "un poivron",
+"art": "fruit-poivron",
+"length": "10 à 15 cm"
+},
+{
+"kind": "legume",
+"from": 20,
+"to": 21,
+"name": "une carotte",
+"art": "fruit-carotte",
+"length": "15 à 25 cm"
+},
+{
+"kind": "legume",
+"from": 22,
+"to": 24,
+"name": "un épi de maïs",
+"art": "fruit-mais",
+"length": "20 à 30 cm"
+},
+{
+"kind": "legume",
+"from": 25,
+"to": 28,
+"name": "une aubergine",
+"art": "fruit-aubergine",
+"length": "25 à 35 cm"
+},
+{
+"kind": "legume",
+"from": 29,
+"to": 32,
+"name": "une courge butternut",
+"art": "fruit-butternut",
+"length": "25 à 40 cm"
+},
+{
+"kind": "legume",
+"from": 33,
+"to": 36,
+"name": "un poireau",
+"art": "legume-poireau",
+"length": "40 à 60 cm"
+},
+{
+"kind": "legume",
+"from": 37,
+"to": 42,
+"name": "un grand céleri en branches",
+"art": "legume-celeri",
+"length": "40 à 60 cm"
+},
+{
+"kind": "fruit",
+"from": 4,
+"to": 4,
+"name": "une graine de pavot",
+"art": "fruit-graine",
+"length": "1 à 2 mm"
+},
+{
+"kind": "fruit",
+"from": 5,
+"to": 5,
+"name": "une graine de sésame",
+"art": "fruit-graine",
+"length": "1 à 2 mm"
+},
+{
+"kind": "fruit",
+"from": 6,
+"to": 6,
+"name": "une lentille",
+"art": "fruit-lentille",
+"length": "5 mm"
+},
+{
+"kind": "fruit",
+"from": 7,
+"to": 7,
+"name": "une myrtille",
+"art": "fruit-myrtille",
+"length": "1 cm"
+},
+{
+"kind": "fruit",
+"from": 8,
+"to": 8,
+"name": "une framboise",
+"art": "fruit-framboise",
+"length": "1,5 cm"
+},
+{
+"kind": "fruit",
+"from": 9,
+"to": 9,
+"name": "une cerise",
+"art": "fruit-cerise",
+"length": "2 cm"
+},
+{
+"kind": "fruit",
+"from": 10,
+"to": 10,
+"name": "une fraise",
+"art": "fruit-fraise",
+"length": "3 cm"
+},
+{
+"kind": "fruit",
+"from": 11,
+"to": 11,
+"name": "une figue",
+"art": "fruit-figue",
+"length": "4 à 5 cm"
+},
+{
+"kind": "fruit",
+"from": 12,
+"to": 12,
+"name": "un citron vert",
+"art": "fruit-citronvert",
+"length": "5 cm"
+},
+{
+"kind": "fruit",
+"from": 13,
+"to": 13,
+"name": "un abricot",
+"art": "fruit-abricot",
+"length": "5 cm"
+},
+{
+"kind": "fruit",
+"from": 14,
+"to": 14,
+"name": "un citron",
+"art": "fruit-citron",
+"length": "7 à 9 cm"
+},
+{
+"kind": "fruit",
+"from": 15,
+"to": 15,
+"name": "une pomme",
+"art": "fruit-pomme",
+"length": "7 à 9 cm"
+},
+{
+"kind": "fruit",
+"from": 16,
+"to": 16,
+"name": "un avocat",
+"art": "fruit-avocat",
+"length": "10 à 12 cm"
+},
+{
+"kind": "fruit",
+"from": 17,
+"to": 17,
+"name": "une poire",
+"art": "fruit-poire",
+"length": "10 à 13 cm"
+},
+{
+"kind": "fruit",
+"from": 18,
+"to": 18,
+"name": "un poivron",
+"art": "fruit-poivron",
+"length": "10 à 15 cm"
+},
+{
+"kind": "fruit",
+"from": 19,
+"to": 19,
+"name": "une mangue",
+"art": "fruit-mangue",
+"length": "12 à 16 cm"
+},
+{
+"kind": "fruit",
+"from": 20,
+"to": 20,
+"name": "une banane",
+"art": "fruit-banane",
+"length": "15 à 20 cm"
+},
+{
+"kind": "fruit",
+"from": 21,
+"to": 21,
+"name": "une carotte",
+"art": "fruit-carotte",
+"length": "15 à 25 cm"
+},
+{
+"kind": "fruit",
+"from": 22,
+"to": 22,
+"name": "un épi de maïs",
+"art": "fruit-mais",
+"length": "20 à 30 cm"
+},
+{
+"kind": "fruit",
+"from": 23,
+"to": 23,
+"name": "une papaye",
+"art": "fruit-papaye",
+"length": "20 à 40 cm"
+},
+{
+"kind": "fruit",
+"from": 24,
+"to": 24,
+"name": "un épi de maïs",
+"art": "fruit-mais",
+"length": "20 à 30 cm"
+},
+{
+"kind": "fruit",
+"from": 25,
+"to": 25,
+"name": "un chou-fleur",
+"art": "fruit-choufleur",
+"length": "20 cm"
+},
+{
+"kind": "fruit",
+"from": 26,
+"to": 26,
+"name": "une laitue",
+"art": "fruit-laitue",
+"length": "20 à 30 cm"
+},
+{
+"kind": "fruit",
+"from": 27,
+"to": 27,
+"name": "un chou-fleur",
+"art": "fruit-choufleur",
+"length": "20 cm"
+},
+{
+"kind": "fruit",
+"from": 28,
+"to": 28,
+"name": "une aubergine",
+"art": "fruit-aubergine",
+"length": "25 à 35 cm"
+},
+{
+"kind": "fruit",
+"from": 29,
+"to": 29,
+"name": "une courge butternut",
+"art": "fruit-butternut",
+"length": "25 à 40 cm"
+},
+{
+"kind": "fruit",
+"from": 30,
+"to": 30,
+"name": "un chou",
+"art": "fruit-chou",
+"length": "20 à 25 cm"
+},
+{
+"kind": "fruit",
+"from": 31,
+"to": 31,
+"name": "une noix de coco",
+"art": "fruit-coco",
+"length": "20 à 30 cm"
+},
+{
+"kind": "fruit",
+"from": 32,
+"to": 32,
+"name": "une courge butternut",
+"art": "fruit-butternut",
+"length": "25 à 40 cm"
+},
+{
+"kind": "fruit",
+"from": 33,
+"to": 33,
+"name": "un ananas",
+"art": "fruit-ananas",
+"length": "25 à 35 cm, feuilles comprises"
+},
+{
+"kind": "fruit",
+"from": 34,
+"to": 34,
+"name": "un melon",
+"art": "fruit-melon",
+"length": "15 à 25 cm"
+},
+{
+"kind": "fruit",
+"from": 35,
+"to": 35,
+"name": "un ananas",
+"art": "fruit-ananas",
+"length": "25 à 35 cm, feuilles comprises"
+},
+{
+"kind": "fruit",
+"from": 36,
+"to": 36,
+"name": "une papaye",
+"art": "fruit-papaye",
+"length": "20 à 40 cm"
+},
+{
+"kind": "fruit",
+"from": 37,
+"to": 37,
+"name": "une laitue romaine",
+"art": "fruit-laitue",
+"length": "20 à 30 cm"
+},
+{
+"kind": "fruit",
+"from": 38,
+"to": 38,
+"name": "un petit potiron",
+"art": "fruit-potiron",
+"length": "30 à 40 cm"
+},
+{
+"kind": "fruit",
+"from": 39,
+"to": 39,
+"name": "une pastèque",
+"art": "fruit-pasteque",
+"length": "30 à 45 cm"
+},
+{
+"kind": "fruit",
+"from": 40,
+"to": 40,
+"name": "un potiron",
+"art": "fruit-potiron",
+"length": "30 à 40 cm"
+},
+{
+"kind": "fruit",
+"from": 41,
+"to": 41,
+"name": "une pastèque",
+"art": "fruit-pasteque",
+"length": "30 à 45 cm"
+},
+{
+"kind": "fruit",
+"from": 42,
+"to": 42,
+"name": "une belle pastèque",
+"art": "fruit-pasteque",
+"length": "30 à 45 cm"
+}
+]

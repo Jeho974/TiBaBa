@@ -6,15 +6,26 @@ public struct WidgetSnapshot: Codable, Equatable, Sendable {
     public var nextAppointmentTitle: String?
     public var nextAppointmentDate: Date?
     public var hideDetails: Bool
-    public init(pregnancy: Pregnancy, nextAppointmentTitle: String? = nil, nextAppointmentDate: Date? = nil, hideDetails: Bool = false) {
-        self.pregnancy = pregnancy; self.nextAppointmentTitle = nextAppointmentTitle; self.nextAppointmentDate = nextAppointmentDate; self.hideDetails = hideDetails
+    /// Après la naissance. Absent pendant la grossesse et dans les fichiers écrits avant la version 2.
+    public var baby: BabyGlance?
+    /// Familles de comparaison choisies pour le widget de taille.
+    public var sizes: [SizeKind]?
+    public init(pregnancy: Pregnancy, nextAppointmentTitle: String? = nil, nextAppointmentDate: Date? = nil, hideDetails: Bool = false, baby: BabyGlance? = nil, sizes: [SizeKind]? = nil) {
+        self.pregnancy = pregnancy; self.nextAppointmentTitle = nextAppointmentTitle; self.nextAppointmentDate = nextAppointmentDate; self.hideDetails = hideDetails; self.baby = baby; self.sizes = sizes
     }
 }
+/// Derniers soins montrés par le widget « Bébé ». Le prénom n’y figure jamais, et `showCare` demande un accord explicite.
+public struct BabyGlance: Codable, Equatable, Sendable {
+    public var birth: Day, showCare: Bool
+    public var lastFeed: Date?, nextSide: BreastSide?, lastDiaper: Date?, asleepSince: Date?
+    public init(birth: Day, showCare: Bool, lastFeed: Date? = nil, nextSide: BreastSide? = nil, lastDiaper: Date? = nil, asleepSince: Date? = nil) { self.birth = birth; self.showCare = showCare; self.lastFeed = showCare ? lastFeed : nil; self.nextSide = showCare ? nextSide : nil; self.lastDiaper = showCare ? lastDiaper : nil; self.asleepSince = showCare ? asleepSince : nil }
+}
+
 
 /// Fichier d’export et de sauvegarde. `schema` permet de relire les anciennes versions.
 /// Tout champ ajouté après la version 1 est facultatif, pour que les anciens fichiers restent lisibles.
 public struct Backup: Codable, Equatable, Sendable {
-    public static let currentSchema = 2
+    public static let currentSchema = 3
     public var schema = Backup.currentSchema
     public var exportedAt: Date
     public var pregnancy: Pregnancy?
@@ -34,6 +45,8 @@ public struct Backup: Codable, Equatable, Sendable {
     public var loosePhotos: [Photo]?
     public var scans: [Scan]?
     public var saved: [Saved]?
+    // Version 3 : après la naissance.
+    public var parenthood: Parenthood?
 
     public struct Family: Codable, Equatable, Sendable {
         public var babySex: String, childrenAlready: Int, inReunion: Bool, maternityPhone: String, previousDatings: [Pregnancy]
@@ -42,6 +55,8 @@ public struct Backup: Codable, Equatable, Sendable {
     /// Réglages de l’app. Calendrier et Santé dépendent d’autorisations propres à chaque iPhone et n’en font pas partie.
     public struct Settings: Codable, Equatable, Sendable {
         public var appearance: String, weekly: Bool, discreet: Bool, reminders: Bool, lock: Bool
+        /// Personnalisation du bébé 3D et comparaisons de taille : version 3.
+        public var extras: [String: String]?
         public init(appearance: String, weekly: Bool, discreet: Bool, reminders: Bool, lock: Bool) { self.appearance = appearance; self.weekly = weekly; self.discreet = discreet; self.reminders = reminders; self.lock = lock }
     }
     public struct Photo: Codable, Equatable, Sendable { public var kind: String, date: Date, caption: String, data: Data; public init(kind: String, date: Date, caption: String, data: Data) { self.kind = kind; self.date = date; self.caption = caption; self.data = data } }
@@ -89,7 +104,9 @@ public struct Backup: Codable, Equatable, Sendable {
     /// Les fichiers de la première version ne contiennent ni photos, ni documents, ni réglages.
     public var isPartial: Bool { schema < 2 }
     public var contents: String {
-        [Format.plural(appointments.count, "rendez-vous", "rendez-vous"), Format.plural(journal.count, "page de journal", "pages de journal"), Format.plural(photoCount, "photo"), Format.plural(fileCount, "document")].joined(separator: ", ")
+        var parts = [Format.plural(appointments.count, "rendez-vous", "rendez-vous"), Format.plural(journal.count, "page de journal", "pages de journal"), Format.plural(photoCount, "photo"), Format.plural(fileCount, "document")]
+        if let p = parenthood, !p.children.isEmpty { parts += [Format.plural(p.children.count, "enfant"), Format.plural(p.careCount, "soin noté", "soins notés")] }
+        return parts.joined(separator: ", ")
     }
 
     /// Contrôle le contenu avant toute modification de la base. Bornes de vraisemblance, sans jugement médical.
@@ -111,6 +128,7 @@ public struct Backup: Codable, Equatable, Sendable {
         try check(contractions.allSatisfy { $0.end >= $0.start && era.contains($0.start) }, "contractions")
         try check(nameRatings.map { $0.count == favoriteNames.count && $0.allSatisfy { (1...3).contains($0) } } ?? true, "prénoms")
         try check((scans ?? []).allSatisfy { era.contains($0.date) && within($0.grams, 1...8000) && within($0.headMm, 1...500) && within($0.abdomenMm, 1...600) && within($0.femurMm, 1...150) }, "échographies")
+        try parenthood?.validate()
     }
 
     /// Journal au format CSV (séparateur « ; », décimales à virgule) lisible par Numbers et Excel en français.

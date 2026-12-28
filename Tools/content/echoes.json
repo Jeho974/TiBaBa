@@ -1,0 +1,490 @@
+[
+ {
+  "id": "sac-5",
+  "week": 5,
+  "kind": "2D",
+  "title": "Le sac gestationnel",
+  "text": "Tout au début, on ne voit qu’une petite poche sombre entourée d’un anneau plus clair. La vésicule, ronde, apparaît souvent avant l’embryon.",
+  "limits": "À ce terme, ne pas encore voir l’embryon peut être simplement une question de jours. Seul le professionnel peut l’expliquer.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.5,
+    "y": 0.52,
+    "label": "Sac gestationnel"
+   },
+   {
+    "x": 0.455,
+    "y": 0.545,
+    "label": "Vésicule vitelline"
+   }
+  ]
+ },
+ {
+  "id": "embryon-7",
+  "week": 7,
+  "kind": "2D",
+  "title": "L’embryon dans sa poche",
+  "text": "L’embryon ressemble à un petit grain clair près de la vésicule. L’activité du cœur peut souvent être vue à l’écran, même si rien ne s’entend.",
+  "limits": "Cette image est très agrandie : l’embryon mesure environ un centimètre.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.55,
+    "y": 0.55,
+    "label": "Embryon"
+   },
+   {
+    "x": 0.325,
+    "y": 0.61,
+    "label": "Vésicule vitelline"
+   },
+   {
+    "x": 0.62,
+    "y": 0.36,
+    "label": "Liquide"
+   }
+  ]
+ },
+ {
+  "id": "embryon-9",
+  "week": 9,
+  "kind": "2D",
+  "title": "La tête se distingue du corps",
+  "text": "On reconnaît une grosse tête, un corps court et les ébauches des bras et des jambes. De petits mouvements sont parfois visibles.",
+  "limits": "L’image reste schématique : à ce stade, les détails sont très petits.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.36,
+    "y": 0.45,
+    "label": "Tête"
+   },
+   {
+    "x": 0.58,
+    "y": 0.55,
+    "label": "Corps"
+   },
+   {
+    "x": 0.76,
+    "y": 0.4,
+    "label": "Liquide"
+   }
+  ]
+ },
+ {
+  "id": "profil-12",
+  "week": 12,
+  "kind": "2D",
+  "title": "Bébé de profil",
+  "text": "La coupe de profil montre la tête, le ventre et le dos. C’est sur cette vue que se mesure la longueur de la tête aux fesses, qui sert à dater la grossesse.",
+  "limits": "Le professionnel vérifie que la position de bébé convient avant de mesurer.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.34,
+    "y": 0.48,
+    "label": "Tête"
+   },
+   {
+    "x": 0.44,
+    "y": 0.33,
+    "label": "Profil"
+   },
+   {
+    "x": 0.58,
+    "y": 0.5,
+    "label": "Ventre"
+   },
+   {
+    "x": 0.57,
+    "y": 0.65,
+    "label": "Colonne"
+   }
+  ]
+ },
+ {
+  "id": "tete-12",
+  "week": 12,
+  "kind": "2D",
+  "title": "La tête vue en coupe",
+  "text": "Le crâne forme un ovale clair, partagé par une ligne au milieu. De chaque côté, deux zones claires en ailes de papillon sont des structures normales du cerveau.",
+  "limits": "Beaucoup de structures du cerveau ne sont pas encore formées.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.27,
+    "y": 0.36,
+    "label": "Crâne"
+   },
+   {
+    "x": 0.5,
+    "y": 0.53,
+    "label": "Ligne médiane"
+   },
+   {
+    "x": 0.58,
+    "y": 0.42,
+    "label": "Plexus choroïde"
+   }
+  ]
+ },
+ {
+  "id": "corps-12",
+  "week": 12,
+  "kind": "3D",
+  "title": "Bébé entier en relief",
+  "text": "Au premier trimestre, bébé tient tout entier dans l’image. La tête est encore grande par rapport au corps.",
+  "limits": "Les proportions affichées sont indicatives.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.48,
+    "y": 0.22,
+    "label": "Tête"
+   },
+   {
+    "x": 0.47,
+    "y": 0.68,
+    "label": "Bras"
+   },
+   {
+    "x": 0.6,
+    "y": 0.83,
+    "label": "Jambes"
+   }
+  ]
+ },
+ {
+  "id": "profil-22",
+  "week": 22,
+  "kind": "2D",
+  "title": "Le profil au deuxième trimestre",
+  "text": "Le front, le nez, les lèvres et le menton se dessinent. La colonne apparaît comme une suite de petits points clairs.",
+  "limits": "Un nez ou une bouche mal visible tient souvent à la position. Ce n’est pas à vous de l’interpréter.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.37,
+    "y": 0.285,
+    "label": "Front"
+   },
+   {
+    "x": 0.5,
+    "y": 0.3,
+    "label": "Nez et lèvres"
+   },
+   {
+    "x": 0.245,
+    "y": 0.5,
+    "label": "Crâne"
+   },
+   {
+    "x": 0.65,
+    "y": 0.73,
+    "label": "Colonne"
+   }
+  ]
+ },
+ {
+  "id": "tete-22",
+  "week": 22,
+  "kind": "2D",
+  "title": "Mesurer la tête",
+  "text": "Sur cette coupe, le professionnel mesure la largeur du crâne (BIP) et son tour (PC). Il observe aussi plusieurs repères du cerveau.",
+  "limits": "Une mesure isolée ne permet pas de conclure. Elle se lit avec le terme et les autres mesures.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.5,
+    "y": 0.235,
+    "label": "Largeur : BIP"
+   },
+   {
+    "x": 0.17,
+    "y": 0.53,
+    "label": "Contour : PC"
+   },
+   {
+    "x": 0.6,
+    "y": 0.53,
+    "label": "Ligne médiane"
+   },
+   {
+    "x": 0.7,
+    "y": 0.67,
+    "label": "Ventricule"
+   }
+  ]
+ },
+ {
+  "id": "coeur-22",
+  "week": 22,
+  "kind": "2D",
+  "title": "Les quatre cavités du cœur",
+  "text": "Sur cette coupe du thorax, le cœur montre quatre cavités sombres séparées par de fines parois. Les poumons l’entourent.",
+  "limits": "L’examen du cœur demande plusieurs coupes en mouvement. Une seule image fixe ne suffit jamais.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.43,
+    "y": 0.45,
+    "label": "Cavités"
+   },
+   {
+    "x": 0.475,
+    "y": 0.56,
+    "label": "Cloison"
+   },
+   {
+    "x": 0.68,
+    "y": 0.5,
+    "label": "Poumon"
+   },
+   {
+    "x": 0.5,
+    "y": 0.8,
+    "label": "Colonne"
+   }
+  ]
+ },
+ {
+  "id": "ventre-22",
+  "week": 22,
+  "kind": "2D",
+  "title": "Mesurer le ventre",
+  "text": "La coupe du ventre est presque ronde. Une petite poche sombre correspond à l’estomac, rempli de liquide avalé. Son tour s’appelle PA.",
+  "limits": "Le tour du ventre varie beaucoup selon la position de bébé et la coupe choisie.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.35,
+    "y": 0.55,
+    "label": "Estomac"
+   },
+   {
+    "x": 0.51,
+    "y": 0.41,
+    "label": "Veine ombilicale"
+   },
+   {
+    "x": 0.72,
+    "y": 0.3,
+    "label": "Contour : PA"
+   },
+   {
+    "x": 0.5,
+    "y": 0.8,
+    "label": "Colonne"
+   }
+  ]
+ },
+ {
+  "id": "femur-22",
+  "week": 22,
+  "kind": "2D",
+  "title": "Mesurer le fémur",
+  "text": "L’os de la cuisse apparaît comme un trait très clair. Sa longueur, appelée LF, participe à l’estimation de la croissance.",
+  "limits": "L’os doit être bien horizontal pour être mesuré. La répétition des mesures est normale.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.5,
+    "y": 0.485,
+    "label": "Fémur : LF"
+   },
+   {
+    "x": 0.25,
+    "y": 0.58,
+    "label": "Cuisse"
+   },
+   {
+    "x": 0.45,
+    "y": 0.6,
+    "label": "Ombre de l’os"
+   }
+  ]
+ },
+ {
+  "id": "colonne-22",
+  "week": 22,
+  "kind": "2D",
+  "title": "La colonne vertébrale",
+  "text": "Les vertèbres dessinent deux lignes parallèles de points clairs, comme un collier. La peau du dos les recouvre.",
+  "limits": "Le professionnel regarde la colonne sous plusieurs angles, sur toute sa longueur.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.42,
+    "y": 0.46,
+    "label": "Vertèbres"
+   },
+   {
+    "x": 0.55,
+    "y": 0.355,
+    "label": "Peau du dos"
+   },
+   {
+    "x": 0.33,
+    "y": 0.68,
+    "label": "Côtes"
+   }
+  ]
+ },
+ {
+  "id": "placenta-22",
+  "week": 22,
+  "kind": "2D",
+  "title": "Le placenta et le cordon",
+  "text": "Le placenta forme une bande grise appuyée contre la paroi de l’utérus. Le cordon s’y rattache et flotte dans le liquide, qui paraît noir.",
+  "limits": "Un placenta bas à ce stade remonte le plus souvent avec la croissance de l’utérus. Votre équipe vous dira s’il faut le revoir.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.45,
+    "y": 0.25,
+    "label": "Placenta"
+   },
+   {
+    "x": 0.56,
+    "y": 0.48,
+    "label": "Cordon"
+   },
+   {
+    "x": 0.25,
+    "y": 0.48,
+    "label": "Liquide"
+   }
+  ]
+ },
+ {
+  "id": "visage-22",
+  "week": 22,
+  "kind": "3D",
+  "title": "Le visage en relief",
+  "text": "La machine assemble de nombreuses coupes pour reconstruire la surface. Les couleurs dorées sont ajoutées par l’appareil.",
+  "limits": "Le relief ne montre pas l’intérieur du corps. Une image floue ou incomplète est très fréquente.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.5,
+    "y": 0.24,
+    "label": "Front"
+   },
+   {
+    "x": 0.42,
+    "y": 0.54,
+    "label": "Paupières fermées"
+   },
+   {
+    "x": 0.75,
+    "y": 0.9,
+    "label": "Main"
+   }
+  ]
+ },
+ {
+  "id": "tete-32",
+  "week": 32,
+  "kind": "2D",
+  "title": "La tête au troisième trimestre",
+  "text": "Le crâne est plus grand et plus brillant. Les replis du cerveau sont plus nombreux. Les mêmes mesures sont reprises pour suivre la croissance.",
+  "limits": "L’os laisse moins passer les ultrasons : certaines zones sont naturellement moins nettes.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.14,
+    "y": 0.42,
+    "label": "Crâne"
+   },
+   {
+    "x": 0.68,
+    "y": 0.34,
+    "label": "Replis du cerveau"
+   },
+   {
+    "x": 0.6,
+    "y": 0.53,
+    "label": "Ligne médiane"
+   }
+  ]
+ },
+ {
+  "id": "ventre-32",
+  "week": 32,
+  "kind": "2D",
+  "title": "Le ventre au troisième trimestre",
+  "text": "Le tour du ventre renseigne sur la croissance récente. L’estomac et la veine ombilicale servent de repères pour choisir la bonne coupe.",
+  "limits": "Le poids estimé à partir de cette mesure garde une marge d’erreur importante.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.31,
+    "y": 0.55,
+    "label": "Estomac"
+   },
+   {
+    "x": 0.66,
+    "y": 0.44,
+    "label": "Foie"
+   },
+   {
+    "x": 0.5,
+    "y": 0.86,
+    "label": "Colonne"
+   }
+  ]
+ },
+ {
+  "id": "position-32",
+  "week": 32,
+  "kind": "2D",
+  "title": "Le visage de près",
+  "text": "Au troisième trimestre, bébé remplit l’image et l’on ne voit plus qu’une partie de son corps à la fois. Les joues sont plus rondes.",
+  "limits": "Il est normal de ne pas reconnaître grand-chose. Demandez au professionnel de vous guider.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.4,
+    "y": 0.225,
+    "label": "Front"
+   },
+   {
+    "x": 0.57,
+    "y": 0.25,
+    "label": "Nez et lèvres"
+   },
+   {
+    "x": 0.25,
+    "y": 0.5,
+    "label": "Crâne"
+   }
+  ]
+ },
+ {
+  "id": "visage-32",
+  "week": 32,
+  "kind": "3D",
+  "title": "Le visage au troisième trimestre",
+  "text": "Les joues se sont arrondies et les traits sont plus nets. Bébé garde souvent une main près du visage, ce qui cache une partie de l’image.",
+  "limits": "Cette illustration n’est pas une prévision du visage de votre bébé.",
+  "ref": "examens",
+  "marks": [
+   {
+    "x": 0.39,
+    "y": 0.63,
+    "label": "Joue"
+   },
+   {
+    "x": 0.545,
+    "y": 0.735,
+    "label": "Bouche"
+   },
+   {
+    "x": 0.79,
+    "y": 0.87,
+    "label": "Main"
+   }
+  ]
+ }
+]

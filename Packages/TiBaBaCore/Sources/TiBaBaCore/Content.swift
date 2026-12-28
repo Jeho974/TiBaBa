@@ -20,12 +20,50 @@ public struct BabyName: Codable, Identifiable, Sendable, Equatable, Hashable {
     public var id: String { name }
 }
 public struct Article: Codable, Identifiable, Sendable, Equatable, Hashable {
-    public let id, section, icon, title, summary, body, ref: String
+    public let id, section, icon, title, summary, body: String
+    /// Identifiants de `Reference`, la source principale en premier.
+    public let refs: [String]
+    public let keywords: String
+    /// Périodes concernées : « g8-14 » en semaines d’aménorrhée, « n0-12 » en semaines après la naissance.
+    public let periods: [String]
+    /// Date de contrôle des sources (AAAA-MM-JJ) et état de la relecture médicale.
+    public let checked, validation: String
+    public var ref: String { refs[0] }
     public var paragraphs: [String] { body.components(separatedBy: "¶") }
+    /// Lecture à environ 200 mots par minute.
+    public var minutes: Int { max(1, Int((Double(body.split(whereSeparator: \.isWhitespace).count) / 200).rounded(.up))) }
+    private func fits(_ kind: Character, _ n: Int) -> Bool {
+        periods.contains { p in let r = p.dropFirst().split(separator: "-").compactMap { Int($0) }; return p.first == kind && r.count == 2 && r[0] <= n && n <= r[1] }
+    }
+    public func fits(week: Int) -> Bool { fits("g", week) }
+    public func fits(ageWeeks: Int) -> Bool { fits("n", ageWeeks) }
+    public var periodText: String {
+        periods.map { p in
+            let r = p.dropFirst().split(separator: "-").map(String.init)
+            if p.first == "g" { return p == "g1-42" ? "Toute la grossesse" : "\(r[0]) à \(r[1]) SA" }
+            let a = Int(r[0])!, b = Int(r[1])!; return a == 0 ? (b < 9 ? "Les \(b) premières semaines" : "Jusqu’à \(b * 12 / 52) mois") : b < 9 ? "\(a) à \(b) semaines après la naissance" : "De \(max(1, a * 12 / 52)) à \(b * 12 / 52) mois"
+        }.joined(separator: " · ")
+    }
+    public var theme: StoryTheme {
+        switch section {
+        case "Alimentation", "Allaitement", "Biberons": .food
+        case "Toxoplasmose et infections", "Vaccination", "Symptômes et inconforts", "Prématurité": .prevention
+        case "Sommeil", "Activité physique", "Santé mentale": .wellbeing
+        case "Échographies", "Examens médicaux": .care
+        case "Accouchement", "Péridurale", "Césarienne", "Préparation", "Grossesses multiples": .prepare
+        case "Deuxième parent": .partner
+        case "Congés", "CAF, Assurance maladie et CGSS", "La Réunion": .admin
+        case "Post-partum": .mother
+        case "Santé du nouveau-né": .newborn
+        default: .baby
+        }
+    }
 }
 public struct ChecklistTemplate: Codable, Sendable, Equatable { public let list, group, title: String }
-public struct DailyTip: Codable, Sendable, Equatable { public let from, to, text, ref: String
-    func applies(_ week: Int) -> Bool { (Int(from)!...Int(to)!).contains(week) }
+public struct DailyTip: Codable, Sendable, Equatable {
+    public let week, day: Int, theme, text, ref: String
+    public var themeTitle: String { switch theme { case "prevention": "Prévention"; case "bienetre": "Bien-être"; case "preparation": "Préparation"; case "alimentation": "Alimentation"; case "organisation": "Organisation"; case "couple": "Couple"; default: "Démarches" } }
+    public var storyTheme: StoryTheme { switch theme { case "prevention": .prevention; case "bienetre": .wellbeing; case "alimentation": .food; case "couple": .partner; case "administratif": .admin; default: .prepare } }
 }
 
 public enum ChecklistKind: String, CaseIterable, Codable, Sendable, Identifiable {
@@ -61,10 +99,22 @@ public enum Library {
     public static let tips: [DailyTip] = load("tips")
 
     public static func week(_ n: Int) -> WeekGuide { weeks[min(42, max(1, n)) - 1] }
-    /// Conseil du jour : stable toute la journée, différent le lendemain.
-    public static func tip(for status: Pregnancy.Status) -> DailyTip? {
-        let pool = tips.filter { $0.applies(status.guideWeek) }
-        return pool.isEmpty ? nil : pool[max(0, status.elapsed) % pool.count]
+    /// Conseil du jour : un texte différent pour chacun des 294 jours, indexé sur les jours d’aménorrhée écoulés.
+    /// Les jours 0 à 6 (0 SA) partagent la fiche de la semaine 1 ; après 42 SA + 6 j, la semaine 42 recommence.
+    public static func tip(for s: Pregnancy.Status) -> DailyTip? { tip(week: s.guideWeek, day: s.days + 1) }
+    private static let tipIndex: [Int: DailyTip] = Dictionary(tips.map { ($0.week * 10 + $0.day, $0) }, uniquingKeysWith: { a, _ in a })
+    public static func tip(week: Int, day: Int) -> DailyTip? { tipIndex[week * 10 + day] }
+    public static func article(_ id: String) -> Article? { articleIndex[id] }
+    private static let articleIndex: [String: Article] = Dictionary(articles.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+    public static let articleSections: [String] = articles.reduce(into: []) { if !$0.contains($1.section) { $0.append($1.section) } }
+    /// Articles proches : même rubrique ou mots-clés communs.
+    public static func related(to a: Article, limit: Int = 4) -> [Article] {
+        let mine = Set(Format.searchKey(a.keywords + " " + a.title).split(separator: " ").filter { $0.count > 3 })
+        let scored: [(Article, Int)] = articles.filter { $0.id != a.id }.map { x in
+            let theirs = Set(Format.searchKey(x.keywords + " " + x.title).split(separator: " ").filter { $0.count > 3 })
+            return (x, mine.intersection(theirs).count * 3 + (x.section == a.section ? 2 : 0))
+        }
+        return scored.filter { $0.1 > 0 }.sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.0.id < $1.0.id }.prefix(limit).map(\.0)
     }
 
     /// Mots de liaison ignorés : « œufs au plat » se cherche comme « œufs plat ».
@@ -96,7 +146,13 @@ public enum Library {
         items.enumerated().compactMap { i, x in let (t, e) = f(x); return score(q, title: t, extra: e).map { (x, $0, i) } }.sorted { ($1.1, $0.2) < ($0.1, $1.2) }.map(\.0)
     }
     public static func searchFoods(_ q: String) -> [Food] { rank(foods, q) { ($0.name, $0.aliases + " " + $0.group) } }
-    public static func searchArticles(_ q: String) -> [Article] { rank(articles, q) { ($0.title, $0.summary + " " + $0.section + " " + $0.body) } }
+    /// Le titre et la rubrique passent avant les mots-clés, puis le texte.
+    public static func searchArticles(_ q: String) -> [Article] {
+        let found = rankArticles(q), k = Format.searchKey(q); guard !k.isEmpty else { return found }
+        func bonus(_ a: Article) -> Int { (Format.searchKey(a.title).contains(k) ? 2 : 0) + (Format.searchKey(a.section).contains(k) ? 2 : 0) + (Format.searchKey(a.keywords).contains(k) ? 1 : 0) }
+        return found.enumerated().map { ($1, bonus($1), $0) }.sorted { ($1.1, $0.2) < ($0.1, $1.2) }.map(\.0)
+    }
+    private static func rankArticles(_ q: String) -> [Article] { rank(articles, q) { ($0.title + " " + $0.keywords, $0.summary + " " + $0.section + " " + $0.body) } }
     public static func searchNames(_ q: String) -> [BabyName] {
         let k = Format.searchKey(q)
         return k.isEmpty ? names : names.filter { Format.searchKey($0.name).hasPrefix(k) } + names.filter { let n = Format.searchKey($0.name); return !n.hasPrefix(k) && (n.contains(k) || Format.searchKey($0.meaning).contains(k) || Format.searchKey($0.origin) == k) }

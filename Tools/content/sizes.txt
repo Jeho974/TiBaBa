@@ -1,0 +1,64 @@
+# famille | de | à | nom | illustration | longueur indicative de l’élément
+animal | 5 | 5 | une petite fourmi | animal-fourmi | quelques millimètres
+animal | 6 | 7 | une coccinelle | animal-coccinelle | 5 à 8 mm
+animal | 8 | 9 | une abeille | animal-abeille | 1 à 2 cm
+animal | 10 | 12 | une petite rainette | animal-rainette | 3 à 5 cm
+animal | 13 | 15 | une souris, sans la queue | animal-souris | 7 à 10 cm
+animal | 16 | 17 | un gecko vert de Manapany | animal-gecko | 10 à 13 cm avec la queue
+animal | 18 | 19 | un moineau | animal-moineau | 14 à 16 cm
+animal | 20 | 21 | un hérisson | animal-herisson | 20 à 25 cm
+animal | 22 | 24 | un écureuil roux, sans la queue | animal-ecureuil | 20 à 30 cm
+animal | 25 | 29 | un tangue | animal-tangue | 26 à 39 cm
+animal | 30 | 35 | un lapin de garenne | animal-lapin | 36 à 58 cm
+animal | 36 | 42 | un chat, sans la queue | animal-chat | 46 à 51 cm
+legume | 5 | 6 | un grain de lentille | fruit-lentille | quelques millimètres
+legume | 7 | 8 | un petit pois | legume-pois | environ 1 cm
+legume | 9 | 10 | un haricot rouge | legume-haricot | 1,5 à 2 cm
+legume | 11 | 12 | un radis | legume-radis | 3 à 5 cm
+legume | 13 | 15 | un petit concombre | legume-cornichon | 7 à 10 cm
+legume | 16 | 19 | un poivron | fruit-poivron | 10 à 15 cm
+legume | 20 | 21 | une carotte | fruit-carotte | 15 à 25 cm
+legume | 22 | 24 | un épi de maïs | fruit-mais | 20 à 30 cm
+legume | 25 | 28 | une aubergine | fruit-aubergine | 25 à 35 cm
+legume | 29 | 32 | une courge butternut | fruit-butternut | 25 à 40 cm
+legume | 33 | 36 | un poireau | legume-poireau | 40 à 60 cm
+legume | 37 | 42 | un grand céleri en branches | legume-celeri | 40 à 60 cm
+fruit | 4 | 4 | une graine de pavot | fruit-graine | 1 à 2 mm
+fruit | 5 | 5 | une graine de sésame | fruit-graine | 1 à 2 mm
+fruit | 6 | 6 | une lentille | fruit-lentille | 5 mm
+fruit | 7 | 7 | une myrtille | fruit-myrtille | 1 cm
+fruit | 8 | 8 | une framboise | fruit-framboise | 1,5 cm
+fruit | 9 | 9 | une cerise | fruit-cerise | 2 cm
+fruit | 10 | 10 | une fraise | fruit-fraise | 3 cm
+fruit | 11 | 11 | une figue | fruit-figue | 4 à 5 cm
+fruit | 12 | 12 | un citron vert | fruit-citronvert | 5 cm
+fruit | 13 | 13 | un abricot | fruit-abricot | 5 cm
+fruit | 14 | 14 | un citron | fruit-citron | 7 à 9 cm
+fruit | 15 | 15 | une pomme | fruit-pomme | 7 à 9 cm
+fruit | 16 | 16 | un avocat | fruit-avocat | 10 à 12 cm
+fruit | 17 | 17 | une poire | fruit-poire | 10 à 13 cm
+fruit | 18 | 18 | un poivron | fruit-poivron | 10 à 15 cm
+fruit | 19 | 19 | une mangue | fruit-mangue | 12 à 16 cm
+fruit | 20 | 20 | une banane | fruit-banane | 15 à 20 cm
+fruit | 21 | 21 | une carotte | fruit-carotte | 15 à 25 cm
+fruit | 22 | 22 | un épi de maïs | fruit-mais | 20 à 30 cm
+fruit | 23 | 23 | une papaye | fruit-papaye | 20 à 40 cm
+fruit | 24 | 24 | un épi de maïs | fruit-mais | 20 à 30 cm
+fruit | 25 | 25 | un chou-fleur | fruit-choufleur | 20 cm
+fruit | 26 | 26 | une laitue | fruit-laitue | 20 à 30 cm
+fruit | 27 | 27 | un chou-fleur | fruit-choufleur | 20 cm
+fruit | 28 | 28 | une aubergine | fruit-aubergine | 25 à 35 cm
+fruit | 29 | 29 | une courge butternut | fruit-butternut | 25 à 40 cm
+fruit | 30 | 30 | un chou | fruit-chou | 20 à 25 cm
+fruit | 31 | 31 | une noix de coco | fruit-coco | 20 à 30 cm
+fruit | 32 | 32 | une courge butternut | fruit-butternut | 25 à 40 cm
+fruit | 33 | 33 | un ananas | fruit-ananas | 25 à 35 cm, feuilles comprises
+fruit | 34 | 34 | un melon | fruit-melon | 15 à 25 cm
+fruit | 35 | 35 | un ananas | fruit-ananas | 25 à 35 cm, feuilles comprises
+fruit | 36 | 36 | une papaye | fruit-papaye | 20 à 40 cm
+fruit | 37 | 37 | une laitue romaine | fruit-laitue | 20 à 30 cm
+fruit | 38 | 38 | un petit potiron | fruit-potiron | 30 à 40 cm
+fruit | 39 | 39 | une pastèque | fruit-pasteque | 30 à 45 cm
+fruit | 40 | 40 | un potiron | fruit-potiron | 30 à 40 cm
+fruit | 41 | 41 | une pastèque | fruit-pasteque | 30 à 45 cm
+fruit | 42 | 42 | une belle pastèque | fruit-pasteque | 30 à 45 cm

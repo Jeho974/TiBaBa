@@ -116,7 +116,7 @@ def head(F,C,R,p,s):
 
 def pose(week):
     """Repères du corps en position fœtale. La pose varie doucement d'un stade à l'autre."""
-    p=params(week); B=p['body']; lb=p['limb']; a=np.sin(week*1.3); b=np.cos(week*.9)
+    p=params(week); B=p['body']; lb=p['limb']; a=np.sin(week*1.3); b=np.cos(week*.9); low=np.array([0,.02,-.075])*np.clip((23-week)/12,0,1)
     P=lambda x,y,z: np.array([x,y,z])*B
     return dict(B=B,P=P,
       head=P(0,.0,.0)+np.array([0,.130,.292]), tilt=-15-2.5*a, turn=5*b,
@@ -125,8 +125,8 @@ def pose(week):
       knee=[P(-.215,.350*lb+.01*a,-.40+.025*b),P(.205,.365*lb-.01*a,-.36-.02*b)],
       ankle=[P(.045,.315*lb,-.735),P(-.050,.405*lb,-.665)],
       shoulder=[P(q*.200,-.075,-.045) for q in (-1,1)],
-      elbow=[P(-.290,.140,-.300),P(.290,.155,-.315)],
-      wrist=[P(-.185,.405,-.215+.015*b),P(.155,.375,-.262+.012*a)])
+      elbow=[P(-.290,.140,-.300),P(.290,.155,-.315)+low*.5],
+      wrist=[P(-.185,.405,-.215+.015*b),P(.155,.375,-.262+.012*a)+low])
 
 def fetus(week,h=.0075):
     p=params(week); q0=pose(week); B=q0['B']; P=q0['P']; th=p['thick']; t=p['t']; n=lambda *r: np.array(r)*B
@@ -158,6 +158,13 @@ def embryo_frame(week):
     g=float(np.clip((week-6)/3,0,1)); I=lambda a,b: lerp(np.array(a,float),np.array(b,float),g)
     return g,I,I((0,.06,.20),(0,.07,.32)),lerp(.72,1.0,g)
 
+def embryo_limbs(week,q):
+    """Épaule, coude, poignet, hanche, genou, cheville. À 6 SA, les membres ne sont que des bourgeons ; ceux des jambes ont quelques jours de retard."""
+    g,I,_,_=embryo_frame(week); a=float(np.interp(week,[6,7,8,9],[.30,.62,.90,1])); l=float(np.interp(week,[6,7,8,9],[.16,.45,.82,1]))
+    sh,el,wr=I((q*.135,-.05,-.08),(q*.175,-.05,-.08)),I((q*.200,.05,-.12),(q*.255,.10,-.22)),I((q*.190,.125,-.13),(q*.165,.255,-.150))
+    hp,kn,an=I((q*.105,-.06,-.40),(q*.125,-.06,-.47)),I((q*.165,.04,-.39),(q*.200,.155,-.40)),I((q*.155,.105,-.40),(q*.095,.215,-.545))
+    return sh,sh+(el-sh)*a,sh+(wr-sh)*a,hp,hp+(kn-hp)*l,hp+(an-hp)*l
+
 def embryo(week,h=.005):
     """Embryon stylisé 6 à 9 SA : corps en C, bourgeons des membres, queue qui régresse."""
     F=Field((-.5,-.66,-.90),(.5,.72,.80),h); g,I,H,hs=embryo_frame(week)
@@ -173,9 +180,8 @@ def embryo(week,h=.005):
         e=H+np.array([q*.176,.262,-.060])*hs; F.ell(e,np.array([.052,.050,.050])*hs,.022)                             # œil
         if g>.5: F.cap(e+np.array([-q*.030,.048,-.012])*hs,e+np.array([q*.040,.020,-.012])*hs,.005,.005,.012,'sub')    # paupière
         o=H+np.array([q*.262,-.045,-.150])*hs; F.ell(o,np.array([.022,.040,.048])*hs,.03); F.ell(o+np.array([q*.022,.006,0])*hs,np.array([.012,.020,.026])*hs,.014,op='sub')
-        sh,el,wr=I((q*.135,-.05,-.08),(q*.175,-.05,-.08)),I((q*.200,.05,-.12),(q*.255,.10,-.22)),I((q*.190,.125,-.13),(q*.165,.255,-.150))
+        sh,el,wr,hp,kn,an=embryo_limbs(week,q)
         F.path([sh,el,wr],[lerp(.064,.068,g),.058,.044],.04); F.ell(wr+[-q*.012,.030,.010],I((.034,.046,.046),(.036,.052,.044)),.03)
-        hp,kn,an=I((q*.105,-.06,-.40),(q*.125,-.06,-.47)),I((q*.165,.04,-.39),(q*.200,.155,-.40)),I((q*.155,.105,-.40),(q*.095,.215,-.545))
         F.path([hp,kn,an],[lerp(.064,.080,g),lerp(.056,.066,g),.044],.04); F.ell(an+[-q*.010,.036,-.010],I((.032,.044,.040),(.036,.060,.034)),.03)
         if g>.6:
             for j in range(4): F.cap(wr+[-q*.010,.050,(j-1.5)*.020+.010],wr+[-q*.030,.096,(j-1.5)*.027+.014],.0125,.0105,.011)

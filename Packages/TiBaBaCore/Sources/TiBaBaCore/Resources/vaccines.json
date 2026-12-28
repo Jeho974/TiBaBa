@@ -1,0 +1,142 @@
+[
+{
+"id": "hexa",
+"name": "Hexavalent",
+"protects": "Diphtérie, tétanos, poliomyélite, coqueluche, infections à Haemophilus influenzae b, hépatite B",
+"kind": "required",
+"months": [
+2,
+4,
+11
+],
+"note": "Six maladies en une seule injection.",
+"ref": "vaccins26"
+},
+{
+"id": "pneumo",
+"name": "Pneumocoque",
+"protects": "Certaines méningites, pneumonies et otites",
+"kind": "required",
+"months": [
+2,
+4,
+11
+],
+"note": "Se fait souvent le même jour que l’hexavalent.",
+"ref": "vaccins26"
+},
+{
+"id": "menb",
+"name": "Méningocoque B",
+"protects": "Méningites et septicémies à méningocoque B",
+"kind": "required",
+"months": [
+3,
+5,
+12
+],
+"note": "Obligatoire chez le nourrisson.",
+"ref": "vaccins26"
+},
+{
+"id": "menacwy",
+"name": "Méningocoques ACWY",
+"protects": "Méningites et septicémies à méningocoques A, C, W et Y",
+"kind": "required",
+"months": [
+6,
+12
+],
+"note": "Obligatoire chez le nourrisson.",
+"ref": "vaccins26"
+},
+{
+"id": "rota",
+"name": "Rotavirus",
+"protects": "Gastro-entérites à rotavirus",
+"kind": "recommended",
+"months": [
+2,
+3
+],
+"note": "Vaccin à boire, deux ou trois doses selon le produit. Le médecin explique les signes à surveiller après chaque dose.",
+"ref": "vaccins26"
+},
+{
+"id": "ror",
+"name": "Rougeole, oreillons, rubéole",
+"protects": "Trois maladies virales très contagieuses",
+"kind": "required",
+"months": [
+12,
+16
+],
+"note": "La deuxième dose se fait entre 16 et 18 mois.",
+"ref": "vaccins26"
+},
+{
+"id": "dtcap",
+"name": "Rappel DTCaP",
+"protects": "Diphtérie, tétanos, coqueluche, poliomyélite",
+"kind": "recommended",
+"months": [
+72
+],
+"note": "Rappel de 6 ans. Les suivants arrivent à l’adolescence.",
+"ref": "vaccins26"
+},
+{
+"id": "bcg",
+"name": "BCG",
+"protects": "Formes graves de tuberculose",
+"kind": "special",
+"months": [],
+"note": "À partir d’un mois, si l’enfant est particulièrement exposé. Le médecin ou la PMI évalue ce risque.",
+"ref": "vaccins26"
+},
+{
+"id": "vrs",
+"name": "Virus respiratoire syncytial",
+"protects": "Bronchiolites graves à VRS",
+"kind": "special",
+"months": [],
+"note": "La protection passe par un vaccin pendant la grossesse ou par un anticorps donné au bébé, selon la saison et la situation.",
+"ref": "vaccins26"
+},
+{
+"id": "grippe",
+"name": "Grippe saisonnière",
+"protects": "Grippe",
+"kind": "special",
+"months": [],
+"note": "Dès 6 mois si l’enfant a un risque particulier. Possible entre 2 et 17 ans pour les autres.",
+"ref": "vaccins26"
+},
+{
+"id": "covid",
+"name": "Covid-19",
+"protects": "Formes graves de Covid-19",
+"kind": "special",
+"months": [],
+"note": "Dès 6 mois dans certaines situations à risque.",
+"ref": "vaccins26"
+},
+{
+"id": "hepa",
+"name": "Hépatite A",
+"protects": "Hépatite A",
+"kind": "special",
+"months": [],
+"note": "À partir de 12 mois dans des situations précises.",
+"ref": "vaccins26"
+},
+{
+"id": "fj",
+"name": "Fièvre jaune",
+"protects": "Fièvre jaune",
+"kind": "special",
+"months": [],
+"note": "Concerne notamment la Guyane et certains voyages, après 12 mois. Pas exigée pour vivre à La Réunion.",
+"ref": "vaccins26"
+}
+]

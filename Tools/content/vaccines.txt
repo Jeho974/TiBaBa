@@ -1,0 +1,14 @@
+# id | nom | protège contre | type | mois | note | source
+hexa | Hexavalent | Diphtérie, tétanos, poliomyélite, coqueluche, infections à Haemophilus influenzae b, hépatite B | required | 2,4,11 | Six maladies en une seule injection. | vaccins26
+pneumo | Pneumocoque | Certaines méningites, pneumonies et otites | required | 2,4,11 | Se fait souvent le même jour que l’hexavalent. | vaccins26
+menb | Méningocoque B | Méningites et septicémies à méningocoque B | required | 3,5,12 | Obligatoire chez le nourrisson. | vaccins26
+menacwy | Méningocoques ACWY | Méningites et septicémies à méningocoques A, C, W et Y | required | 6,12 | Obligatoire chez le nourrisson. | vaccins26
+rota | Rotavirus | Gastro-entérites à rotavirus | recommended | 2,3 | Vaccin à boire, deux ou trois doses selon le produit. Le médecin explique les signes à surveiller après chaque dose. | vaccins26
+ror | Rougeole, oreillons, rubéole | Trois maladies virales très contagieuses | required | 12,16 | La deuxième dose se fait entre 16 et 18 mois. | vaccins26
+dtcap | Rappel DTCaP | Diphtérie, tétanos, coqueluche, poliomyélite | recommended | 72 | Rappel de 6 ans. Les suivants arrivent à l’adolescence. | vaccins26
+bcg | BCG | Formes graves de tuberculose | special | | À partir d’un mois, si l’enfant est particulièrement exposé. Le médecin ou la PMI évalue ce risque. | vaccins26
+vrs | Virus respiratoire syncytial | Bronchiolites graves à VRS | special | | La protection passe par un vaccin pendant la grossesse ou par un anticorps donné au bébé, selon la saison et la situation. | vaccins26
+grippe | Grippe saisonnière | Grippe | special | | Dès 6 mois si l’enfant a un risque particulier. Possible entre 2 et 17 ans pour les autres. | vaccins26
+covid | Covid-19 | Formes graves de Covid-19 | special | | Dès 6 mois dans certaines situations à risque. | vaccins26
+hepa | Hépatite A | Hépatite A | special | | À partir de 12 mois dans des situations précises. | vaccins26
+fj | Fièvre jaune | Fièvre jaune | special | | Concerne notamment la Guyane et certains voyages, après 12 mois. Pas exigée pour vivre à La Réunion. | vaccins26

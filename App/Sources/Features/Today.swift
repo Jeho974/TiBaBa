@@ -7,6 +7,7 @@ struct TodayView: View {
     let profile: Profile, pregnancy: Pregnancy
     @Query(sort: \Appointment.date) private var appointments: [Appointment]
     @Query(sort: \ScanMeasure.date, order: .reverse) private var scans: [ScanMeasure]
+    @AppStorage(Pref.sizes) private var sizes = ""
     @State private var settings = false
     @State private var scrolled = false
 
@@ -80,17 +81,17 @@ struct TodayView: View {
     }
 
     @ViewBuilder private var size: some View {
-        let g = Growth.at(week: status.guideWeek)
+        let g = Growth.at(week: status.guideWeek), c = SizeGuide.pick(SizeGuide.kinds(sizes), week: status.guideWeek)
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .center, spacing: 6) {
                 VStack(alignment: .leading, spacing: 8) {
-                    if let c = g.comparison {
+                    if let c {
                         Text("Grand comme").font(.subheadline).inkSoft()
                         Text(c.name).font(.display(.title)).ink().fixedSize(horizontal: false, vertical: true)
                     } else { Text("Encore invisible").font(.display(.title)).ink(); Text("La grossesse se compte depuis vos dernières règles.").font(.subheadline).inkSoft() }
                 }
                 Spacer(minLength: 0)
-                if let c = g.comparison { Image(c.art).resizable().scaledToFit().frame(width: 138, height: 138).accessibilityHidden(true) }
+                if let c { Image(c.art).resizable().scaledToFit().frame(width: 138, height: 138).accessibilityHidden(true) }
             }
             if let l = g.lengthText {
                 HStack(alignment: .top, spacing: 0) {

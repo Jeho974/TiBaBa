@@ -1,46 +1,58 @@
-import RealityKit
 import SwiftUI
 import TiBaBaCore
 
 struct BabyView: View {
+    enum Panel: String, CaseIterable, Identifiable { case organs = "Organes", size = "Taille", moves = "Mouvements", scans = "Échographies"
+        var id: String { rawValue }
+        var icon: String { switch self { case .organs: "lungs"; case .size: "ruler"; case .moves: "hand.raised"; case .scans: "waveform.path.ecg.rectangle" } }
+    }
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduce
     let profile: Profile, pregnancy: Pregnancy
+    @AppStorage(Pref.skin) private var skin = BabyLook.Skin.rose
+    @AppStorage(Pref.iris) private var iris = BabyLook.Iris.slate
+    @AppStorage(Pref.hair) private var hair = BabyLook.Hair.brown
+    @AppStorage(Pref.light) private var light = BabyLook.Light.soft
+    @AppStorage(Pref.motion) private var motion = "oui"
+    @AppStorage(Pref.sizes) private var sizes = ""
     @State private var week = 0
     @State private var scene = BabyScene()
-    @State private var focus: Focus?
+    @State private var panel: Panel?
     @State private var illustration = false
     @State private var info = false
     @State private var comparing = false
+    @State private var styling = false
+    @State private var gallery = false
 
-    enum Focus: String, CaseIterable, Identifiable { case brain = "Cerveau", senses = "Sens", organs = "Organes", moves = "Mouvements"
-        var id: String { rawValue }
-        var icon: String { switch self { case .brain: "brain.head.profile"; case .senses: "ear"; case .organs: "lungs"; case .moves: "hand.raised" } }
-        /// Zone observée : décalage vertical et zoom.
-        var view: (y: Float, zoom: Float, yaw: Float) { switch self { case .brain: (0.48, 1.55, 1.1); case .senses: (0.33, 1.9, 0.4); case .organs: (-0.18, 1.5, 0.95); case .moves: (-0.10, 1.6, 0.45) } }
-    }
     private var current: Int { pregnancy.status(on: model.today).guideWeek }
     private var shown: Int { week == 0 ? (model.babyWeek ?? current) : week }
     private var guide: WeekGuide { Library.week(shown) }
-    private var flat: Bool { illustration || scene.failed || BabyArt.stage(for: shown) == nil }
+    private var flat: Bool { illustration || scene.failed }
+    private var look: BabyLook { BabyLook(skin: skin, iris: iris, hair: hair, light: light) }
 
     var body: some View {
         ZStack {
-            ZStack { WombGlow().overlay(Color(hex: 0x3B1A35).opacity(0.18)); Drift() }.ignoresSafeArea()
+            ZStack { WombGlow().overlay(light.veil); Drift() }.ignoresSafeArea()
             Group {
                 if flat { Floating { BabyImage(week: shown) }.padding(36).padding(.bottom, 60) } else { Floating { BabyStage(scene: scene, week: shown) } }
-            }.padding(.top, 40).padding(.bottom, 210).accessibilityElement().accessibilityLabel("Illustration du bébé à \(shown) semaines d’aménorrhée").accessibilityIdentifier("babyStage")
+            }.padding(.top, 40).padding(.bottom, 200).accessibilityElement().accessibilityLabel("Illustration du bébé à \(shown) semaines d’aménorrhée").accessibilityHint("Glissez pour tourner, écartez deux doigts pour zoomer").accessibilityAdjustableAction { scene.rotate(dx: $0 == .increment ? 0.5 : -0.5, dy: 0) }.accessibilityIdentifier("babyStage")
             VStack(spacing: 0) {
                 top
-                Spacer()
-                if let focus { caption(focus).padding(.horizontal, 16).padding(.bottom, 10).transition(.move(edge: .bottom).combined(with: .opacity)) }
+                Spacer(minLength: 8)
+                if let panel { card(panel).padding(.horizontal, 16).padding(.bottom, 10).transition(.move(edge: .bottom).combined(with: .opacity)) }
                 if shown != current { Button { withAnimation(.snappy) { week = current } } label: { Label("Revenir à \(current) SA", systemImage: "arrow.uturn.backward").font(.subheadline.weight(.semibold)).foregroundStyle(.white).padding(.horizontal, 16).frame(minHeight: 44).glassIfAvailable(Capsule()).environment(\.colorScheme, .dark) }.buttonStyle(PressStyle()).accessibilityIdentifier("backToCurrent").transition(.opacity) }
                 bottom
             }
         }
-        .onAppear { week = model.babyWeek ?? (week == 0 ? current : week); model.babyWeek = nil }
+        .onAppear { week = model.babyWeek ?? (week == 0 ? current : week); model.babyWeek = nil; scene.look = look; scene.moving = motion == "oui"; openRequested() }
+        .onChange(of: look) { scene.look = look }.onChange(of: motion) { scene.moving = motion == "oui" }.onChange(of: model.babyPanel) { openRequested() }
         .sheet(isPresented: $info) { about.tint(Tint.rose).presentationDetents([.medium, .large]) }
         .sheet(isPresented: $comparing) { WeekCompare(left: shown < current ? shown : max(5, current - 8), right: max(shown, current)).tint(Tint.rose) }
+        .sheet(isPresented: $styling) { StyleSheet(scene: scene, week: shown, illustration: $illustration).tint(Tint.rose).presentationDetents([.medium, .large]).presentationBackgroundInteraction(.enabled(upThrough: .medium)) }
+        .sheet(isPresented: $gallery) { NavigationStack { EchoGallery(week: shown).toolbar { ToolbarItem(placement: .confirmationAction) { Button("OK") { gallery = false }.accessibilityIdentifier("closeGallery") } } }.tint(Tint.rose) }
     }
+    /// Ouverture directe depuis un lien interne.
+    private func openRequested() { guard let p = model.babyPanel else { return }; model.babyPanel = nil; switch p { case "organes": select(.organs); case "galerie": gallery = true; case "apparence": styling = true; case "taille": select(.size); default: select(.moves) } }
 
     private var top: some View {
         HStack(alignment: .top) {
@@ -52,16 +64,7 @@ struct BabyView: View {
             Spacer()
             VStack(spacing: 10) {
                 Button { info = true } label: { bubble("info", "À propos") }.accessibilityLabel("À propos de cette représentation")
-                if BabyArt.stage(for: shown) != nil, !scene.failed {
-                    Menu {
-                        Button(illustration ? "Afficher en 3D" : "Afficher l’illustration", systemImage: illustration ? "rotate.3d" : "photo") { withAnimation { illustration.toggle() } }
-                        if !flat {
-                            Button(scene.surroundings ? "Masquer le placenta et le cordon" : "Afficher le placenta et le cordon", systemImage: "circle.circle") { scene.surroundings.toggle() }
-                            Button(scene.headDown ? "Placer la tête en haut" : "Placer la tête en bas", systemImage: "arrow.up.arrow.down") { scene.headDown.toggle() }
-                            Button("Recentrer", systemImage: "arrow.counterclockwise") { focus = nil; scene.reset() }
-                        }
-                    } label: { bubble("slider.horizontal.3", "Affichage") }.tint(Tint.rose).accessibilityLabel("Affichage").accessibilityIdentifier("babyMenu")
-                }
+                Button { styling = true } label: { bubble("paintpalette", "Apparence") }.accessibilityLabel("Apparence et affichage").accessibilityIdentifier("babyMenu")
                 Button { comparing = true } label: { bubble("square.split.2x1", "Comparer") }.accessibilityLabel("Comparer deux semaines").accessibilityIdentifier("compareWeeks")
             }
         }.foregroundStyle(.white).padding(.horizontal, 20).padding(.top, 8)
@@ -71,36 +74,173 @@ struct BabyView: View {
         VStack(spacing: 3) { Image(systemName: icon).font(.headline).frame(width: 44, height: 44).glassIfAvailable(Circle()).environment(\.colorScheme, .dark); Text(title).font(.caption2.weight(.semibold)).lineLimit(1).shadow(color: .black.opacity(0.75), radius: 3).dynamicTypeSize(...DynamicTypeSize.xLarge) }.foregroundStyle(.white).frame(minWidth: 60).contentShape(.rect)
     }
 
-    private func caption(_ f: Focus) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(f.rawValue).font(.display(.headline)); Text(text(f)).font(.subheadline).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
-        }.foregroundStyle(Color(hex: 0x3E2338)).padding(18).frame(maxWidth: .infinity, alignment: .leading).background(Color(hex: 0xFFF6F1).opacity(0.95), in: .rect(cornerRadius: 24, style: .continuous)).id(f)
+    private func select(_ p: Panel) {
+        if p == .scans { gallery = true; return }
+        let closing = panel == p
+        withAnimation(.smooth) { panel = closing ? nil : p }
+        if closing || p != .organs { pick(nil) } else { pick(scene.organ ?? .brain) }
     }
-    private func text(_ f: Focus) -> String { switch f { case .brain: guide.brain; case .senses: guide.senses; case .organs: guide.organs; case .moves: guide.moves } }
+    private func pick(_ o: Organ?) { scene.organ = o; scene.isolated = false; if !flat { scene.look(at: o?.view) } }
+
+    @ViewBuilder private func card(_ p: Panel) -> some View {
+        let ink = Color(hex: 0x3E2338)
+        CardScroll {
+            VStack(alignment: .leading, spacing: 10) {
+                switch p {
+                case .organs: if let o = scene.organ { OrganCard(organ: o, week: shown, guide: guide, scene: scene, flat: flat) { w in withAnimation(.snappy) { week = w } } }
+                case .size: SizeCard(week: shown, stored: $sizes)
+                default:
+                    Text("Ses mouvements").font(.display(.headline)).accessibilityAddTraits(.isHeader); Text(guide.moves).font(.subheadline).lineSpacing(3)
+                    if !flat, scene.stage ?? 0 >= 7 {
+                        Button { motion = motion == "oui" ? "non" : "oui" } label: { Label(motion == "oui" ? "Mettre en pause" : "Animer", systemImage: motion == "oui" ? "pause.fill" : "play.fill") }.buttonStyle(SoftButtonStyle(fill: Color(hex: 0xF6DCDA), text: Color(hex: 0x9E4063))).disabled(reduce).accessibilityIdentifier("toggleMotion")
+                        Text(reduce ? "« Réduire les animations » est actif sur votre iPhone : le modèle reste immobile." : "Animation illustrative : ce ne sont pas les gestes de votre bébé.").font(.caption)
+                    }
+                }
+            }.foregroundStyle(ink).frame(maxWidth: .infinity, alignment: .leading).environment(\.colorScheme, .light)
+        }.padding(18).background(Color(hex: 0xFFF6F1).opacity(0.96), in: .rect(cornerRadius: 24, style: .continuous))
+    }
 
     private var bottom: some View {
         VStack(spacing: 14) {
-            HStack(spacing: 8) {
-                ForEach(Focus.allCases) { f in
-                    Button { withAnimation(.smooth) { focus = focus == f ? nil : f }; scene.look(at: focus) } label: {
-                        VStack(spacing: 4) { Image(systemName: f.icon).font(.title3).frame(height: 26); Text(f.rawValue).font(.caption2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7) }.foregroundStyle(focus == f ? Color(hex: 0x7C3557) : .white).frame(maxWidth: .infinity, minHeight: 58).background(focus == f ? Color(hex: 0xFFF1EA) : .white.opacity(0.16), in: .rect(cornerRadius: 18, style: .continuous))
-                    }.buttonStyle(PressStyle()).accessibilityAddTraits(focus == f ? .isSelected : [])
+            if panel == .organs {
+                ScrollViewReader { r in
+                    ScrollView(.horizontal) {
+                        HStack(spacing: 8) {
+                            Button { select(.organs) } label: { Image(systemName: "xmark").font(.headline).foregroundStyle(.white).frame(width: 48, height: 58).background(.white.opacity(0.16), in: .rect(cornerRadius: 18, style: .continuous)) }.buttonStyle(PressStyle()).accessibilityLabel("Fermer les organes").accessibilityIdentifier("closeOrgans")
+                            ForEach(Organ.allCases) { o in chip(o.title, o.icon, scene.organ == o, width: 92) { withAnimation(.smooth) { pick(o); r.scrollTo(o.id, anchor: .center) } }.id(o.id).accessibilityIdentifier("organ-" + o.rawValue) }
+                        }.padding(.horizontal, 16)
+                    }.scrollIndicators(.hidden)
                 }
-            }.padding(.horizontal, 16)
+            } else {
+                HStack(spacing: 8) { ForEach(Panel.allCases) { p in chip(p.rawValue, p.icon, panel == p, width: nil) { select(p) }.accessibilityIdentifier("panel-" + p.rawValue) } }.padding(.horizontal, 16)
+            }
             WeekDial(week: Binding(get: { shown }, set: { week = $0 }), current: current)
         }.padding(.top, 14).padding(.bottom, 12)
+    }
+    private func chip(_ t: String, _ icon: String, _ on: Bool, width: CGFloat?, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 4) { Image(systemName: icon).font(.title3).frame(height: 26); Text(t).font(.caption2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7).dynamicTypeSize(...DynamicTypeSize.xxLarge) }.padding(.horizontal, 4).foregroundStyle(on ? Color(hex: 0x7C3557) : .white).frame(minWidth: width, maxWidth: width == nil ? .infinity : nil, minHeight: 58).background(on ? Color(hex: 0xFFF1EA) : .white.opacity(0.16), in: .rect(cornerRadius: 18, style: .continuous))
+        }.buttonStyle(PressStyle()).accessibilityLabel(t).accessibilityAddTraits(on ? .isSelected : [])
     }
 
     private var about: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Une illustration, pas une image médicale").font(.display(.title2)).ink()
-                Text("Ce modèle a été sculpté pour TiBaBa. Il montre les grandes étapes du développement avec \(BabyArt.stages.count) formes : la plus proche de la semaine choisie est affichée.").ink()
-                Text("La position, la couleur, le visage et les proportions sont illustratifs. Seule une échographie renseigne sur votre bébé.").ink()
+                Text("TiBaBa contient \(BabyArt.stages.count) modèles, un pour chaque semaine de référence. Ils ont été sculptés pour l’app, sans utiliser d’image médicale réelle.").ink()
+                Text("La position, la couleur, le visage, les organes et les proportions sont simplifiés. Les mouvements sont animés pour illustrer : ce ne sont pas ceux de votre bébé. Seule une échographie renseigne sur lui.").ink()
+                Text("Ces modèles n’ont pas encore été relus par un spécialiste de l’anatomie fœtale.").ink()
                 Text("Tailles et poids sont des moyennes. Un bébé plus petit ou plus grand peut être en parfaite santé.").inkSoft()
                 Text("Glissez pour tourner, écartez deux doigts pour zoomer.").inkSoft()
+                SourceLink(id: "premiersjours")
             }.padding(26)
         }.paper()
+    }
+}
+
+/// Contenu qui défile seulement s’il dépasse une part raisonnable de l’écran, en grand texte par exemple.
+struct CardScroll<Content: View>: View {
+    var limit: CGFloat = 250
+    @ViewBuilder let content: Content
+    @State private var height: CGFloat = 0
+    var body: some View {
+        ScrollView { content.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 } }
+            .scrollIndicators(height > limit ? .visible : .hidden).scrollDisabled(height <= limit).frame(height: height == 0 ? nil : min(height, limit)).frame(maxHeight: limit)
+    }
+}
+
+private struct OrganCard: View {
+    let organ: Organ, week: Int, guide: WeekGuide
+    let scene: BabyScene
+    let flat: Bool
+    let go: (Int) -> Void
+    private var stages: [OrganStage] { Anatomy.stages(organ) }
+    private var index: Int { stages.lastIndex { $0.from <= week } ?? 0 }
+    private var weekly: String { switch organ { case .brain, .nerves: guide.brain; case .senses: guide.senses; default: guide.organs } }
+    var body: some View {
+        let s = stages[index], rose = Color(hex: 0x9E4063)
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 2) { Text(organ.title).font(.caption.weight(.semibold)).foregroundStyle(rose); Text(s.title).font(.display(.headline)).accessibilityAddTraits(.isHeader) }
+            Spacer(minLength: 8)
+            if !flat, week >= organ.modelFrom { Button { withAnimation { scene.isolated.toggle() } } label: { Label(scene.isolated ? "Avec le corps" : "Isoler", systemImage: scene.isolated ? "person.fill" : "scope").font(.footnote.weight(.semibold)).foregroundStyle(rose).frame(minHeight: 44) }.accessibilityIdentifier("isolateOrgan") }
+        }
+        Text(s.text).font(.subheadline).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+        Text("À \(week) SA : \(weekly)").font(.footnote).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
+        if !flat, week < organ.modelFrom { Text("À ce stade, l’organe est trop petit et trop changeant pour être montré en 3D.").font(.footnote.weight(.semibold)) }
+        HStack {
+            step("chevron.left", "Étape précédente", index > 0) { go(stages[index - 1].from) }
+            Spacer(); Text("Étape \(index + 1) sur \(stages.count)").font(.caption.weight(.semibold)); Spacer()
+            step("chevron.right", "Étape suivante", index + 1 < stages.count) { go(stages[index + 1].from) }
+        }
+        Text("Schéma simplifié. Les repères varient d’un bébé à l’autre.").font(.caption)
+        SourceLink(id: s.ref)
+    }
+    private func step(_ icon: String, _ label: String, _ on: Bool, _ action: @escaping () -> Void) -> some View { Button(action: action) { Image(systemName: icon).font(.headline).foregroundStyle(Color(hex: 0x9E4063).opacity(on ? 1 : 0.3)).frame(width: 44, height: 44).contentShape(.rect) }.disabled(!on).accessibilityLabel(label).accessibilityIdentifier(icon == "chevron.left" ? "organPrevious" : "organNext") }
+}
+
+/// Comparaison de taille et choix des familles : fruits, légumes, animaux.
+private struct SizeCard: View {
+    let week: Int
+    @Binding var stored: String
+    var body: some View {
+        let g = Growth.at(week: week)
+        if let i = SizeGuide.pick(SizeGuide.kinds(stored), week: week), let l = g.lengthText {
+            HStack(spacing: 14) {
+                Image(i.art).resizable().scaledToFit().frame(width: 92, height: 92).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) { Text("À peu près comme \(i.name)").font(.display(.headline)); Text("Bébé : \(l), \(g.measure.label)").font(.subheadline); Text("Repère : \(i.length)").font(.footnote) }
+            }.accessibilityElement(children: .combine).accessibilityIdentifier("sizeCard")
+        } else { Text("Encore trop petit pour être comparé").font(.display(.headline)) }
+        SizePicker(stored: $stored)
+        Text("Longueurs approximatives, pour imaginer. Ce n’est pas une mesure de votre bébé.").font(.caption)
+    }
+}
+struct SizePicker: View {
+    @Binding var stored: String
+    var body: some View {
+        let on = SizeGuide.kinds(stored)
+        Flow(spacing: 8) { ForEach(SizeKind.allCases) { k in
+            let sel = on.contains(k)
+            Button { let n = sel ? on.filter { $0 != k } : SizeKind.allCases.filter { on.contains($0) || $0 == k }; withAnimation(.snappy) { stored = n.map(\.rawValue).joined(separator: ",") } } label: { Label(k.title, systemImage: sel ? "checkmark" : "plus").font(.footnote.weight(.semibold)).foregroundStyle(sel ? .white : Tint.rose).padding(.horizontal, 12).frame(minHeight: 44).background(sel ? Tint.roseFill : Tint.blush, in: .capsule) }.buttonStyle(PressStyle()).accessibilityAddTraits(sel ? .isSelected : []).accessibilityIdentifier("size-" + k.rawValue)
+        } }
+    }
+}
+
+/// Apparence du bébé 3D : choix esthétiques, gardés sur l’iPhone.
+private struct StyleSheet: View {
+    @Bindable var scene: BabyScene
+    let week: Int
+    @Binding var illustration: Bool
+    @AppStorage(Pref.skin) private var skin = BabyLook.Skin.rose
+    @AppStorage(Pref.iris) private var iris = BabyLook.Iris.slate
+    @AppStorage(Pref.hair) private var hair = BabyLook.Hair.brown
+    @AppStorage(Pref.light) private var light = BabyLook.Light.soft
+    @AppStorage(Pref.motion) private var motion = "oui"
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    if !scene.failed { Picker("Affichage", selection: $illustration.animation()) { Text("Modèle 3D").tag(false); Text("Illustration").tag(true) }.pickerStyle(.segmented).accessibilityIdentifier("displayMode") }
+                    if !illustration, !scene.failed {
+                        block("Teinte de peau") { ForEach(BabyLook.Skin.allCases) { v in dot(v.title, v.swatch, skin == v) { skin = v }.accessibilityIdentifier("skin-" + v.rawValue) } }.disabled(week < 6)
+                        if week >= BabyMotion.eyesFrom { block("Couleur des yeux") { ForEach(BabyLook.Iris.allCases) { v in dot(v.title, Color(uiColor: v.color), iris == v) { iris = v } } } }
+                        if week >= 28 { block("Duvet") { ForEach(BabyLook.Hair.allCases) { v in dot(v.title, v == .none ? Tint.track : Color(uiColor: v.color), hair == v) { hair = v } } } }
+                        VStack(alignment: .leading, spacing: 10) { Text("Lumière").font(.headline).ink(); Picker("Lumière", selection: $light) { ForEach(BabyLook.Light.allCases) { Text($0.title).tag($0) } }.pickerStyle(.segmented) }
+                        VStack(spacing: 0) {
+                            Toggle("Mouvements", isOn: Binding(get: { motion == "oui" }, set: { motion = $0 ? "oui" : "non" })).frame(minHeight: 48).disabled(week < 7)
+                            Divider(); Toggle("Placenta et cordon", isOn: $scene.surroundings).frame(minHeight: 48).disabled(week < 6).accessibilityIdentifier("surroundings")
+                            Divider(); Toggle("Tête en bas", isOn: $scene.headDown).frame(minHeight: 48)
+                        }.ink().tint(Tint.roseFill)
+                        Button { scene.reset() } label: { Label("Recentrer", systemImage: "arrow.counterclockwise") }.buttonStyle(SoftButtonStyle()).accessibilityIdentifier("recenter")
+                        Notice(text: "Ces choix sont esthétiques. Ils ne prédisent ni la couleur de peau, ni les yeux, ni les cheveux de votre bébé.\(week < BabyMotion.eyesFrom ? " Les yeux s’ouvrent dans l’app à partir de 26 SA, et le duvet apparaît à 28 SA." : "")")
+                    }
+                }.padding(22)
+            }.paper().navigationTitle("Apparence").navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .confirmationAction) { Button("OK") { dismiss() }.accessibilityIdentifier("closeStyle") } }
+        }
+    }
+    private func block(_ t: String, @ViewBuilder _ c: () -> some View) -> some View { VStack(alignment: .leading, spacing: 10) { Text(t).font(.headline).ink(); Flow(spacing: 10) { c() } } }
+    private func dot(_ t: String, _ c: Color, _ on: Bool, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) { VStack(spacing: 5) { Circle().fill(c).frame(width: 42, height: 42).padding(4).overlay { Circle().stroke(on ? Tint.rose : Tint.line, lineWidth: on ? 3 : 1) }; Text(t).font(.caption).fontWeight(on ? .bold : .regular).ink().lineLimit(1) }.frame(minWidth: 58) }.buttonStyle(PressStyle()).accessibilityLabel(t).accessibilityAddTraits(on ? .isSelected : [])
     }
 }
 
@@ -163,82 +303,5 @@ struct WeekDial: View {
         .accessibilityElement().accessibilityLabel("Semaine affichée").accessibilityValue("\(week) semaines d’aménorrhée")
         .accessibilityAdjustableAction { d in week = min(42, max(1, week + (d == .increment ? 1 : -1))) }
         .accessibilityIdentifier("weekDial")
-    }
-}
-
-/// État de la scène 3D, indépendant de la vue pour être testé.
-@MainActor @Observable final class BabyScene {
-    var yaw: Float = 0.75
-    var pitch: Float = 0.05
-    var zoom: Float = 1
-    var lift: Float = 0
-    var surroundings = false
-    var headDown = false
-    var failed = false
-    @ObservationIgnored let root = Entity()
-    @ObservationIgnored let spin = Entity()
-    @ObservationIgnored var stage: Int?
-    @ObservationIgnored private var cache: [Int: Entity] = [:]
-
-    func reset() { yaw = 0.75; pitch = 0.05; zoom = 1; lift = 0 }
-    func look(at f: BabyView.Focus?) { guard let f else { reset(); return }; let v = f.view; yaw = v.yaw; pitch = 0.05; zoom = v.zoom; lift = headDown ? -v.y : v.y }
-    func rotate(dx: Float, dy: Float) { yaw += dx; pitch = min(1.1, max(-1.1, pitch + dy)) }
-
-    /// Taille affichée : le bébé grandit nettement sans devenir illisible au début.
-    static func scale(week: Int) -> Float { 0.62 + 0.38 * Float(min(40, max(5, week)) - 5) / 35 }
-
-    func load(week: Int) async {
-        guard let s = BabyArt.stage(for: week) else { return }
-        if stage != s {
-            stage = s
-            if cache[s] == nil {
-                guard let url = Bundle.main.url(forResource: String(format: "bebe-%02d", s), withExtension: "usdz"), let e = try? await Entity(contentsOf: url) else { failed = true; return }
-                Self.polish(e); cache[s] = e
-            }
-            guard stage == s, let e = cache[s] else { return }
-            for c in Array(spin.children) { c.removeFromParent() }
-            spin.addChild(e)
-        }
-        apply(week: week)
-    }
-    func apply(week: Int, animated: Bool = true) {
-        for name in ["placenta", "cordon"] { spin.findEntity(named: name)?.isEnabled = surroundings }
-        var t = Transform(); t.rotation = simd_quatf(angle: pitch, axis: [1, 0, 0]) * simd_quatf(angle: yaw, axis: [0, 1, 0]) * simd_quatf(angle: headDown ? .pi : 0, axis: [0, 0, 1])
-        t.scale = .init(repeating: Self.scale(week: week) * zoom); t.translation = [0, -lift * zoom * Self.scale(week: week), 0]
-        if animated { spin.move(to: t, relativeTo: spin.parent, duration: 0.35, timingFunction: .easeOut) } else { spin.transform = t }
-    }
-    /// Matière : peau satinée et tiède, sans aspect plastique.
-    private static func polish(_ e: Entity) {
-        if var m = e.components[ModelComponent.self] {
-            m.materials = m.materials.map { mat in
-                guard var p = mat as? PhysicallyBasedMaterial else { return mat }
-                p.roughness = 0.52; p.metallic = .init(floatLiteral: 0); p.specular = 0.35
-                p.emissiveColor = .init(color: .init(red: 0.95, green: 0.42, blue: 0.34, alpha: 1), texture: p.baseColor.texture); p.emissiveIntensity = 0.10
-                return p
-            }
-            e.components.set(m)
-        }
-        e.children.forEach(polish)
-    }
-}
-
-struct BabyStage: View {
-    let scene: BabyScene, week: Int
-    @State private var last: CGSize = .zero
-    @State private var pinch: Float?
-    var body: some View {
-        RealityView { content in
-            content.camera = .virtual
-            let cam = PerspectiveCamera(); cam.camera.fieldOfViewInDegrees = 34; cam.position = [0, 0, 3.7]; scene.root.addChild(cam)
-            func light(_ from: SIMD3<Float>, _ power: Float, _ color: UIColor) { let l = DirectionalLight(); l.light.intensity = power; l.light.color = color; l.shadow = nil; l.look(at: .zero, from: from, relativeTo: nil); scene.root.addChild(l) }
-            light([-2.2, 2.6, 3], 2600, UIColor(hex: 0xFFF0E6)); light([3, 0.8, -1.4], 2400, UIColor(hex: 0xFF9F8C)); light([-2.6, -1.2, -1.6], 1300, UIColor(hex: 0xD9A2D8)); light([0.6, -2, 2.4], 500, UIColor(hex: 0xFFC7BA))
-            scene.root.addChild(scene.spin); content.add(scene.root)
-        }
-        .task(id: week) { await scene.load(week: week) }
-        .onChange(of: [scene.yaw, scene.pitch, scene.zoom, scene.lift]) { scene.apply(week: week, animated: last == .zero && pinch == nil) }
-        .onChange(of: scene.surroundings) { scene.apply(week: week) }.onChange(of: scene.headDown) { scene.lift = -scene.lift; scene.apply(week: week) }
-        .gesture(DragGesture(minimumDistance: 4).onChanged { g in scene.rotate(dx: Float(g.translation.width - last.width) * 0.009, dy: Float(g.translation.height - last.height) * 0.006); last = g.translation }.onEnded { _ in last = .zero })
-        .simultaneousGesture(MagnifyGesture().onChanged { g in if pinch == nil { pinch = scene.zoom }; scene.zoom = min(2.6, max(0.7, (pinch ?? 1) * Float(g.magnification))) }.onEnded { _ in pinch = nil })
-        .accessibilityAdjustableAction { scene.rotate(dx: $0 == .increment ? 0.5 : -0.5, dy: 0) }
     }
 }

@@ -36,31 +36,14 @@ enum Tint {
 }
 
 enum BabyArt {
-    static let stages = [6, 8, 9, 10, 12, 16, 20, 24, 28, 32, 36, 40]
-    /// Stade illustré le plus proche ; `nil` avant 5 SA, quand il n’y a pas encore de forme à montrer.
-    static func stage(for week: Int) -> Int? { week < 5 ? nil : stages.min { (abs($0 - week), $0) < (abs($1 - week), $1) } }
-    static func name(for week: Int) -> String? { stage(for: week).map { String(format: "bebe-%02d", $0) } }
+    /// Un modèle et une illustration pour chacune des 42 semaines de référence.
+    static let stages = Array(1...42)
+    static func stage(for week: Int) -> Int { min(42, max(1, week)) }
+    static func name(for week: Int) -> String { String(format: "bebe-%02d", stage(for: week)) }
 }
 
-/// Bébé illustré, ou petite sphère nacrée pour les toutes premières semaines.
+/// Illustration du bébé, ou des tout premiers stades avant l’embryon.
 struct BabyImage: View {
     let week: Int
-    var body: some View {
-        if let name = BabyArt.name(for: week) {
-            Image(name).resizable().scaledToFit().accessibilityHidden(true)
-        } else {
-            GeometryReader { g in
-                let s = min(g.size.width, g.size.height)
-                ZStack {
-                    Circle().fill(RadialGradient(colors: [Color(hex: 0xFFE9DF), Color(hex: 0xF0A79C), Color(hex: 0xC76C74)], center: .init(x: 0.36, y: 0.3), startRadius: 0, endRadius: s * 0.32)).frame(width: s * 0.46, height: s * 0.46)
-                    ForEach(0..<7, id: \.self) { i in
-                        let a = Double(i) * .pi * 2 / 7
-                        Circle().fill(RadialGradient(colors: [Color(hex: 0xFFF3EC), Color(hex: 0xE9958C)], center: .topLeading, startRadius: 0, endRadius: s * 0.14))
-                            .frame(width: s * 0.15, height: s * 0.15).offset(x: cos(a) * s * 0.11, y: sin(a) * s * 0.11).opacity(0.85)
-                    }
-                    Circle().stroke(Color.white.opacity(0.55), lineWidth: s * 0.012).frame(width: s * 0.54, height: s * 0.54)
-                }.frame(width: g.size.width, height: g.size.height)
-            }.aspectRatio(1, contentMode: .fit).accessibilityHidden(true)
-        }
-    }
+    var body: some View { Image(BabyArt.name(for: week)).resizable().scaledToFit().accessibilityHidden(true) }
 }

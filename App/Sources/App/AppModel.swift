@@ -10,6 +10,8 @@ enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal,
     var today: Day
     var tab: AppTab = .today
     var babyWeek: Int?
+    /// Volet demandé par un lien interne : organes, galerie, apparence, taille ou mouvements.
+    var babyPanel: String?
     var toolPath = NavigationPath()
     var todayPath = NavigationPath()
     var locked: Bool
@@ -42,7 +44,7 @@ enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal,
         guard url.scheme == "tibaba" else { return }
         switch url.host() ?? "" {
         case "agenda": tab = .agenda
-        case "bebe": tab = .baby
+        case "bebe": tab = .baby; let path = url.pathComponents.filter { $0 != "/" }; babyWeek = path.first.flatMap(Int.init).flatMap { (1...42).contains($0) ? $0 : nil }; babyPanel = path.last.flatMap { Int($0) == nil ? $0 : nil }
         case "journal": tab = .journal
         case "mouvements": tab = .tools; toolPath = NavigationPath([ToolRoute.kicks])
         case "contractions": tab = .tools; toolPath = NavigationPath([ToolRoute.contractions])
@@ -69,15 +71,26 @@ enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal,
         Task { try? await Task.sleep(for: .seconds(2.4)); if toast == text { withAnimation(.snappy) { toast = nil } } }
     }
 
+    /// Résumé de l’enfant affiché, pour le widget. Sans accord explicite, seul l’âge est transmis.
+    private func glance(_ context: ModelContext) -> BabyGlance? {
+        guard let j = try? context.fetch(FetchDescriptor<Journey>()).first, j.stage == .parent else { return nil }
+        let uid = j.activeChild; guard let c = try? context.fetch(FetchDescriptor<Child>(predicate: #Predicate { $0.uid == uid })).first else { return nil }
+        let show = UserDefaults.standard.bool(forKey: Pref.careOnLock); guard show else { return BabyGlance(birth: c.birth, showCare: false) }
+        var f = FetchDescriptor<FeedEntry>(predicate: #Predicate { $0.child == uid }, sortBy: [.init(\.start, order: .reverse)]); f.fetchLimit = 1
+        var w = FetchDescriptor<DiaperEntry>(predicate: #Predicate { $0.child == uid }, sortBy: [.init(\.date, order: .reverse)]); w.fetchLimit = 1
+        let feed = try? context.fetch(f).first
+        return BabyGlance(birth: c.birth, showCare: true, lastFeed: feed?.start, nextSide: feed?.lastSide?.other, lastDiaper: try? context.fetch(w).first?.date, asleepSince: CareTimers.shared[uid].sleepStart)
+    }
+
     /// Met à jour ce que voient les widgets, puis les rappels.
     func publish(_ context: ModelContext) {
         let profile = try? context.fetch(FetchDescriptor<Profile>()).first
         guard let preg = profile?.pregnancy else { SharedStore.write(nil); WidgetCenter.shared.reloadAllTimelines(); return }
-        let ref = now
+        let ref = now, prefs = UserDefaults.standard
         var d = FetchDescriptor<Appointment>(predicate: #Predicate { $0.date >= ref && !$0.done }, sortBy: [.init(\.date)]); d.fetchLimit = 1
         let next = try? context.fetch(d).first
-        let discreet = UserDefaults.standard.bool(forKey: Pref.discreet)
-        SharedStore.write(WidgetSnapshot(pregnancy: preg, nextAppointmentTitle: discreet ? nil : next?.title, nextAppointmentDate: next?.date, hideDetails: discreet))
+        let discreet = prefs.bool(forKey: Pref.discreet)
+        SharedStore.write(WidgetSnapshot(pregnancy: preg, nextAppointmentTitle: discreet ? nil : next?.title, nextAppointmentDate: next?.date, hideDetails: discreet, baby: glance(context), sizes: SizeGuide.kinds(prefs.string(forKey: Pref.sizes) ?? "")))
         WidgetCenter.shared.reloadAllTimelines()
         if !demo { Task { await Reminders.reschedule(context: context, pregnancy: preg) } }
     }
@@ -85,4 +98,9 @@ enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal,
 
 enum Pref {
     static let lock = "lock", discreet = "discreetWidgets", appearance = "appearance", reminders = "reminders", weekly = "weeklyNote", calendar = "calendarSync", health = "healthSync"
+    /// Apparence du bébé 3D et comparaisons de taille. Choix esthétiques, jamais une prédiction.
+    static let skin = "look.skin", iris = "look.iris", hair = "look.hair", light = "look.light", motion = "look.motion", sizes = "sizes"
+    static let extras = [skin, iris, hair, light, motion, sizes]
+    /// Accord explicite pour montrer les derniers soins de bébé dans un widget ou une activité en direct.
+    static let careOnLock = "careOnLock", careReminders = "careReminders"
 }

@@ -1,0 +1,98 @@
+[
+{
+"id": "j8",
+"title": "Examen des 8 jours",
+"window": "Dans les 8 jours",
+"detail": "Souvent fait à la maternité. Il donne lieu au premier certificat de santé.",
+"fromDay": 0,
+"toDay": 8
+},
+{
+"id": "s2",
+"title": "Examen de la 2e semaine",
+"window": "Pendant la 2e semaine",
+"detail": "Poids, alimentation, couleur de la peau, premières questions à la maison.",
+"fromDay": 8,
+"toDay": 14
+},
+{
+"id": "m1",
+"title": "Examen du 1er mois",
+"window": "Vers 1 mois",
+"detail": "Premier des cinq examens prévus entre 1 et 5 mois.",
+"fromDay": 28,
+"toDay": 45
+},
+{
+"id": "m2",
+"title": "Examen du 2e mois",
+"window": "Vers 2 mois",
+"detail": "Souvent associé aux premiers vaccins.",
+"fromDay": 56,
+"toDay": 75
+},
+{
+"id": "m3",
+"title": "Examen du 3e mois",
+"window": "Vers 3 mois",
+"detail": "Souvent associé à un vaccin.",
+"fromDay": 87,
+"toDay": 105
+},
+{
+"id": "m4",
+"title": "Examen du 4e mois",
+"window": "Vers 4 mois",
+"detail": "Occasion de parler de la diversification.",
+"fromDay": 117,
+"toDay": 136
+},
+{
+"id": "m5",
+"title": "Examen du 5e mois",
+"window": "Vers 5 mois",
+"detail": "Dernier des cinq examens rapprochés.",
+"fromDay": 148,
+"toDay": 170
+},
+{
+"id": "m8",
+"title": "Examen du 8e mois",
+"window": "Vers 8 mois",
+"detail": "Il donne lieu au deuxième certificat de santé.",
+"fromDay": 240,
+"toDay": 275
+},
+{
+"id": "m11",
+"title": "Examen du 11e mois",
+"window": "Vers 11 mois",
+"detail": "Souvent associé aux rappels.",
+"fromDay": 330,
+"toDay": 360
+},
+{
+"id": "m12",
+"title": "Examen du 12e mois",
+"window": "Vers 12 mois",
+"detail": "Croissance, développement et vaccins.",
+"fromDay": 361,
+"toDay": 395
+},
+{
+"id": "m16",
+"title": "Examen de 16 à 18 mois",
+"window": "Entre 16 et 18 mois",
+"detail": "Langage, marche, sommeil et vaccins.",
+"fromDay": 486,
+"toDay": 560
+},
+{
+"id": "m24",
+"title": "Examen de 23 ou 24 mois",
+"window": "Entre 23 et 24 mois",
+"detail": "Il donne lieu au troisième certificat de santé.",
+"fromDay": 699,
+"toDay": 745
+}
+]

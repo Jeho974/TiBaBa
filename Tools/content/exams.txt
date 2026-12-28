@@ -1,0 +1,13 @@
+# id | titre | période | détail | jour début | jour fin
+j8 | Examen des 8 jours | Dans les 8 jours | Souvent fait à la maternité. Il donne lieu au premier certificat de santé. | 0 | 8
+s2 | Examen de la 2e semaine | Pendant la 2e semaine | Poids, alimentation, couleur de la peau, premières questions à la maison. | 8 | 14
+m1 | Examen du 1er mois | Vers 1 mois | Premier des cinq examens prévus entre 1 et 5 mois. | 28 | 45
+m2 | Examen du 2e mois | Vers 2 mois | Souvent associé aux premiers vaccins. | 56 | 75
+m3 | Examen du 3e mois | Vers 3 mois | Souvent associé à un vaccin. | 87 | 105
+m4 | Examen du 4e mois | Vers 4 mois | Occasion de parler de la diversification. | 117 | 136
+m5 | Examen du 5e mois | Vers 5 mois | Dernier des cinq examens rapprochés. | 148 | 170
+m8 | Examen du 8e mois | Vers 8 mois | Il donne lieu au deuxième certificat de santé. | 240 | 275
+m11 | Examen du 11e mois | Vers 11 mois | Souvent associé aux rappels. | 330 | 360
+m12 | Examen du 12e mois | Vers 12 mois | Croissance, développement et vaccins. | 361 | 395
+m16 | Examen de 16 à 18 mois | Entre 16 et 18 mois | Langage, marche, sommeil et vaccins. | 486 | 560
+m24 | Examen de 23 ou 24 mois | Entre 23 et 24 mois | Il donne lieu au troisième certificat de santé. | 699 | 745

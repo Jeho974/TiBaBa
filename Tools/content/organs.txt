@@ -1,0 +1,51 @@
+# organe | à partir de (SA) | titre | texte | source
+cerveau | 1 | Avant le cerveau | Aucun organe n’existe encore. Le tube nerveux, d’où viendra le cerveau, se formera vers 5 à 6 SA. | embryotube
+cerveau | 5 | Le tube nerveux se ferme | Une plaque de cellules se replie en tube. Il est fermé à la fin de la quatrième semaine de développement, soit vers 6 SA. Son extrémité haute deviendra le cerveau. | embryotube
+cerveau | 8 | Des renflements | L’avant du tube nerveux s’est élargi en plusieurs vésicules. La tête occupe presque la moitié du corps. | embryo68
+cerveau | 14 | Une surface encore lisse | Les deux hémisphères grandissent vite, mais leur surface reste presque lisse. | plis
+cerveau | 20 | Les premiers plis | Les grands sillons du cerveau apparaissent progressivement, surtout entre 20 et 30 SA. | plis
+cerveau | 30 | Des plis plus nombreux | De nouveaux plis se dessinent entre 30 et 36 SA. Ils permettent à une grande surface de tenir dans un petit volume. | plis
+cerveau | 38 | Un chantier qui continue | Le cerveau se plisse encore autour de la naissance et continue de se développer pendant des années. | plis
+coeur | 1 | Avant le cœur | Aucun cœur n’est encore formé. | msd
+coeur | 5 | Un simple tube | Le cœur commence sous la forme d’un tube. Il se met à battre et à faire circuler le sang vers 5 SA. | msd
+coeur | 7 | Il se cloisonne | Le tube se replie et se divise peu à peu en quatre cavités. | embryo68
+coeur | 10 | Quatre cavités | La structure du cœur est en place. Il va surtout grandir et se renforcer. | msd
+coeur | 20 | Bien visible à l’échographie | À l’échographie du deuxième trimestre, le professionnel examine notamment les cavités et les gros vaisseaux. | msd
+coeur | 37 | Prêt à changer de circuit | Avant la naissance, le sang contourne en grande partie les poumons. Ce circuit change avec les premières respirations. | embryopoumon
+poumons | 1 | Avant les poumons | Les poumons n’ont pas commencé à se former. | embryopoumon
+poumons | 6 | Deux bourgeons | Deux petits bourgeons apparaissent, puis se ramifient comme un arbre. | embryopoumon
+poumons | 16 | L’arbre des bronches | Les conduits se sont ramifiés. Les zones où passera l’oxygène commencent à se préparer. | embryopoumon
+poumons | 24 | Le surfactant apparaît | Les cellules commencent à produire du surfactant, une substance qui empêche les alvéoles de se refermer. | embryopoumon
+poumons | 32 | Ils mûrissent | La quantité de surfactant augmente nettement. Cette maturation varie d’un bébé à l’autre. | embryopoumon
+poumons | 37 | Presque prêts | Les alvéoles continueront de se multiplier après la naissance. | embryopoumon
+digestif | 1 | Avant le tube digestif | Le tube digestif n’est pas encore formé. | msd
+digestif | 6 | Un tube primitif | Un tube simple relie le haut et le bas du corps. Une partie de l’intestin se développe d’abord dans le cordon. | intestin
+digestif | 11 | L’intestin rentre dans le ventre | L’intestin quitte le cordon et rejoint l’abdomen, en général entre 10 et 12 SA. | intestin
+digestif | 16 | Il s’entraîne | Le fœtus avale du liquide amniotique. Le foie et l’estomac sont en place. | msd
+digestif | 28 | Le méconium s’accumule | Une matière sombre, le méconium, s’accumule dans l’intestin. Elle sera évacuée le plus souvent dans les 48 heures après la naissance. | selles
+reins | 1 | Avant les reins | Les reins définitifs ne sont pas encore apparus. | embryorein
+reins | 7 | Ils se construisent | Les reins définitifs commencent à se former en bas du bassin, puis remontent. | embryorein
+reins | 11 | Premières urines | Le fœtus commence à produire de l’urine. Elle rejoint le liquide amniotique. | embryorein
+reins | 20 | Ils alimentent le liquide | L’urine du bébé forme une grande partie du liquide amniotique, utile au développement des poumons. | embryorein
+reins | 34 | Ils fonctionnent, le placenta aussi | Les reins produisent de l’urine, mais c’est encore le placenta qui épure l’essentiel du sang. | embryorein
+squelette | 1 | Avant le squelette | Aucun os n’est présent. | msd
+squelette | 8 | Un modèle souple | Le futur squelette est d’abord fait de tissus souples et de cartilage. Les bras et les jambes s’allongent, les doigts se séparent. | embryo68
+squelette | 13 | L’os remplace le cartilage | Le remplacement du cartilage par de l’os est en cours. Il commence au milieu des os longs. | msd
+squelette | 24 | Des os qui s’allongent | Le fémur, l’os de la cuisse, fait partie des mesures habituelles de l’échographie. | msd
+squelette | 36 | Un crâne encore mobile | Les os du crâne ne sont pas soudés. Ils peuvent se rapprocher pendant la naissance. | msd
+muscles | 1 | Avant les muscles | Aucun muscle n’est formé. | msd
+muscles | 8 | Les premières fibres | Les muscles se mettent en place dans le tronc et les membres. Les premiers mouvements sont trop légers pour être sentis. | embryo68
+muscles | 16 | Des gestes plus amples | Les bras et les jambes bougent. Beaucoup de femmes sentent les premiers mouvements entre 16 et 20 SA, parfois plus tard. | msd
+muscles | 28 | Des coups plus francs | Les muscles se renforcent. Les mouvements se sentent bien ; chaque bébé a son rythme. | msd
+muscles | 36 | Moins de place | Les mouvements changent d’allure, mais ils ne doivent pas diminuer nettement. Une baisse se signale le jour même. | has2005
+nerveux | 1 | Avant les nerfs | Le système nerveux n’est pas encore apparu. | embryotube
+nerveux | 5 | La future moelle épinière | Le tube nerveux donnera le cerveau en haut et la moelle épinière tout le long du dos. | embryotube
+nerveux | 9 | Les nerfs gagnent les membres | Les nerfs s’étendent vers les bras et les jambes. | embryo68
+nerveux | 20 | Des connexions en grand nombre | Les connexions entre les nerfs, la moelle épinière et le cerveau se multiplient. | msd
+nerveux | 32 | Des rythmes | Des périodes calmes et des périodes agitées alternent de façon plus nette. | msd
+sens | 1 | Avant les sens | Aucun organe des sens n’est encore formé. | embryo68
+sens | 7 | Les yeux et les oreilles s’ébauchent | Les yeux, le nez et les oreilles commencent à se dessiner. | embryo68
+sens | 10 | Des paupières fermées | Les paupières se rejoignent et resteront fermées pendant plusieurs mois. | embryo68
+sens | 24 | L’ouïe s’éveille | Le fœtus commence à réagir aux sons, surtout graves. Les études situent ce début entre 23 et 28 SA environ. | audition
+sens | 28 | Les yeux peuvent s’ouvrir | Les paupières se rouvrent vers 26 à 29 SA. La lumière qui lui parvient est très faible. | embryo68
+sens | 32 | Il entend mieux | Les réactions aux sons deviennent plus régulières. Votre voix fait partie de son univers. | audition

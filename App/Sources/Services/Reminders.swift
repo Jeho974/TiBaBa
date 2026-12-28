@@ -26,11 +26,26 @@ enum Reminders {
         return Array(out.sorted { $0.date < $1.date }.prefix(60))
     }
 
+    /// Après la naissance : une semaine avant chaque étape de vaccination et d’examen, et un mot hebdomadaire pour la mère pendant deux mois. Textes neutres.
+    static func planParent(children: [(uid: String, birth: Day)], mother: Bool, now: Date) -> [Planned] {
+        var out: [Planned] = []
+        for c in children {
+            for m in VaccineCalendar.months { let d = (VaccineCalendar.date(m, birth: c.birth) - 7).date(hour: 9, minute: 30); if d > now { out.append(.init(id: "enfant-\(c.uid)-\(m)", title: "Un repère du calendrier de l’enfant", body: "Une étape approche. Ouvrez TiBaBa pour la retrouver.", date: d)) } }
+        }
+        if mother, let b = children.map(\.birth).max() { for w in 1...8 { let d = (b + w * 7).date(hour: 10); if d > now { out.append(.init(id: "maman-\(w)", title: "Et vous, comment allez-vous ?", body: "Quelques secondes suffisent pour le noter dans TiBaBa.", date: d)) } } }
+        return Array(out.sorted { $0.date < $1.date }.prefix(30))
+    }
+
     @MainActor static func reschedule(context: ModelContext, pregnancy: Pregnancy) async {
         let center = UNUserNotificationCenter.current(), prefs = UserDefaults.standard
         guard prefs.bool(forKey: Pref.reminders) else { center.removeAllPendingNotificationRequests(); return }
         let all = (try? context.fetch(FetchDescriptor<Appointment>())) ?? []
-        let planned = plan(appointments: all.map { ($0.uid, $0.title, $0.date, $0.reminder, $0.done) }, pregnancy: pregnancy, weekly: prefs.object(forKey: Pref.weekly) as? Bool ?? true, now: .now)
+        let parent = (try? context.fetch(FetchDescriptor<Journey>()).first)?.stage == .parent
+        var planned = plan(appointments: all.map { ($0.uid, $0.title, $0.date, $0.reminder, $0.done) }, pregnancy: pregnancy, weekly: !parent && prefs.object(forKey: Pref.weekly) as? Bool ?? true, now: .now)
+        if parent, prefs.bool(forKey: Pref.careReminders) {
+            let kids = ((try? context.fetch(FetchDescriptor<Child>())) ?? []).map { ($0.uid, $0.birth) }
+            planned = Array((planned + planParent(children: kids, mother: true, now: .now)).sorted { $0.date < $1.date }.prefix(60))
+        }
         guard await isAuthorized() else { return }
         center.removeAllPendingNotificationRequests()
         for p in planned {
