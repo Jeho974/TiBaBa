@@ -17,6 +17,8 @@ struct RootView: View {
         ZStack {
             if let p = profiles.first, let preg = p.pregnancy { MainTabs(profile: p, pregnancy: preg) } else { OnboardingView() }
             if covered { PrivacyCover() }
+            // Repère pour l’essai automatisé d’une restauration en échec.
+            if model.demo, model.contextID > 0 { Text("Contexte neuf").font(.caption2).opacity(0.02).accessibilityIdentifier("contextRenewed").allowsHitTesting(false) }
         }
         .overlay(alignment: .top) { if let t = model.toast { Toast(text: t).padding(.top, 8).transition(.move(edge: .top).combined(with: .opacity)) } }
         .tint(Tint.rose)

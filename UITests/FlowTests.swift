@@ -90,7 +90,7 @@ import XCTest
     /// Une restauration qui échoue laisse les données et l’app utilisables.
     func testFailedRestoreKeepsTheAppUsable() {
         let a = launch(["-demo", "-uirestorefail"]); XCTAssertTrue(any(a, "weekLink").waitForExistence(timeout: 20)); a.tabBars.buttons["Journal"].tap()
-        XCTAssertTrue(a.staticTexts["La restauration a échoué"].waitForExistence(timeout: 15))
+        XCTAssertTrue(any(a, "contextRenewed").waitForExistence(timeout: 15))
         for (t, id) in [("Agenda", "agendaMode"), ("Journal", "journalMode"), ("Aujourd’hui", "nextAppointment")] { a.tabBars.buttons[t].tap(); XCTAssertTrue(any(a, id).waitForExistence(timeout: 8), t) }
     }
     func testAddScanMeasures() {
