@@ -14,6 +14,7 @@ Fiabilité d’abord, d’après une relecture indépendante de la 1.0.1.
 - **Nouveau** : mesures d’échographie séparées des moyennes, résumé pour la consultation, favoris.
 - **Alimentation** : caris de poisson, achards et rougails ; davantage de synonymes et de modes de cuisson.
 - **Journal** : ressentis et symptômes repliés pour écrire plus vite.
+- **Listes** : ce que vous ajoutez s’affiche en premier, sous le champ de saisie.
 
 ## 1.0.1
 

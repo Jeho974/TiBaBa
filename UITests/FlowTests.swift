@@ -58,7 +58,8 @@ import XCTest
     }
     func testChecklistAddsAnItem() {
         let a = demo("valise"); let f = any(a, "newItem"); XCTAssertTrue(f.waitForExistence(timeout: 20)); f.tap(); f.typeText("Brumisateur essai\n")
-        let t = a.staticTexts["Brumisateur essai"]; a.swipeDown(); for _ in 0..<8 where !t.exists { a.swipeUp() }; XCTAssertTrue(t.exists)
+        // Visible tout de suite, sans défiler, sous le champ de saisie.
+        let t = a.buttons.matching(NSPredicate(format: "label CONTAINS 'Brumisateur essai'")).firstMatch; XCTAssertTrue(t.waitForExistence(timeout: 8), String(a.debugDescription.prefix(6000))); XCTAssertTrue(t.isHittable)
     }
     func testFavoriteName() {
         let a = demo("prenoms"); let h = a.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'fav-'")).firstMatch; XCTAssertTrue(h.waitForExistence(timeout: 20)); let before = h.label; h.tap(); XCTAssertNotEqual(h.label, before)

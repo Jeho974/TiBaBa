@@ -38,3 +38,4 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$SIM" -derivedDataPath build/DerivedData -only-testing:TiBaBaTests -only-testing:TiBaBaUITests/FlowTests -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 2>&1 | tee build/logs/test.log | grep -E "Test Case.*(passed|failed)|error:|Executed|\*\*"
+          ! grep -E "Swift(Data|UI)?/.*Fatal error" build/logs/test.log

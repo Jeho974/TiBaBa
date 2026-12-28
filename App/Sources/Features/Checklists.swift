@@ -25,9 +25,11 @@ struct ChecklistView: View {
     @State private var new = ""
     @State private var hideDone = false
     @FocusState private var focus: Bool
+    /// Affiché en premier : ce qu’on vient d’ajouter reste visible sous le champ.
+    private static let mine = "Mes ajouts"
 
     init(kind: ChecklistKind) { self.kind = kind; let k = kind.rawValue; _items = Query(filter: #Predicate { $0.list == k }, sort: \.order) }
-    private var groups: [(String, [CheckItem])] { var order: [String] = [], d: [String: [CheckItem]] = [:]; for i in items where !(hideDone && i.done) { if d[i.group] == nil { order.append(i.group) }; d[i.group, default: []].append(i) }; return order.map { ($0, d[$0]!) } }
+    private var groups: [(String, [CheckItem])] { var order: [String] = [], d: [String: [CheckItem]] = [:]; for i in items where !(hideDone && i.done) { if d[i.group] == nil { order.append(i.group) }; d[i.group, default: []].append(i) }; if let n = order.firstIndex(of: Self.mine) { order.insert(order.remove(at: n), at: 0) }; return order.map { ($0, d[$0]!) } }
 
     var body: some View {
         let done = items.filter(\.done).count
@@ -62,7 +64,7 @@ struct ChecklistView: View {
     private var text: String { kind.title + "\n\n" + groups.map { $0.0 + "\n" + $0.1.map { ($0.done ? "☑ " : "☐ ") + $0.title }.joined(separator: "\n") }.joined(separator: "\n\n") }
     private func add() {
         let t = new.trimmingCharacters(in: .whitespacesAndNewlines); guard !t.isEmpty else { return }
-        withAnimation(.snappy) { context.insert(CheckItem(list: kind.rawValue, group: "Mes ajouts", title: t, order: (items.map(\.order).max() ?? 0) + 1, custom: true)) }
+        withAnimation(.snappy) { context.insert(CheckItem(list: kind.rawValue, group: Self.mine, title: t, order: (items.map(\.order).max() ?? 0) + 1, custom: true)) }
         context.commit(model); new = ""; focus = true
     }
 }
