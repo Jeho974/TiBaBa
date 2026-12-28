@@ -6,8 +6,8 @@ import TiBaBaCore
 import UniformTypeIdentifiers
 
 enum EditorTarget: Identifiable {
-    case new(Date, CareStep?), edit(Appointment)
-    var id: String { switch self { case let .new(d, s): "new-\(d.timeIntervalSince1970)-\(s?.id ?? "")"; case let .edit(a): a.uid } }
+    case new(Date, CareStep?), titled(Date, String, CareCategory), edit(Appointment)
+    var id: String { switch self { case let .new(d, s): "new-\(d.timeIntervalSince1970)-\(s?.id ?? "")"; case let .titled(d, t, _): "titled-\(d.timeIntervalSince1970)-\(t)"; case let .edit(a): a.uid } }
 }
 
 /// Fichier choisi mais pas encore enregistré.
@@ -41,6 +41,7 @@ struct AppointmentEditor: View {
         case let .new(d, s):
             _date = State(initialValue: d)
             if let s { _title = State(initialValue: s.title); _category = State(initialValue: s.category); _stepID = State(initialValue: s.id) }
+        case let .titled(d, t, c): _date = State(initialValue: d); _title = State(initialValue: t); _category = State(initialValue: c)
         case let .edit(a):
             _title = State(initialValue: a.title); _date = State(initialValue: a.date); _category = State(initialValue: a.kind)
             _place = State(initialValue: a.place); _notes = State(initialValue: a.notes); _reminder = State(initialValue: a.reminder)

@@ -5,7 +5,10 @@ import TiBaBaCore
 struct AgendaView: View {
     enum Mode: String, CaseIterable { case month = "Mois", week = "Semaine", path = "Parcours" }
     @Environment(AppModel.self) private var model
+    @Environment(\.lifeLine) private var life
     let profile: Profile, pregnancy: Pregnancy
+    /// Ouvert depuis les outils après la naissance : la pile de navigation existe déjà.
+    var embedded = false
     @Query(sort: \Appointment.date) private var appointments: [Appointment]
     @State private var mode: Mode = .month
     @State private var selected: Day?
@@ -17,12 +20,15 @@ struct AgendaView: View {
     private var steps: [CareStep] { CarePlan.steps(for: pregnancy, reunion: profile.inReunion) }
 
     var body: some View {
-        NavigationStack {
+        if embedded { agenda.navigationBarTitleDisplayMode(.inline) } else { NavigationStack { agenda } }
+    }
+    private var modes: [Mode] { embedded ? [.month, .week] : Mode.allCases }
+    private var agenda: some View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    Picker("Affichage", selection: $mode.animation(.snappy)) { ForEach(Mode.allCases, id: \.self) { Text($0.rawValue).tag($0) } }.pickerStyle(.segmented).accessibilityIdentifier("agendaMode")
+                    Picker("Affichage", selection: $mode.animation(.snappy)) { ForEach(modes, id: \.self) { Text($0.rawValue).tag($0) } }.pickerStyle(.segmented).accessibilityIdentifier("agendaMode")
                     switch mode {
-                    case .month: MonthGrid(month: month ?? model.today, today: model.today, selected: day, pregnancy: pregnancy, appointments: appointments, move: { n in withAnimation(.snappy) { let m = (month ?? model.today).adding(months: n); month = m; let c = m.components; selected = Day(c.year, c.month, 1) } }, pick: { d in withAnimation(.snappy) { selected = d } }); dayList; soon
+                    case .month: MonthGrid(month: month ?? model.today, today: model.today, selected: day, pregnancy: pregnancy, appointments: appointments, move: { n in withAnimation(.snappy) { let m = (month ?? model.today).adding(months: n); month = m; let c = m.components; selected = Day(c.year, c.month, 1) } }, pick: { d in withAnimation(.snappy) { selected = d } }); dayList; if !embedded { soon }
                     case .week: week
                     case .path: CarePath(steps: steps, today: model.today, pregnancy: pregnancy, appointments: appointments) { step = $0 }
                     }
@@ -32,17 +38,16 @@ struct AgendaView: View {
             .toolbar { ToolbarItem(placement: .primaryAction) { Button { editor = .new(day.date(hour: 9), nil) } label: { Image(systemName: "plus") }.accessibilityLabel("Ajouter un rendez-vous").accessibilityIdentifier("addAppointment") } }
             .sheet(item: $editor) { AppointmentEditor(target: $0) }
             .sheet(item: $step) { s in StepSheet(step: s, pregnancy: pregnancy, booked: appointments.first { $0.stepID == s.id }) { next in step = nil; DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { editor = next } } }
-        }
     }
 
     private var dayList: some View {
-        let list = appointments.filter { $0.date.day == day }, s = pregnancy.status(on: day)
+        let list = appointments.filter { $0.date.day == day }, s = life.pregnancy(on: day)?.status(on: day)
         return VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(day.formatted(.full).capitalizedFirst).font(.display(.title2)).ink().accessibilityAddTraits(.isHeader)
-                if s.elapsed >= 0, s.elapsed <= 301 { Text("\(s.amenorrhea) · \(s.monthLabel)").font(.subheadline).inkSoft() }
+                if let s { if s.elapsed >= 0, s.elapsed <= 301 { Text("\(s.amenorrhea) · \(s.monthLabel)").font(.subheadline).inkSoft() } } else { Text(life.label(day)).font(.subheadline).inkSoft() }
             }
-            if day == pregnancy.dueDate { Label("Date prévue d’accouchement", systemImage: "heart.fill").font(.headline).foregroundStyle(Tint.rose).padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Tint.blush, in: .rect(cornerRadius: 20, style: .continuous)) }
+            if !embedded, day == pregnancy.dueDate { Label("Date prévue d’accouchement", systemImage: "heart.fill").font(.headline).foregroundStyle(Tint.rose).padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Tint.blush, in: .rect(cornerRadius: 20, style: .continuous)) }
             if list.isEmpty {
                 Button { editor = .new(day.date(hour: 9), nil) } label: { Label("Ajouter un rendez-vous ce jour", systemImage: "plus").font(.subheadline.weight(.semibold)).foregroundStyle(Tint.rose).frame(maxWidth: .infinity, minHeight: 52).background(Tint.sunken, in: .rect(cornerRadius: 18, style: .continuous)) }.buttonStyle(PressStyle())
             }
@@ -117,6 +122,7 @@ struct AppointmentRow: View {
 
 /// Mois avec le terme en SA devant chaque semaine.
 private struct MonthGrid: View {
+    @Environment(\.lifeLine) private var life
     let month: Day, today: Day, selected: Day, pregnancy: Pregnancy, appointments: [Appointment], move: (Int) -> Void, pick: (Day) -> Void
     var body: some View {
         let c = month.components, first = Day(c.year, c.month, 1), start = first - (first.isoWeekday - 1), rows = (first.isoWeekday - 1 + Day.daysIn(month: c.month, year: c.year) + 6) / 7
@@ -132,8 +138,8 @@ private struct MonthGrid: View {
                 GridRow { Text("SA").foregroundStyle(Tint.mauve); ForEach(["L", "M", "M", "J", "V", "S", "D"].indices, id: \.self) { Text(["L", "M", "M", "J", "V", "S", "D"][$0]).frame(maxWidth: .infinity) } }.font(.caption.weight(.semibold)).inkSoft().accessibilityHidden(true)
                 ForEach(0..<rows, id: \.self) { r in
                     GridRow {
-                        let w = pregnancy.status(on: start + r * 7)
-                        Text((0...301).contains(w.elapsed) ? "\(w.weeks)" : "").font(.caption.weight(.semibold)).foregroundStyle(Tint.mauve).frame(width: 30, height: 30).background((0...301).contains(w.elapsed) ? Tint.lilac : .clear, in: .circle).dynamicTypeSize(...DynamicTypeSize.xLarge).accessibilityHidden(true)
+                        let w = (life.pregnancy(on: start + r * 7) ?? pregnancy).status(on: start + r * 7), show = (0...301).contains(w.elapsed) && life.pregnancy(on: start + r * 7) != nil
+                        Text(show ? "\(w.weeks)" : "").font(.caption.weight(.semibold)).foregroundStyle(Tint.mauve).frame(width: 30, height: 30).background(show ? Tint.lilac : .clear, in: .circle).dynamicTypeSize(...DynamicTypeSize.xLarge).accessibilityHidden(true)
                         ForEach(0..<7, id: \.self) { i in cell(start + r * 7 + i, inMonth: (start + r * 7 + i).components.month == c.month, marks: marks) }
                     }
                 }
@@ -143,7 +149,7 @@ private struct MonthGrid: View {
         .sensoryFeedback(.selection, trigger: selected)
     }
     private func cell(_ d: Day, inMonth: Bool, marks: [Day: [Appointment]]) -> some View {
-        let list = marks[d] ?? [], on = d == selected, due = d == pregnancy.dueDate
+        let list = marks[d] ?? [], on = d == selected, due = d == pregnancy.dueDate && life.current != nil
         return Button { pick(d) } label: {
             VStack(spacing: 3) {
                 ZStack {

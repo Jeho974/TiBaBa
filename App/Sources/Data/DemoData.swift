@@ -30,6 +30,36 @@ enum DemoData {
         c.insert(SavedItem(kind: "food", key: "Boucané")); c.insert(SavedItem(kind: "article", key: "travail"))
         try c.save()
     }
+    /// Suite fictive : la naissance de « Alix » il y a `days` jours, avec des soins notés.
+    @MainActor static func fillBorn(_ c: ModelContext, today: Day, days: Int, twins: Bool = false) throws {
+        try fill(c, today: today, week: 40 + days / 7)
+        guard let p = try c.fetch(FetchDescriptor<Profile>()).first else { return }
+        for a in try c.fetch(FetchDescriptor<Appointment>()) where a.date.day >= today - days { c.delete(a) }; try c.save()
+        var list = [Birth.Newborn(name: "Alix", sex: "f", grams: 3280, millimeters: 500, headMm: 345, minutes: 372, info: "Un matin très calme.", photo: portrait())]; if twins { list.append(.init(name: "Noa", sex: "m", grams: 3010, millimeters: 490, headMm: 340)) }
+        let kids = try Birth.declare(list, on: today - days, mode: .vaginal, profile: p, today: today, context: c), uid = "demo-0"
+        // Identifiants fixes : un essai relance l’app et doit retrouver le même enfant.
+        for (i, k) in kids.enumerated() { k.uid = "demo-\(i)" }; try Birth.journey(c).activeChild = uid
+        func at(_ d: Int, _ h: Int, _ m: Int = 0) -> Date { (today - d).date(hour: h, minute: m) }
+        for d in 0..<min(12, max(1, days)) {
+            for (i, h) in [1, 4, 7, 9, 12, 15, 17, 19, 22].enumerated() where d > 0 || h < 9 {
+                let s = at(d, h, (d * 7 + i * 11) % 50)
+                if i % 4 == 3 { c.insert(FeedEntry(child: uid, sample: .init(kind: .bottle, start: s, end: s, ml: 60 + (d + i) % 4 * 10), milk: "Lait maternel")) }
+                else { let l = Double(300 + (d * 37 + i * 53) % 420), r = i % 2 == 0 ? 0 : Double(200 + (d * 29 + i * 31) % 300); c.insert(FeedEntry(child: uid, sample: .init(kind: .breast, start: s, end: s.addingTimeInterval(l + r), left: i % 3 == 0 ? l : r, right: i % 3 == 0 ? r : l))) }
+                if i % 3 != 2 { c.insert(DiaperEntry(child: uid, sample: .init(date: s.addingTimeInterval(1500), kind: [.wet, .mixed, .wet, .dirty][(d + i) % 4]))) }
+            }
+            for (h, m, len, k) in [(2, 0, 100, SleepKind.night), (5, 10, 95, .night), (10, 20, 75, .nap), (13, 15, 90, .nap), (20, 15, 100, .night), (23, 0, 95, .night)] where d > 0 || h < 9 { let s = at(d, h, m); c.insert(SleepEntry(child: uid, sample: .init(start: s, end: s.addingTimeInterval(Double(len + d % 3 * 9) * 60), kind: k, wakes: h == 2 ? 1 : 0))) }
+        }
+        for (d, g, l, h) in [(days - 3, 3110, nil, nil), (days - 9, 3290, nil, nil), (days - 16, 3560, 520, 355), (2, 3900, 535, 365)] as [(Int, Int, Int?, Int?)] where d >= 0 && d < days { let e = GrowthEntry(child: uid, date: at(d, 10)); e.grams = g; e.millimeters = l; e.headMm = h; c.insert(e) }
+        c.insert(VaccineDose(child: uid, key: "exam:j8", date: at(max(0, days - 3), 10)))
+        for d in stride(from: 0, to: min(days, 20), by: 2) { let r = RecoveryEntry(date: at(d, 8)); r.mood = [4, 3, 4, 2, 3][d / 2 % 5]; r.fatigue = [3, 4, 3, 5, 4][d / 2 % 5]; r.pain = min(4, d / 4); r.sleepHours = 5 + Double((d * 3) % 4) * 0.5; r.flow = d < 8 ? .light : .medium; r.discomforts = d % 4 == 0 ? ["Seins tendus"] : []; if d == 2 { r.note = "Première promenade tous les trois." }; if d > 0 { c.insert(r) } }
+        c.insert(Appointment(title: "Consultation postnatale", date: (today + 12).date(hour: 10, minute: 30), category: .consultation, place: "Maison des sages-femmes")); c.insert(SavedItem(kind: "story", key: "art:dodosur"))
+        try c.save()
+    }
+    /// Portrait dessiné à partir du modèle de l’app, sans photographie.
+    private static func portrait() -> Data? {
+        guard let i = UIImage(named: "bebe-40") else { return nil }
+        return UIGraphicsImageRenderer(size: CGSize(width: 500, height: 500)).jpegData(withCompressionQuality: 0.85) { ctx in UIColor(hex: 0xF6DCDA).setFill(); ctx.fill(CGRect(x: 0, y: 0, width: 500, height: 500)); i.draw(in: CGRect(x: 0, y: 0, width: 500, height: 500)) }
+    }
     /// Silhouette dessinée : aucune photographie réelle n’est utilisée.
     private static func art(_ i: Int) -> Data {
         let s = CGSize(width: 600, height: 800)

@@ -42,46 +42,6 @@ struct NutritionView: View {
     }
 }
 
-struct WellbeingView: View {
-    @Query(filter: #Predicate<SavedItem> { $0.kind == "article" }) private var saved: [SavedItem]
-    @State private var search = ""
-    private var sections: [(String, [Article])] { var o: [String] = [], d: [String: [Article]] = [:]; for a in search.isEmpty ? Library.articles : Library.searchArticles(search) { if d[a.section] == nil { o.append(a.section) }; d[a.section, default: []].append(a) }; let mine = search.isEmpty ? Library.articles.filter { a in saved.contains { $0.key == a.id } } : []; return (mine.isEmpty ? [] : [("Mes favoris", mine)]) + o.map { ($0, d[$0]!) } }
-    private func fill(_ s: String) -> (Color, Color) { switch s { case "Prévention": (Tint.sageSoft, Tint.sage); case "Bien-être": (Tint.lilac, Tint.mauve); case "Inconforts": (Tint.sand, Tint.clay); default: (Tint.blush, Tint.rose) } }
-    var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 28) {
-                if search.isEmpty { ZStack(alignment: .bottomLeading) { Image("tool-lotus").resizable().scaledToFit().frame(height: 190).frame(maxWidth: .infinity, alignment: .trailing); Text("Prendre soin\nde vous").font(.display(.largeTitle)).ink().accessibilityAddTraits(.isHeader) } }
-                if sections.isEmpty { EmptyState(art: "tool-lotus", title: "Rien sur ce sujet", text: "Essayez un mot plus simple, ou notez la question pour votre prochain rendez-vous.") }
-                ForEach(sections, id: \.0) { s, list in
-                    VStack(alignment: .leading, spacing: 12) {
-                        SectionTitle(s)
-                        ScrollView(.horizontal) { HStack(alignment: .top, spacing: 12) { ForEach(list) { a in
-                            NavigationLink(value: ToolRoute.article(a)) { VStack(alignment: .leading, spacing: 10) { Image(systemName: a.icon).font(.title2).foregroundStyle(fill(s).1); Spacer(minLength: 14); Text(a.title).font(.display(.title3, .semibold)).ink(); Text(a.summary).font(.footnote).inkSoft().lineLimit(4) }.multilineTextAlignment(.leading).padding(18).frame(width: 208, alignment: .leading).frame(minHeight: 200).background(fill(s).0, in: .rect(cornerRadius: 28, style: .continuous)) }.buttonStyle(PressStyle()).accessibilityElement(children: .combine)
-                        } }.padding(.horizontal, 20) }.scrollIndicators(.hidden).padding(.horizontal, -20)
-                    }
-                }
-            }.padding(20)
-        }.paper().navigationTitle("Bien-être").navigationBarTitleDisplayMode(.inline).searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Sommeil, nausées, douleur…")
-    }
-}
-
-struct ArticleView: View {
-    let article: Article
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                Image(systemName: article.icon).font(.system(size: 34)).foregroundStyle(Tint.rose).accessibilityHidden(true)
-                Text(article.title).font(.display(.largeTitle)).ink().accessibilityAddTraits(.isHeader)
-                Text(article.summary).font(.display(.title3, .regular)).inkSoft().lineSpacing(4)
-                Rectangle().fill(Tint.rose).frame(width: 44, height: 3)
-                ForEach(Array(article.paragraphs.enumerated()), id: \.offset) { _, p in Text(p).font(.system(.body, design: .serif)).ink().lineSpacing(7) }
-                SourceLink(id: article.ref)
-                Notice(text: "Information générale. Votre médecin ou votre sage-femme connaît votre situation.")
-            }.padding(24)
-        }.paper().navigationTitle(article.section).navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .primaryAction) { SaveButton(kind: "article", key: article.id) } }
-    }
-}
-
 struct PrematureView: View {
     @Environment(AppModel.self) private var model
     let pregnancy: Pregnancy
@@ -116,15 +76,20 @@ struct CallButton: View {
 
 struct WarningsView: View {
     let profile: Profile
+    /// Avant la naissance, ou pour la mère et le bébé ensuite.
+    var parent = false
+    @State private var newborn = true
+    private var signs: [WarningSign] { !parent ? WarningSign.all : newborn ? WarningSign.newborn : WarningSign.mother }
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 26) {
                 VStack(alignment: .leading, spacing: 14) {
                     Text("Un doute suffit pour appeler").font(.display(.largeTitle)).ink().accessibilityAddTraits(.isHeader)
                     Text("Vous ne dérangez jamais. La maternité répond jour et nuit.").inkSoft()
+                    if parent { Picker("Pour qui", selection: $newborn.animation(.snappy)) { Text("Bébé").tag(true); Text("Vous").tag(false) }.pickerStyle(.segmented).accessibilityIdentifier("warningFor") }
                     Flow(spacing: 10) { if !profile.maternityPhone.isEmpty { CallButton(number: profile.maternityPhone, label: "Ma maternité") }; CallButton(number: "15"); NavigationLink(value: ToolRoute.numbers) { Text("Tous les numéros") }.buttonStyle(SoftButtonStyle(fill: Tint.alertSoft, text: Tint.alert)) }
                 }
-                group(.emergency, "Appelez le 15 maintenant", Tint.alert, Tint.alertSoft); group(.maternity, "Appelez votre maternité, sans attendre", Tint.rose, Tint.blush); group(.soon, "Prenez un avis dans la journée", Tint.clay, Tint.sand)
+                group(.emergency, "Appelez le 15 maintenant", Tint.alert, Tint.alertSoft); group(.maternity, parent ? "Demandez un avis le jour même" : "Appelez votre maternité, sans attendre", Tint.rose, Tint.blush); group(.soon, parent ? "Parlez-en à un professionnel" : "Prenez un avis dans la journée", Tint.clay, Tint.sand)
                 Notice(text: "Cette liste ne peut pas tout prévoir. Si quelque chose vous inquiète, appelez.")
             }.padding(20)
         }.paper().navigationTitle("Quand appeler ?").navigationBarTitleDisplayMode(.inline)
@@ -132,7 +97,7 @@ struct WarningsView: View {
     private func group(_ u: WarningSign.Urgency, _ t: String, _ c: Color, _ fill: Color) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(t).font(.display(.title2)).foregroundStyle(c).accessibilityAddTraits(.isHeader).padding(.bottom, 12)
-            ForEach(WarningSign.all.filter { $0.urgency == u }) { w in
+            ForEach(signs.filter { $0.urgency == u }) { w in
                 DisclosureGroup { VStack(alignment: .leading, spacing: 4) { Text(w.detail).ink().lineSpacing(4).frame(maxWidth: .infinity, alignment: .leading); SourceLink(id: w.reference) }.padding(.top, 8) } label: { Text(w.title).font(.headline).ink().multilineTextAlignment(.leading).padding(.vertical, 6) }.tint(c).padding(16).background(fill, in: .rect(cornerRadius: 20, style: .continuous)).padding(.bottom, 8)
             }
         }
@@ -142,6 +107,7 @@ struct WarningsView: View {
 struct NumbersView: View {
     @Environment(AppModel.self) private var model
     @Bindable var profile: Profile
+    var parent = false
     @Environment(\.modelContext) private var context
     var body: some View {
         ScrollView {
@@ -151,7 +117,7 @@ struct NumbersView: View {
                     HStack { TextField("Numéro de votre maternité", text: $profile.maternityPhone).keyboardType(.phonePad).textContentType(.telephoneNumber).font(.title3).frame(minHeight: 48).accessibilityIdentifier("maternityPhone").onChange(of: profile.maternityPhone) { context.commit(model) }; if !profile.maternityPhone.isEmpty { CallButton(number: profile.maternityPhone, label: "Appeler") } }
                     Text("Demandez-le dès l’inscription. Il reste sur votre iPhone.").font(.footnote).inkSoft()
                 }.padding(20).background(Tint.blush, in: .rect(cornerRadius: 28, style: .continuous))
-                VStack(spacing: 0) { ForEach(EmergencyNumber.national) { n in
+                VStack(spacing: 0) { ForEach(EmergencyNumber.national + (parent ? EmergencyNumber.parents : [])) { n in
                     HStack(spacing: 14) { VStack(alignment: .leading, spacing: 2) { Text(n.label).font(.headline).ink(); Text(n.detail).font(.subheadline).inkSoft() }; Spacer(minLength: 8); if n.id == "114" { Link(destination: URL(string: "sms:114")!) { Text("SMS 114").font(.headline).foregroundStyle(Tint.alert).frame(minHeight: 46) } } else { CallButton(number: n.id) } }.padding(.vertical, 12).overlay(alignment: .bottom) { Rectangle().fill(Tint.line).frame(height: 1) }
                 } }
                 Notice(text: "En cas d’urgence vitale, à La Réunion comme dans l’Hexagone, composez le 15 ou le 112.")

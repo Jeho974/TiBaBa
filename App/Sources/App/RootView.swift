@@ -8,21 +8,28 @@ struct RootView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var phase
     @Query private var profiles: [Profile]
+    @Query private var journeys: [Journey]
+    @Query private var archives: [PregnancyArchive]
+    @Query private var children: [Child]
     @AppStorage(Pref.appearance) private var appearance = "system"
     @AppStorage(Pref.lock) private var lock = false
 
+    private var stage: Phase { children.isEmpty ? .pregnancy : journeys.first?.stage ?? .pregnancy }
+    private var life: LifeLine { LifeLine(current: stage == .pregnancy ? profiles.first?.pregnancy : nil, past: archives.compactMap { a in a.pregnancy.map { .init(pregnancy: $0, ended: a.ended) } }, births: children.map(\.birth)) }
     private var covered: Bool { model.locked || (phase != .active && lock) }
 
     var body: some View {
         ZStack {
-            if let p = profiles.first, let preg = p.pregnancy { MainTabs(profile: p, pregnancy: preg) } else { OnboardingView() }
+            if let p = profiles.first, let preg = p.pregnancy { if stage == .parent { ParentTabs(profile: p, pregnancy: preg) } else { MainTabs(profile: p, pregnancy: preg) } } else { OnboardingView() }
             if covered { PrivacyCover() }
             // Repère pour l’essai automatisé d’une restauration en échec.
             if model.demo, model.contextID > 0 { Text("Contexte neuf").font(.caption2).opacity(0.02).accessibilityIdentifier("contextRenewed").allowsHitTesting(false) }
         }
         .overlay(alignment: .top) { if let t = model.toast { Toast(text: t).padding(.top, 8).transition(.move(edge: .top).combined(with: .opacity)) } }
         .tint(Tint.rose)
-        .preferredColorScheme(appearance == "light" ? .light : appearance == "dark" ? .dark : nil)
+        .environment(\.lifeLine, life)
+        .onChange(of: stage, initial: true) { _, s in model.enter(s) }
+        .preferredColorScheme(model.night ? .dark : appearance == "light" ? .light : appearance == "dark" ? .dark : nil)
         .environment(\.locale, Locale(identifier: "fr_FR"))
         .onOpenURL { model.open($0) }
         .task { do { try Database.seedChecklists(context) } catch { model.say("Les listes n’ont pas pu être préparées") }; model.publish(context) }
@@ -106,6 +113,6 @@ struct LockView: View {
         if ProcessInfo.processInfo.arguments.contains("-uilock") { return }
         let c = LAContext(); var e: NSError?
         guard c.canEvaluatePolicy(.deviceOwnerAuthentication, error: &e) else { message = "Définissez un code sur votre iPhone pour protéger TiBaBa."; if e?.code == LAError.passcodeNotSet.rawValue { model.locked = false }; return }
-        c.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Accéder à votre suivi de grossesse") { ok, _ in Task { @MainActor in if ok { withAnimation { model.locked = false } } else { message = "Touchez le bouton pour réessayer." } } }
+        c.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Accéder à votre espace TiBaBa") { ok, _ in Task { @MainActor in if ok { withAnimation { model.locked = false } } else { message = "Touchez le bouton pour réessayer." } } }
     }
 }

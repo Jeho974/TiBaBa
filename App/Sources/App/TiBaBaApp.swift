@@ -11,13 +11,14 @@ import TiBaBaCore
         if let d = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .largeTitle).withDesign(.serif)?.addingAttributes([.traits: [UIFontDescriptor.TraitKey.weight: UIFont.Weight.medium]]) { UINavigationBar.appearance().largeTitleTextAttributes = [.font: UIFont(descriptor: d, size: 0)] }
         let args = ProcessInfo.processInfo.arguments
         // Les essais automatisés partent toujours d’un état vierge et n’écrivent rien de durable.
-        if args.contains("-demo") || args.contains("-uitest"), let id = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: id) }
+        if args.contains("-demo") || args.contains("-uitest"), !args.contains("-keepTimers"), let id = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: id) }
         if args.contains("-uilock") { UserDefaults.standard.set(true, forKey: Pref.lock) }
         Exports.purge()
         container = Result { try Database.container(inMemory: args.contains("-demo") || args.contains("-uitest")) }
         if case let .success(c) = container, args.contains("-demo") {
             let i = args.firstIndex(of: "-demoWeek").map { args[min($0 + 1, args.count - 1)] }
-            MainActor.assumeIsolated { try? DemoData.fill(ModelContext(c), today: Day(2026, 9, 14), week: Int(i ?? "") ?? 21) }
+            let born = args.firstIndex(of: "-demoBorn").flatMap { Int(args[min($0 + 1, args.count - 1)]) }
+            MainActor.assumeIsolated { if let born { try? DemoData.fillBorn(ModelContext(c), today: Day(2026, 9, 14), days: born, twins: args.contains("-demoTwins")); return }; try? DemoData.fill(ModelContext(c), today: Day(2026, 9, 14), week: Int(i ?? "") ?? 21) }
         }
     }
     var body: some Scene {

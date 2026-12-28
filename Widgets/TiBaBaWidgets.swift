@@ -4,7 +4,7 @@ import TiBaBaCore
 import WidgetKit
 
 @main struct TiBaBaWidgets: WidgetBundle {
-    var body: some Widget { TermWidget(); SizeWidget(); AppointmentWidget(); ContractionLive() }
+    var body: some Widget { TermWidget(); SizeWidget(); AppointmentWidget(); BabyWidget(); ContractionLive(); CareLive() }
 }
 
 struct Entry: TimelineEntry { let date: Date, snapshot: WidgetSnapshot?; var status: Pregnancy.Status? { snapshot?.pregnancy.status(on: Day(date)) } }
@@ -30,7 +30,8 @@ private struct TermView: View {
     @Environment(\.widgetFamily) private var family
     let entry: Entry
     var body: some View {
-        if let s = entry.status {
+        if let b = entry.snapshot?.baby, let a = InfantAge(birth: b.birth, on: Day(entry.date)) { BabyAge(age: a) }
+        else if let s = entry.status {
             switch family {
             case .accessoryInline: Text("\(s.amenorrhea) · J\(s.daysRemaining >= 0 ? "−" : "+")\(abs(s.daysRemaining))")
             case .accessoryCircular: Gauge(value: s.progress) { Text("SA") } currentValueLabel: { Text("\(s.weeks)").font(.system(.title2, design: .serif)) }.gaugeStyle(.accessoryCircular).containerBackground(.clear, for: .widget).accessibilityLabel("\(s.weeks) semaines d’aménorrhée")
@@ -60,7 +61,8 @@ struct SizeWidget: Widget {
 private struct SizeView: View {
     let entry: Entry
     var body: some View {
-        if let s = entry.status {
+        if let b = entry.snapshot?.baby, let a = InfantAge(birth: b.birth, on: Day(entry.date)) { BabyAge(age: a) }
+        else if let s = entry.status {
             let g = Growth.at(week: s.weeks)
             VStack(alignment: .leading, spacing: 2) {
                 if let c = SizeGuide.pick(entry.snapshot?.sizes ?? SizeKind.allCases, week: s.weeks) { Image(c.art).resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: .infinity); Text(c.name.prefix(1).uppercased() + c.name.dropFirst()).font(.system(.headline, design: .serif)).foregroundStyle(Tint.ink).lineLimit(2).minimumScaleFactor(0.8); Text([g.lengthText, "en moyenne"].compactMap { $0 }.joined(separator: " ")).font(.caption2).foregroundStyle(Tint.inkSoft) }
@@ -68,6 +70,71 @@ private struct SizeView: View {
             }.widgetURL(URL(string: "tibaba://bebe")).containerBackground(Tint.sand, for: .widget)
         } else { Missing() }
     }
+}
+
+/// Après la naissance, les widgets de terme et de taille montrent simplement l’âge. Le prénom n’y figure jamais.
+private struct BabyAge: View {
+    @Environment(\.widgetFamily) private var family
+    let age: InfantAge
+    var body: some View {
+        switch family {
+        case .accessoryInline: Text(age.text)
+        case .accessoryCircular: VStack(spacing: 0) { Image(systemName: "figure.child").font(.caption); Text(age.short).font(.system(.headline, design: .serif)).minimumScaleFactor(0.5).lineLimit(1) }.containerBackground(.clear, for: .widget).accessibilityElement(children: .ignore).accessibilityLabel(age.text)
+        case .accessoryRectangular: VStack(alignment: .leading) { Text("Bébé").font(.caption); Text(age.text).font(.system(.headline, design: .serif)) }.containerBackground(.clear, for: .widget)
+        default: VStack(alignment: .leading, spacing: 4) { Image("tool-pieds").resizable().scaledToFit().frame(maxWidth: .infinity, maxHeight: .infinity); Text(age.text).font(.system(.title3, design: .serif, weight: .semibold)).minimumScaleFactor(0.7) }.foregroundStyle(.white).containerBackground(womb, for: .widget)
+        }
+    }
+}
+
+struct BabyWidget: Widget {
+    var body: some WidgetConfiguration { StaticConfiguration(kind: "bebe", provider: Provider()) { BabyCareView(entry: $0) }.configurationDisplayName("Soins de bébé").description("Derniers repas, change et sommeil, si vous l’acceptez.").supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular]) }
+}
+private struct BabyCareView: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: Entry
+    var body: some View {
+        Group {
+            if let b = entry.snapshot?.baby {
+                if !b.showCare { note("Autorisez l’affichage des soins dans les réglages de TiBaBa.") }
+                else if family == .accessoryRectangular { VStack(alignment: .leading, spacing: 1) { small("Repas", b.lastFeed); small("Change", b.lastDiaper); if let s = b.asleepSince { small("Dort depuis", s) } }.frame(maxWidth: .infinity, alignment: .leading) }
+                else {
+                    VStack(alignment: .leading, spacing: 8) {
+                        if let a = InfantAge(birth: b.birth, on: Day(entry.date)) { Text(a.text).font(.caption.weight(.semibold)).foregroundStyle(Tint.rose) }
+                        let l = family == .systemMedium ? AnyLayout(HStackLayout(alignment: .top, spacing: 14)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                        l { line("Repas", b.lastFeed, b.nextSide.map { "Ensuite : \($0.title.lowercased())" }); line("Change", b.lastDiaper, nil); if let s = b.asleepSince { line("Dort depuis", s, nil) } }
+                        Spacer(minLength: 0)
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                }
+            } else { note("Disponible après la déclaration de naissance.") }
+        }.widgetURL(URL(string: "tibaba://suivi")).containerBackground(Tint.surface, for: .widget)
+    }
+    private func note(_ t: String) -> some View { Text(t).font(.system(.caption, design: .serif)).foregroundStyle(Tint.ink) }
+    private func time(_ d: Date?) -> String { guard let d else { return "–" }; let days = Day(entry.date) - Day(d), t = d.formatted(.dateTime.hour().minute().locale(Locale(identifier: "fr_FR"))); return days == 0 ? t : days == 1 ? "hier \(t)" : Day(d).formatted(.short) }
+    private func small(_ t: String, _ d: Date?) -> some View { HStack { Text(t); Spacer(); Text(time(d)).fontWeight(.semibold) }.font(.caption) }
+    private func line(_ t: String, _ d: Date?, _ x: String?) -> some View { VStack(alignment: .leading, spacing: 1) { Text(t).font(.caption2).foregroundStyle(Tint.inkSoft); Text(time(d)).font(.system(.headline, design: .serif)).foregroundStyle(Tint.ink).lineLimit(1).minimumScaleFactor(0.7); if let x { Text(x).font(.caption2).foregroundStyle(Tint.inkSoft).lineLimit(1) } }.frame(maxWidth: .infinity, alignment: .leading) }
+}
+
+/// Tétée ou sommeil en cours. Aucun prénom, aucune note.
+struct CareLive: Widget {
+    var body: some WidgetConfiguration {
+        ActivityConfiguration(for: CareAttributes.self) { c in
+            HStack(spacing: 16) {
+                Image(systemName: icon(c.attributes.kind)).font(.title)
+                VStack(alignment: .leading, spacing: 2) { Text(title(c.attributes.kind)).font(.subheadline); clock(c.state).font(.system(.largeTitle, design: .serif).monospacedDigit()) }
+                Spacer(); Text(c.state.detail).font(.headline)
+            }.foregroundStyle(.white).padding(18).activityBackgroundTint(Color(hex: 0x4F3A66)).activitySystemActionForegroundColor(.white).widgetURL(url(c.attributes.kind))
+        } dynamicIsland: { c in
+            DynamicIsland {
+                DynamicIslandExpandedRegion(.leading) { Image(systemName: icon(c.attributes.kind)).font(.title2).foregroundStyle(Color(hex: 0xF2A3BC)).padding(.leading, 6) }
+                DynamicIslandExpandedRegion(.center) { VStack { Text(title(c.attributes.kind)).font(.caption); clock(c.state).font(.system(.title, design: .serif).monospacedDigit()).multilineTextAlignment(.center) } }
+                DynamicIslandExpandedRegion(.bottom) { if !c.state.detail.isEmpty { Text(c.state.detail).font(.caption) } }
+            } compactLeading: { Image(systemName: icon(c.attributes.kind)).foregroundStyle(Color(hex: 0xF2A3BC)) } compactTrailing: { clock(c.state).font(.caption.monospacedDigit()).frame(maxWidth: 52) } minimal: { Image(systemName: icon(c.attributes.kind)).foregroundStyle(Color(hex: 0xF2A3BC)) }.widgetURL(url(c.attributes.kind))
+        }
+    }
+    private func icon(_ k: CareAttributes.Kind) -> String { k == .feed ? "drop.circle.fill" : "moon.fill" }
+    private func title(_ k: CareAttributes.Kind) -> String { k == .feed ? "Tétée" : "Bébé dort" }
+    private func url(_ k: CareAttributes.Kind) -> URL? { URL(string: k == .feed ? "tibaba://repas" : "tibaba://dodo") }
+    @ViewBuilder private func clock(_ s: CareAttributes.ContentState) -> some View { if let d = s.since { Text(d, style: .timer) } else { Text(Format.clock(s.elapsed)) } }
 }
 
 struct AppointmentWidget: Widget {

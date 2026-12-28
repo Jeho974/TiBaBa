@@ -22,6 +22,8 @@ struct TodayView: View {
                 VStack(spacing: 0) {
                     hero
                     VStack(alignment: .leading, spacing: 30) {
+                        if BirthRules.suggests(pregnancy, on: model.today) { arrival.rise(0) }
+                        StoryRow(stories: Stories.daily(for: status)).rise(0)
                         appointment.rise(0)
                         quick.rise(1)
                         size.rise(2)
@@ -44,6 +46,10 @@ struct TodayView: View {
         .sheet(isPresented: $settings) { SettingsView(profile: profile) }
     }
 
+    /// Proposée à partir de 36 SA, jamais déduite de la date prévue.
+    private var arrival: some View {
+        NavigationLink(value: ToolRoute.birth) { HStack(spacing: 14) { Image("tool-pieds").resizable().scaledToFit().frame(width: 64); VStack(alignment: .leading, spacing: 3) { Text("Bébé est né ?").font(.display(.title3, .semibold)).ink(); Text("Dites-le quand vous voulez : l’app s’adapte.").font(.subheadline).inkSoft() }.multilineTextAlignment(.leading); Spacer(minLength: 0); Image(systemName: "chevron.right").foregroundStyle(Tint.rose) }.padding(14).background(Tint.blush, in: .rect(cornerRadius: 26, style: .continuous)) }.buttonStyle(PressStyle()).accessibilityElement(children: .combine).accessibilityIdentifier("birthCard")
+    }
     private var remaining: String { let d = status.daysRemaining; return d > 0 ? "\(Format.plural(d, "jour")) avant la date prévue" : d == 0 ? "C’est la date prévue" : "\(Format.plural(-d, "jour")) après la date prévue" }
     private var greeting: String {
         let h = Calendar.current.component(.hour, from: model.now), hi = h < 18 ? "Bonjour" : "Bonsoir"

@@ -43,3 +43,46 @@ public enum InfantBounds {
     public static let feedMinutes = 0...240
     public static let sleepHours = 0.0...24.0
 }
+
+/// Lecture des mesures d’un enfant. Le poids s’écrit en kilos (3,25) ou en grammes (3250), les tailles en centimètres.
+public enum InfantInput {
+    private static func number(_ s: String) -> Double? {
+        let t = s.replacingOccurrences(of: ",", with: ".").filter { !$0.isWhitespace && $0 != "\u{00A0}" && $0 != "\u{202F}" }
+        guard !t.isEmpty, t.allSatisfy({ $0.isNumber || $0 == "." }), let v = Double(t), v.isFinite else { return nil }
+        return v
+    }
+    public static func grams(_ s: String) -> Int? {
+        guard let v = number(s), v < 100_000 else { return nil }
+        let g = Int((v <= 30 ? v * 1000 : v).rounded()); return InfantBounds.grams.contains(g) ? g : nil
+    }
+    public static func millimeters(_ s: String, _ range: ClosedRange<Int>) -> Int? {
+        guard let v = number(s), v < 1000 else { return nil }
+        let m = Int((v * 10).rounded()); return range.contains(m) ? m : nil
+    }
+    public static func kilos(_ g: Int) -> String { Format.decimal(Double(g) / 1000, 3) }
+    public static func centimeters(_ mm: Int) -> String { Format.decimal(Double(mm) / 10, 1) }
+}
+
+/// Situe une date dans l’histoire familiale : terme d’une grossesse passée ou en cours, sinon âge de l’enfant.
+public struct LifeLine: Equatable, Sendable {
+    public struct Past: Equatable, Sendable { public let pregnancy: Pregnancy, ended: Day; public init(pregnancy: Pregnancy, ended: Day) { self.pregnancy = pregnancy; self.ended = ended } }
+    public let current: Pregnancy?, past: [Past], births: [Day]
+    /// `current` est la grossesse en cours, `nil` après une naissance déclarée.
+    public init(current: Pregnancy?, past: [Past] = [], births: [Day] = []) { self.current = current; self.past = past; self.births = births }
+    public func pregnancy(on d: Day) -> Pregnancy? {
+        if let p = past.first(where: { d >= $0.pregnancy.origin && d < $0.ended }) { return p.pregnancy }
+        if let c = current, d >= c.origin || births.allSatisfy({ $0 > d }) { return c }
+        return births.isEmpty ? current : nil
+    }
+    public func label(_ d: Day) -> String {
+        if let p = pregnancy(on: d) { return p.status(on: d).amenorrhea }
+        guard let b = births.filter({ $0 <= d }).max(), let a = InfantAge(birth: b, on: d) else { return d.formatted(.dayMonth) }
+        return a.days == 0 ? "Jour de la naissance" : "\(a.text) après la naissance"
+    }
+    /// Titre de chapitre pour l’album : la semaine, puis les mois de l’enfant.
+    public func chapter(_ d: Day) -> String {
+        if let p = pregnancy(on: d) { return "\(p.status(on: d).weeks) SA" }
+        guard let b = births.filter({ $0 <= d }).max() else { return d.formatted(.monthYear).capitalized }
+        let m = d.wholeMonths(since: b); return m == 0 ? "Le premier mois" : "\(m) mois"
+    }
+}

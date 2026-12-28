@@ -27,12 +27,13 @@ import TiBaBaCore
         let j = try journey(context); j.stage = .parent; j.activeChild = children[0].uid; j.birthMode = mode.rawValue
         return children
     }
+    /// Dernière naissance déclarée dans l’app. Un enfant ajouté à la main n’a pas d’archive.
+    static func lastArchive(_ children: [Child]) -> String? { children.filter { !$0.archive.isEmpty }.max { $0.birthOrdinal < $1.birthOrdinal }?.archive }
     /// Annule une déclaration faite par erreur : l’app revient à la grossesse. Les soins déjà notés pour ces enfants sont supprimés, l’écran le demande avant.
     static func undo(_ context: ModelContext) throws {
         let j = try journey(context), children = try context.fetch(FetchDescriptor<Child>())
-        guard let active = children.first(where: { $0.uid == j.activeChild }) ?? children.max(by: { $0.birthOrdinal < $1.birthOrdinal }) else { j.stage = .pregnancy; return }
-        let uid = active.archive, gone = children.filter { $0.archive == uid }
-        for c in gone { try deleteCare(context, child: c.uid); context.delete(c) }
+        guard let uid = lastArchive(children) else { return }
+        for c in children where c.archive == uid { try deleteCare(context, child: c.uid); context.delete(c) }
         for a in try context.fetch(FetchDescriptor<PregnancyArchive>()) where a.uid == uid { context.delete(a) }
         j.stage = .pregnancy; j.activeChild = ""; j.birthMode = ""
     }

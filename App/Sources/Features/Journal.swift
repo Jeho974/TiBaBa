@@ -65,12 +65,13 @@ private struct MoodBar: View {
 }
 
 private struct EntryPage: View {
+    @Environment(\.lifeLine) private var life
     let entry: JournalEntry, pregnancy: Pregnancy
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
                 if let m = entry.mood { MoodFace(value: m).frame(width: 40) }
-                VStack(alignment: .leading, spacing: 2) { Text(entry.date.day.formatted(.full).capitalizedFirst).font(.display(.headline)).ink(); Text(pregnancy.status(on: entry.date.day).amenorrhea).font(.caption).inkSoft() }
+                VStack(alignment: .leading, spacing: 2) { Text(entry.date.day.formatted(.full).capitalizedFirst).font(.display(.headline)).ink(); Text(life.label(entry.date.day)).font(.caption).inkSoft() }
                 Spacer(); if entry.isMemory { Image(systemName: "bookmark.fill").foregroundStyle(Tint.rose).accessibilityLabel("Souvenir") }
             }
             if let p = entry.photos.first, let i = UIImage(data: p.data) { Image(uiImage: i).resizable().scaledToFill().frame(height: 210).frame(maxWidth: .infinity).clipShape(.rect(cornerRadius: 18, style: .continuous)).accessibilityLabel(p.caption.isEmpty ? "Photo" : p.caption) }
@@ -90,6 +91,7 @@ private struct EntryPage: View {
 
 /// Courbes tactiles : on fait glisser le doigt pour lire une valeur.
 struct TrendsView: View {
+    @Environment(\.lifeLine) private var life
     enum Metric: String, CaseIterable, Identifiable {
         case weight = "Poids", pressure = "Tension", sleep = "Sommeil", mood = "Humeur", energy = "Énergie", fatigue = "Fatigue", nausea = "Nausées", pain = "Douleurs"
         var id: String { rawValue }
@@ -133,7 +135,7 @@ struct TrendsView: View {
         let diff = p.value - s.first!.value, digits = metric == .weight || metric == .sleep ? 1 : 0
         return VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 6) { Text(p.low.map { "\(Int(p.value))/\(Int($0))" } ?? Format.decimal(p.value, digits)).font(.system(size: 46, weight: .medium, design: .serif)).foregroundStyle(metric.color).contentTransition(.numericText()); Text(metric.unit).font(.headline).inkSoft() }
-            Text("\(p.date.day.formatted(.dayMonth)) · \(pregnancy.status(on: p.date.day).amenorrhea)" + (metric == .weight && abs(diff) >= 0.05 ? " · \(diff > 0 ? "+" : "−")\(Format.decimal(abs(diff), 1)) kg sur la période" : "")).font(.subheadline).inkSoft()
+            Text("\(p.date.day.formatted(.dayMonth)) · \(life.label(p.date.day))" + (metric == .weight && abs(diff) >= 0.05 ? " · \(diff > 0 ? "+" : "−")\(Format.decimal(abs(diff), 1)) kg sur la période" : "")).font(.subheadline).inkSoft()
         }.accessibilityElement(children: .combine)
     }
     private func chart(_ m: Metric, _ s: [(date: Date, value: Double, low: Double?)], height: CGFloat) -> some View {
@@ -154,6 +156,7 @@ struct TrendsView: View {
                 if let touched, let p = s.min(by: { abs($0.date.timeIntervalSince(touched)) < abs($1.date.timeIntervalSince(touched)) }) { RuleMark(x: .value("Date", p.date)).foregroundStyle(Tint.inkSoft.opacity(0.5)).lineStyle(.init(lineWidth: 1)); PointMark(x: .value("Date", p.date), y: .value(m.rawValue, p.value)).foregroundStyle(m.color).symbolSize(130) }
             }
             .chartYScale(domain: range).chartXSelection(value: $touched)
+            .chartPlotStyle { $0.padding(.leading, 14) }
             .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { _ in AxisValueLabel(format: .dateTime.day().month(.abbreviated).locale(Locale(identifier: "fr_FR"))).foregroundStyle(Tint.inkSoft) } }
             .chartYAxis { AxisMarks(position: .trailing, values: .automatic(desiredCount: 4)) { _ in AxisGridLine().foregroundStyle(Tint.line); AxisValueLabel().foregroundStyle(Tint.inkSoft) } }
             .frame(height: height).sensoryFeedback(.selection, trigger: touched.map { Day($0) })
@@ -162,6 +165,7 @@ struct TrendsView: View {
 }
 
 private struct AlbumView: View {
+    @Environment(\.lifeLine) private var life
     @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     let profile: Profile, pregnancy: Pregnancy, entries: [JournalEntry], photos: [Photo]
@@ -169,7 +173,7 @@ private struct AlbumView: View {
     @State private var working = false
     @State private var big: Photo?
     private var belly: [Photo] { photos.filter { $0.kind == "belly" } }
-    private var weeks: [(Int, [Photo])] { Dictionary(grouping: photos) { pregnancy.status(on: $0.date.day).weeks }.sorted { $0.key > $1.key }.map { ($0.key, $0.value) } }
+    private var weeks: [(String, [Photo])] { Dictionary(grouping: photos) { life.chapter($0.date.day) }.sorted { ($0.value.last?.date ?? .distantPast) > ($1.value.last?.date ?? .distantPast) }.map { ($0.key, $0.value) } }
 
     var body: some View {
         if photos.isEmpty && !entries.contains(where: \.isMemory) {
@@ -179,7 +183,7 @@ private struct AlbumView: View {
                 if belly.count > 1 { Comparison(photos: belly, pregnancy: pregnancy) }
                 ForEach(weeks, id: \.0) { w, list in
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("\(w) SA").font(.display(.title2)).ink().accessibilityAddTraits(.isHeader)
+                        Text(w).font(.display(.title2)).ink().accessibilityAddTraits(.isHeader)
                         LazyVGrid(columns: list.count == 1 ? [GridItem()] : [GridItem(spacing: 8), GridItem()], spacing: 8) { ForEach(list) { p in
                             Button { big = p } label: { PhotoTile(photo: p, height: list.count == 1 ? 260 : 190) }.buttonStyle(PressStyle())
                         } }
@@ -211,13 +215,14 @@ private struct PhotoTile: View {
 }
 /// Avant / après, à faire glisser.
 private struct Comparison: View {
+    @Environment(\.lifeLine) private var life
     let photos: [Photo], pregnancy: Pregnancy
     @State private var cut = 0.5
     @State private var left = 0
     private var a: Photo { photos[min(left, photos.count - 2)] }; private var b: Photo { photos.last! }
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack { Text("Le ventre qui pousse").font(.display(.title2)).ink(); Spacer(); if photos.count > 2 { Menu { ForEach(0..<photos.count - 1, id: \.self) { i in Button(pregnancy.status(on: photos[i].date.day).amenorrhea) { left = i } } } label: { Label("Avant", systemImage: "chevron.up.chevron.down").font(.subheadline.weight(.semibold)).frame(minHeight: 44) } } }
+            HStack { Text("Le ventre qui pousse").font(.display(.title2)).ink(); Spacer(); if photos.count > 2 { Menu { ForEach(0..<photos.count - 1, id: \.self) { i in Button(life.label(photos[i].date.day)) { left = i } } } label: { Label("Avant", systemImage: "chevron.up.chevron.down").font(.subheadline.weight(.semibold)).frame(minHeight: 44) } } }
             GeometryReader { g in
                 ZStack(alignment: .leading) {
                     pic(b, g.size); pic(a, g.size).mask(alignment: .leading) { Rectangle().frame(width: g.size.width * cut) }
@@ -229,9 +234,10 @@ private struct Comparison: View {
         }
     }
     private func pic(_ p: Photo, _ s: CGSize) -> some View { Group { if let i = UIImage(data: p.data) { Image(uiImage: i).resizable().scaledToFill() } else { Tint.sunken } }.frame(width: s.width, height: s.height).clipped() }
-    private func label(_ p: Photo) -> some View { Text(pregnancy.status(on: p.date.day).amenorrhea).font(.caption.weight(.semibold)).foregroundStyle(Color(hex: 0x3E2338)).padding(.horizontal, 11).padding(.vertical, 6).background(.white.opacity(0.9), in: .capsule) }
+    private func label(_ p: Photo) -> some View { Text(life.label(p.date.day)).font(.caption.weight(.semibold)).foregroundStyle(Color(hex: 0x3E2338)).padding(.horizontal, 11).padding(.vertical, 6).background(.white.opacity(0.9), in: .capsule) }
 }
 private struct PhotoSheet: View {
+    @Environment(\.lifeLine) private var life
     @Bindable var photo: Photo; let pregnancy: Pregnancy
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -243,7 +249,7 @@ private struct PhotoSheet: View {
                 if let i = UIImage(data: photo.data) { Image(uiImage: i).resizable().scaledToFit().clipShape(.rect(cornerRadius: 22, style: .continuous)).accessibilityLabel("Photo") }
                 TextField("Légende", text: $photo.caption, axis: .vertical).font(.display(.title3)).multilineTextAlignment(.center)
                 Spacer(minLength: 0)
-            }.padding(20).paper().navigationTitle(pregnancy.status(on: photo.date.day).amenorrhea).navigationBarTitleDisplayMode(.inline)
+            }.padding(20).paper().navigationTitle(life.label(photo.date.day)).navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Supprimer", role: .destructive) { confirm = true } }; ToolbarItem(placement: .confirmationAction) { Button("OK") { if context.commit(model) { dismiss() } } } }
                 .confirmationDialog("Supprimer cette photo ?", isPresented: $confirm, titleVisibility: .visible) { Button("Supprimer", role: .destructive) { dismiss(); context.delete(photo); context.commit(model) } }
         }

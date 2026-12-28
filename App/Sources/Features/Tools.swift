@@ -4,10 +4,16 @@ import TiBaBaCore
 
 enum ToolRoute: Hashable {
     case kicks, contractions, checklist(ChecklistKind), names, leave, countdown, warnings, numbers, nutrition, wellbeing, article(Article), premature, partner, sources, scans, dossier
+    case stories, gallery, birth, memories, agenda, feeds, diapers, sleep, growth, vaccines, recovery
+    var isCare: Bool { switch self { case .feeds, .diapers, .sleep, .growth, .vaccines, .recovery: true; default: false } }
 }
 
 struct ToolDestination: View {
     let route: ToolRoute, profile: Profile, pregnancy: Pregnancy
+    @Environment(AppModel.self) private var model
+    @Environment(\.lifeLine) private var life
+    private var parent: Bool { model.phase == .parent }
+    private var moment: LibraryMoment { if parent, let b = life.births.max() { return .age(max(0, model.today - b)) }; let s = pregnancy.status(on: model.today); return .week(s.guideWeek, s.days) }
     var body: some View {
         switch route {
         case .kicks: KicksView()
@@ -16,16 +22,27 @@ struct ToolDestination: View {
         case .names: NamesView()
         case .leave: LeaveView(profile: profile, pregnancy: pregnancy)
         case .countdown: CountdownView(pregnancy: pregnancy)
-        case .warnings: WarningsView(profile: profile)
-        case .numbers: NumbersView(profile: profile)
+        case .warnings: WarningsView(profile: profile, parent: parent)
+        case .numbers: NumbersView(profile: profile, parent: parent)
         case .nutrition: NutritionView()
-        case .wellbeing: WellbeingView()
+        case .wellbeing: LibraryView(moment: moment)
         case let .article(a): ArticleView(article: a)
         case .premature: PrematureView(pregnancy: pregnancy)
         case .partner: PartnerView(profile: profile, pregnancy: pregnancy)
         case .sources: SourcesView()
         case .scans: ScansView(pregnancy: pregnancy)
         case .dossier: DossierView(pregnancy: pregnancy)
+        case .stories: StoryLibrary()
+        case .gallery: EchoGallery(week: parent ? 0 : pregnancy.status(on: model.today).guideWeek)
+        case .birth: BirthView(profile: profile, pregnancy: pregnancy)
+        case .memories: MemoriesView()
+        case .agenda: AgendaView(profile: profile, pregnancy: pregnancy, embedded: true)
+        case .feeds: FeedsView()
+        case .diapers: DiapersView()
+        case .sleep: BabySleepView()
+        case .growth: BabyGrowthView()
+        case .vaccines: VaccinesView()
+        case .recovery: RecoveryView(profile: profile)
         }
     }
 }
@@ -57,7 +74,8 @@ struct ToolsView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         SectionTitle("Comprendre")
                         line("Alimentation", "Oui, prudence ou à éviter", "tool-assiette", .nutrition)
-                        line("Bien-être", "Sommeil, inconforts, accouchement", "tool-lotus", .wellbeing)
+                        line("Bibliothèque", "\(Library.articles.count) articles sourcés", "tool-lotus", .wellbeing)
+                        line("Lire une échographie", "Galerie d’images de synthèse", "tool-appareil", .gallery)
                         line("Prématurité", "Repères et signes à connaître", "tool-biberon", .premature)
                     }
                     VStack(alignment: .leading, spacing: 4) {
@@ -65,6 +83,7 @@ struct ToolsView: View {
                         line("Démarches", progressText(.admin), "tool-dossier", .checklist(.admin))
                         line("Congés", "Maternité, paternité, naissance", "tool-calendrier", .leave)
                         line("Personnes à prévenir", progressText(.people), "tool-enveloppe", .checklist(.people))
+                        if BirthRules.canDeclare(pregnancy, on: model.today) { line("Bébé est né", "Passer à la vie avec bébé", "tool-pieds", .birth) }
                         line("Compte à rebours", "\(max(0, pregnancy.status(on: model.today).daysRemaining)) jours", "tool-sablier", .countdown)
                     }
                 }.padding(.horizontal, 20).padding(.top, 6).padding(.bottom, 30)

@@ -3,7 +3,7 @@ import SwiftUI
 import TiBaBaCore
 import WidgetKit
 
-enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal, tools }
+enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, care, journal, tools }
 
 /// État de session : jour courant, navigation, verrouillage. Les données durables vivent dans SwiftData.
 @MainActor @Observable final class AppModel {
@@ -14,6 +14,17 @@ enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal,
     var babyPanel: String?
     var toolPath = NavigationPath()
     var todayPath = NavigationPath()
+    var carePath = NavigationPath()
+    /// Écran sombre pendant les soins de nuit, le temps de la session.
+    var night = false
+    /// Étape de vie connue de la navigation. Change uniquement après une déclaration.
+    private(set) var phase = Phase.pregnancy
+    private var startURL: URL?
+    func enter(_ p: Phase) {
+        let changed = p != phase; phase = p; if p == .pregnancy { night = false }
+        if p == .parent, tab == .agenda { tab = .today }; if p == .pregnancy, tab == .care { tab = .today }
+        if let u = startURL { startURL = nil; if changed { todayPath = .init(); toolPath = .init(); open(u) } }
+    }
     var locked: Bool
     var toast: String?
     /// L’app est au premier plan : le déverrouillage peut être proposé.
@@ -21,7 +32,7 @@ enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal,
     var unlockAsked = false
     /// Change quand le contexte SwiftData doit être abandonné avec ses modifications en attente ; l’interface est alors reconstruite.
     private(set) var contextID = 0
-    func renewContext() { toolPath = .init(); todayPath = .init(); contextID += 1 }
+    func renewContext() { toolPath = .init(); todayPath = .init(); carePath = .init(); contextID += 1 }
     let demo: Bool
     private let fixedDay: Day?
     /// Instance vivante, pour les raccourcis Siri qui ouvrent un écran.
@@ -33,7 +44,7 @@ enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal,
         today = fixedDay ?? Day(.now)
         locked = UserDefaults.standard.bool(forKey: Pref.lock) && !arguments.contains("-uitest")
         // Captures d’écran : ouvre directement un écran donné.
-        if let i = arguments.firstIndex(of: "-open"), i + 1 < arguments.count, let u = URL(string: "tibaba://" + arguments[i + 1]) { open(u) }
+        if let i = arguments.firstIndex(of: "-open"), i + 1 < arguments.count, let u = URL(string: "tibaba://" + arguments[i + 1]) { startURL = u; open(u) }
         Self.current = self
     }
     var now: Date { fixedDay?.date(hour: 10) ?? .now }
@@ -43,8 +54,8 @@ enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal,
     func open(_ url: URL) {
         guard url.scheme == "tibaba" else { return }
         switch url.host() ?? "" {
-        case "agenda": tab = .agenda
-        case "bebe": tab = .baby; let path = url.pathComponents.filter { $0 != "/" }; babyWeek = path.first.flatMap(Int.init).flatMap { (1...42).contains($0) ? $0 : nil }; babyPanel = path.last.flatMap { Int($0) == nil ? $0 : nil }
+        case "agenda": if phase == .parent { show(.agenda) } else { tab = .agenda }
+        case "bebe": tab = .baby; if phase == .parent { return }; let path = url.pathComponents.filter { $0 != "/" }; babyWeek = path.first.flatMap(Int.init).flatMap { (1...42).contains($0) ? $0 : nil }; babyPanel = path.last.flatMap { Int($0) == nil ? $0 : nil }
         case "journal": tab = .journal
         case "mouvements": tab = .tools; toolPath = NavigationPath([ToolRoute.kicks])
         case "contractions": tab = .tools; toolPath = NavigationPath([ToolRoute.contractions])
@@ -52,18 +63,30 @@ enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal,
         case "outils": tab = .tools; toolPath = .init()
         case "prenoms": show(.names)
         case "alimentation": show(.nutrition)
-        case "bienetre": show(.wellbeing)
+        case "bienetre", "bibliotheque": show(.wellbeing)
+        case "article": if let a = Library.article(url.lastPathComponent) { show(.article(a)) }
+        case "galerie": show(.gallery)
+        case "histoires": show(.stories)
+        case "naissance": show(.birth)
+        case "souvenirs": show(.memories)
+        case "suivi": tab = phase == .parent ? .care : .tools; carePath = .init()
+        case "repas": show(.feeds)
+        case "changes": show(.diapers)
+        case "dodo": show(.sleep)
+        case "croissance": show(.growth)
+        case "vaccins": show(.vaccines)
+        case "retablissement": show(.recovery)
         case "conges": show(.leave)
         case "parent": show(.partner)
         case "echographies": show(.scans)
         case "consultation": show(.dossier)
         case "valise": show(.checklist(.bag))
         case "rebours": show(.countdown)
-        case "semaine": tab = .today; if let w = Int(url.lastPathComponent), (1...42).contains(w) { todayPath = NavigationPath([w]) }
+        case "semaine": tab = .today; if phase == .pregnancy, let w = Int(url.lastPathComponent), (1...42).contains(w) { todayPath = NavigationPath([w]) }
         default: tab = .today; todayPath = NavigationPath()
         }
     }
-    func show(_ route: ToolRoute) { toolPath = NavigationPath([route]); tab = .tools }
+    func show(_ route: ToolRoute) { if phase == .parent, route.isCare { carePath = NavigationPath([route]); tab = .care; return }; toolPath = NavigationPath([route]); tab = .tools }
 
     func say(_ text: String) {
         withAnimation(.snappy) { toast = text }

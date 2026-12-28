@@ -13,16 +13,18 @@ jobs:
   shots:
     name: ${{ matrix.name }}
     runs-on: macos-26
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
         include:
-          - { name: clair, device: iPhone 17 Pro, look: light, args: "", only: "" }
-          - { name: sombre, device: iPhone 17 Pro, look: dark, args: "", only: "" }
-          - { name: petit, device: iPhone 17e, look: light, args: "", only: "test01Onboarding test02Today test03Baby test05Agenda test07Tools" }
-          - { name: grand-texte, device: iPhone 17 Pro Max, look: light, args: "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL", only: "test01Onboarding test02Today test05Agenda test06Journal test07Tools" }
+          - { name: clair-1, device: iPhone 17 Pro, look: light, args: "", only: "test01Onboarding test02Today test03Baby test04BabyPanels test04Week test05Agenda test06Journal test07Tools" }
+          - { name: clair-2, device: iPhone 17 Pro, look: light, args: "", only: "test08Partner test09Food test10Settings test11Stories test12Birth test13ParentHome test14Care test15Growth test16Recovery test17Twins" }
+          - { name: sombre-1, device: iPhone 17 Pro, look: dark, args: "", only: "test01Onboarding test02Today test03Baby test04BabyPanels test04Week test05Agenda test06Journal test07Tools" }
+          - { name: sombre-2, device: iPhone 17 Pro, look: dark, args: "", only: "test08Partner test09Food test10Settings test11Stories test12Birth test13ParentHome test14Care test15Growth test16Recovery test17Twins" }
+          - { name: petit, device: iPhone 17e, look: light, args: "", only: "test01Onboarding test02Today test04BabyPanels test11Stories test12Birth test13ParentHome test14Care test15Growth test16Recovery" }
+          - { name: grand-texte, device: iPhone 17 Pro Max, look: light, args: "-UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL", only: "test02Today test04BabyPanels test11Stories test12Birth test13ParentHome test14Care test15Growth test16Recovery test07Tools" }
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with: { persist-credentials: false }

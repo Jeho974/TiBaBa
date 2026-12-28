@@ -87,3 +87,19 @@ final class ParenthoodBackupTests: XCTestCase {
         XCTAssertNil(try JSONDecoder().decode(WidgetSnapshot.self, from: Data(old.utf8)).baby)
     }
 }
+
+final class LifeLineTests: XCTestCase {
+    func testLabelsAcrossTwoPregnancies() {
+        let a = Pregnancy(dating: .lastPeriod(Day(2026, 1, 1), cycle: 28)), b = Pregnancy(dating: .lastPeriod(Day(2028, 1, 1), cycle: 28)), birth = Day(2026, 10, 1)
+        let l = LifeLine(current: b, past: [.init(pregnancy: a, ended: birth)], births: [birth])
+        XCTAssertEqual(l.label(Day(2026, 1, 15)), a.status(on: Day(2026, 1, 15)).amenorrhea); XCTAssertEqual(l.label(birth), "Jour de la naissance"); XCTAssertEqual(l.label(birth + 3), "3 jours après la naissance"); XCTAssertEqual(l.label(Day(2028, 2, 1)), b.status(on: Day(2028, 2, 1)).amenorrhea)
+        XCTAssertEqual(l.chapter(birth + 5), "Le premier mois"); XCTAssertEqual(l.chapter(birth.adding(months: 3)), "3 mois")
+        XCTAssertEqual(LifeLine(current: a).label(Day(2025, 12, 1)), a.status(on: Day(2025, 12, 1)).amenorrhea)
+    }
+    func testInfantInput() {
+        XCTAssertEqual(InfantInput.grams("3,25"), 3250); XCTAssertEqual(InfantInput.grams("3 250"), 3250); XCTAssertEqual(InfantInput.grams("0,9"), 900)
+        for bad in ["", "abc", "0", "-3", "3,2,5", "99999999999999999999", "31"] { XCTAssertNil(InfantInput.grams(bad), bad) }
+        XCTAssertEqual(InfantInput.millimeters("50,5", InfantBounds.millimeters), 505); XCTAssertNil(InfantInput.millimeters("505", InfantBounds.millimeters)); XCTAssertNil(InfantInput.millimeters("5", InfantBounds.headMm))
+        XCTAssertEqual(InfantInput.kilos(3250), "3,25"); XCTAssertEqual(InfantInput.centimeters(505), "50,5")
+    }
+}

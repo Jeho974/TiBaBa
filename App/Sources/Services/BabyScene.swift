@@ -8,18 +8,18 @@ struct BabyLook: Equatable {
         var id: String { rawValue }
         var title: String { switch self { case .rose: "Rosée"; case .sand: "Sable"; case .amber: "Ambrée"; case .brown: "Brune"; case .ebony: "Ébène" } }
         /// Multiplie la texture d’origine.
-        var tint: UIColor { UIColor(hex: switch self { case .rose: 0xFFFFFF; case .sand: 0xF0D6BE; case .amber: 0xCFA585; case .brown: 0x9A6F56; case .ebony: 0x6A473A }) }
-        var swatch: Color { Color(hex: switch self { case .rose: 0xF1B7A4; case .sand: 0xE3B48F; case .amber: 0xC08A64; case .brown: 0x8A5A42; case .ebony: 0x5A372B }) }
+        var tint: UIColor { let h: UInt32 = switch self { case .rose: 0xFFFFFF; case .sand: 0xF0D6BE; case .amber: 0xCFA585; case .brown: 0x9A6F56; case .ebony: 0x6A473A }; return UIColor(hex: h) }
+        var swatch: Color { let h: UInt32 = switch self { case .rose: 0xF1B7A4; case .sand: 0xE3B48F; case .amber: 0xC08A64; case .brown: 0x8A5A42; case .ebony: 0x5A372B }; return Color(hex: h) }
     }
     enum Iris: String, CaseIterable, Identifiable { case slate = "ardoise", brown = "brun", hazel = "noisette", green = "vert"
         var id: String { rawValue }
         var title: String { switch self { case .slate: "Ardoise"; case .brown: "Bruns"; case .hazel: "Noisette"; case .green: "Verts" } }
-        var color: UIColor { UIColor(hex: switch self { case .slate: 0x4A5563; case .brown: 0x4A2C1C; case .hazel: 0x7C5A2E; case .green: 0x4F6B45 }) }
+        var color: UIColor { let h: UInt32 = switch self { case .slate: 0x4A5563; case .brown: 0x4A2C1C; case .hazel: 0x7C5A2E; case .green: 0x4F6B45 }; return UIColor(hex: h) }
     }
     enum Hair: String, CaseIterable, Identifiable { case brown = "chatain", dark = "noir", blond, red = "roux", none = "aucun"
         var id: String { rawValue }
         var title: String { switch self { case .brown: "Châtain"; case .dark: "Noir"; case .blond: "Blond"; case .red: "Roux"; case .none: "Aucun" } }
-        var color: UIColor { UIColor(hex: switch self { case .brown, .none: 0x5B3A28; case .dark: 0x1C1412; case .blond: 0xC79F63; case .red: 0xA4532A }) }
+        var color: UIColor { let h: UInt32 = switch self { case .brown, .none: 0x5B3A28; case .dark: 0x1C1412; case .blond: 0xC79F63; case .red: 0xA4532A }; return UIColor(hex: h) }
     }
     enum Light: String, CaseIterable, Identifiable { case soft = "douce", dawn = "aube", night = "nuit"
         var id: String { rawValue }
