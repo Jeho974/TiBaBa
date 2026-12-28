@@ -111,7 +111,7 @@ struct DossierView: View {
             VStack(alignment: .leading, spacing: 24) {
                 Text("Ma prochaine consultation").font(.display(.largeTitle)).ink().accessibilityAddTraits(.isHeader)
                 Text("Ce que vous avez noté, réuni au même endroit. À montrer sur votre iPhone, ou à envoyer si vous le souhaitez.").inkSoft().lineSpacing(3)
-                HStack(spacing: 10) {
+                Flow(spacing: 10) {
                     NavigationLink(value: ToolRoute.checklist(.questions)) { Label("Mes questions", systemImage: "square.and.pencil") }.buttonStyle(SoftButtonStyle())
                     ShareLink(item: Dossier.text(p)) { Label("Envoyer", systemImage: "square.and.arrow.up") }.buttonStyle(SoftButtonStyle()).accessibilityIdentifier("shareDossier")
                 }

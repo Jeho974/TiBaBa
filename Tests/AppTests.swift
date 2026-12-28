@@ -80,6 +80,28 @@ import TiBaBaCore
         for k in kids { c.insert(DiaperEntry(child: k.uid, sample: .init(date: stamp, kind: .wet))) }; try c.save(); let other = kids[1].uid
         try Birth.remove(kids[0], context: c); try c.save(); XCTAssertEqual(try Birth.journey(c).activeChild, other); XCTAssertEqual(try c.fetch(FetchDescriptor<DiaperEntry>()).map(\.child), [other]); XCTAssertEqual(try Birth.journey(c).stage, .parent)
     }
+    /// Un enfant ajouté à la main n’a pas de grossesse archivée : annuler une déclaration ne doit pas le toucher.
+    func testUndoKeepsAChildAddedByHand() throws {
+        let c = try full(), p = try XCTUnwrap(c.fetch(FetchDescriptor<Profile>()).first), elder = Child(name: "Aînée", birth: Day(2027, 1, 13)); c.insert(elder)
+        try Birth.declare(newborns(), on: Day(2027, 1, 12), mode: .vaginal, profile: p, today: Day(2027, 1, 13), context: c); try c.save()
+        try Birth.undo(c); try c.save(); XCTAssertEqual(try c.fetch(FetchDescriptor<Child>()).map(\.name), ["Aînée"]); XCTAssertEqual(try Birth.journey(c).stage, .pregnancy)
+        try Birth.undo(c); XCTAssertEqual(try c.fetchCount(FetchDescriptor<Child>()), 1)
+    }
+    /// Les écrans d’après la naissance s’affichent avec beaucoup de données, avec un minimum, et sans aucune donnée de soin.
+    func testParentScreensRender() throws {
+        for days in [0, 3, 18, 400] {
+            let c = try context(); try DemoData.fillBorn(c, today: Day(2026, 9, 14), days: days, twins: days == 18); let p = try XCTUnwrap(c.fetch(FetchDescriptor<Profile>()).first), preg = try XCTUnwrap(p.pregnancy)
+            if days == 3 { try Birth.deleteCare(c); try c.save() }
+            let m = AppModel(arguments: ["-demo"]); m.enter(.parent)
+            for r in [ToolRoute.feeds, .diapers, .sleep, .growth, .vaccines, .recovery, .memories, .agenda, .warnings, .numbers, .wellbeing, .stories, .gallery] {
+                let h = UIHostingController(rootView: NavigationStack { ToolDestination(route: r, profile: p, pregnancy: preg) }.modelContext(c).environment(m)), w = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844)); w.rootViewController = h; w.isHidden = false; h.view.layoutIfNeeded(); RunLoop.main.run(until: .now + 0.05); w.isHidden = true
+            }
+        }
+    }
+    func testCareExportHasOneLinePerEvent() throws {
+        let c = try context(); try DemoData.fillBorn(c, today: Day(2026, 9, 14), days: 5); let b = try Database.backup(c, now: stamp), x = try XCTUnwrap(b.parenthood), n = x.feeds.count + x.diapers.count + x.sleeps.count + x.growth.count
+        XCTAssertGreaterThan(n, 40); XCTAssertEqual(b.careCSV().components(separatedBy: "\r\n").count, n + 2)
+    }
     func testParentBackupIsComplete() throws {
         let c = try full(), prefs = suite("parent"), other = suite("parent2"), p = try XCTUnwrap(c.fetch(FetchDescriptor<Profile>()).first), k = try Birth.declare(newborns(), on: Day(2027, 1, 12), mode: .cesarean, profile: p, today: Day(2027, 1, 12), context: c)[0]
         k.photo = try c.fetch(FetchDescriptor<Photo>()).first?.data; prefs.set("ambre", forKey: Pref.skin); prefs.set("animal", forKey: Pref.sizes)
@@ -238,6 +260,12 @@ import TiBaBaCore
         m.open(URL(string: "tibaba://contractions")!); XCTAssertEqual(m.tab, .tools); XCTAssertEqual(m.toolPath.count, 1)
         m.open(URL(string: "https://example.com/agenda")!); XCTAssertEqual(m.tab, .tools)
         m.open(URL(string: "tibaba://semaine/99")!); XCTAssertEqual(m.todayPath.count, 0)
+    }
+    func testNavigationFollowsTheStageOfLife() {
+        let m = AppModel(arguments: ["-demo"]); m.tab = .agenda; m.enter(.parent); XCTAssertEqual(m.tab, .today)
+        for u in ["repas", "changes", "dodo", "croissance", "vaccins", "retablissement"] { m.tab = .today; m.open(URL(string: "tibaba://" + u)!); XCTAssertEqual(m.tab, .care, u); XCTAssertEqual(m.carePath.count, 1, u) }
+        m.open(URL(string: "tibaba://agenda")!); XCTAssertEqual(m.tab, .tools); m.tab = .care; m.night = true; m.enter(.pregnancy); XCTAssertEqual(m.tab, .today); XCTAssertFalse(m.night)
+        let cold = AppModel(arguments: ["-demo", "-open", "repas"]); cold.enter(.parent); XCTAssertEqual(cold.tab, .care); XCTAssertEqual(cold.toolPath.count, 0)
     }
     func testEveryIllustrationExists() {
         for w in BabyArt.stages { XCTAssertNotNil(UIImage(named: String(format: "bebe-%02d", w))); XCTAssertNotNil(Bundle.main.url(forResource: String(format: "bebe-%02d", w), withExtension: "usdz"), "\(w)") }

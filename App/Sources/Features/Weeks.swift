@@ -6,6 +6,7 @@ struct WeekView: View {
     @Environment(AppModel.self) private var model
     let profile: Profile, pregnancy: Pregnancy
     @State var week: Int
+    @AppStorage(Pref.sizes) private var sizes = ""
     private var g: WeekGuide { Library.week(week) }
     private var steps: [CareStep] {
         let span = pregnancy.start(ofWeek: week)...(pregnancy.start(ofWeek: week) + 6)
@@ -46,6 +47,10 @@ struct WeekView: View {
             if let l = s.lengthText {
                 Text([l + " " + s.measure.label, s.weightText.map { $0 + " environ" }].compactMap { $0 }.joined(separator: ", ")).font(.subheadline.weight(.semibold)).foregroundStyle(Tint.rose)
                 Text("Moyennes, à titre de repère.").font(.caption).inkSoft()
+                if let i = SizeGuide.pick(SizeGuide.kinds(sizes), week: week) {
+                    HStack(spacing: 14) { Image(i.art).resizable().scaledToFit().frame(width: 74, height: 74).accessibilityHidden(true); VStack(alignment: .leading, spacing: 3) { Text("À peu près comme \(i.name)").font(.display(.headline)).ink(); Text("Repère : \(i.length)").font(.footnote).inkSoft() }; Spacer(minLength: 0) }
+                        .padding(12).background(Tint.sand, in: .rect(cornerRadius: 24, style: .continuous)).accessibilityElement(children: .combine).accessibilityIdentifier("weekSize")
+                }
             }
         }.padding(.top, 4)
     }
