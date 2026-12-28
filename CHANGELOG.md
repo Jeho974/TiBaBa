@@ -8,7 +8,7 @@ TiBaBa accompagne maintenant la grossesse, la naissance et les premiers mois. Le
 - **42 modèles 3D**, un par semaine, au lieu de douze.
 - **Mouvements** : bras, jambes, mains, tête, posture et yeux selon le stade. Pause, arrêt, retour à la position de départ, respect de « Réduire les animations ».
 - **Apparence** : teintes de peau, yeux, cheveux, lumière et environnement utérin au choix.
-- **Dix organes et systèmes** à isoler, avec leur développement semaine par semaine.
+- **Neuf organes et systèmes** à isoler, avec leur développement semaine par semaine.
 - **Galerie d’échographies de synthèse** : 18 planches 2D et 3D avec repères.
 - **Tailles** : fruits, légumes ou animaux, en alternance ou au choix.
 

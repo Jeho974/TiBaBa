@@ -4,8 +4,8 @@ Application iPhone qui accompagne la grossesse, la naissance et les premiers moi
 
 > TiBaBa informe et organise. Ce n’est pas un dispositif médical et elle ne remplace pas un professionnel de santé. En cas de doute, appelez votre maternité ou le 15.
 
-![Accueil, tableau de bord, bébé en 3D et guide de la semaine](docs/captures/1.jpg)
-![Agenda, courbes, outils et alimentation](docs/captures/2.jpg)
+![Accueil de grossesse, bébé en 3D, organes et guide de la semaine](docs/captures/1.jpg)
+![Accueil après la naissance, tétée en cours, croissance et vaccins](docs/captures/2.jpg)
 
 _Captures du simulateur, avec des données fictives._
 

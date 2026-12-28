@@ -28,7 +28,7 @@
 | Moteur, contenus, migration, sauvegarde | 73 tests sous Linux |
 | Compilation, installation et lancement (iOS 26, simulateur) | `ios-ci.yml` |
 | Application et parcours, iOS 26 | `ios-tests.yml` : 42 tests unitaires et 34 parcours, aucun échec |
-| Application et parcours, iOS 18 | `ios-compat.yml` : à lancer |
+| Application et parcours, iOS 18 | `ios-compat.yml` : 42 tests unitaires et 34 parcours, aucun échec |
 | Passage d’une base 1.0.2 à la 2.0 sans perte | `testMigrationFrom102KeepsEverything` |
 | Écrans en clair, sombre, petit écran et grand texte | Captures relues (`ios-screenshots.yml`) |
 | Archive et IPA non signés | `ios-release.yml` |
