@@ -1,32 +1,61 @@
 # Avancement
 
-État au 28 décembre 2026, version 1.0.2 (branche de travail ; dernière version publiée : 1.0.1).
+État au 28 décembre 2026, version 2.0.0 (branche de travail ; dernière version publiée : 1.0.2).
 
-## Fait et vérifié
+## Les seize évolutions de la 2.0
+| Évolution | État |
+|---|---|
+| Bébé en 3D, 42 semaines | 42 modèles USDZ animés, chargés à la demande, image de secours |
+| Animations du bébé | Activables, pause, retour au départ ; arrêtées par « Réduire les animations » |
+| Apparence du bébé | Teinte, yeux, duvet et lumière, facultatifs, présentés comme esthétiques |
+| Organes et anatomie | 9 systèmes, 50 étapes sourcées, transparence, isolement, comparaison |
+| Galerie d’échographies | 18 repères pédagogiques dessinés pour l’app, séparés des échographies personnelles |
+| Tailles comparées | 63 objets : fruits, légumes, animaux |
+| Histoires du jour | Composées chaque jour à partir des contenus sourcés, une par thème |
+| Conseils | 294, un par jour de grossesse |
+| Bibliothèque | 241 articles, recherche, filtres, favoris, temps de lecture, source et statut de validation |
+| Déclaration de naissance | Confirmation manuelle, archive, jumeaux, annulation |
+| Rétablissement de la mère | Notes, graphiques, rendez-vous, signes qui doivent faire appeler |
+| Allaitement et biberons | Minuteur par sein, tirage, biberon, historique, export |
+| Changes | Saisie en deux touches, résumé sur 24 heures |
+| Sommeil de bébé | Minuteur et historique, règles de couchage |
+| Croissance | Mesures et courbes, sans percentile |
+| Vaccins et examens | Calendrier français 2026, vingt examens, rendez-vous |
+
+## Vérifications
 | Élément | Vérification |
 |---|---|
-| Moteur de datation, congés, croissance, contenus | 51 tests sous Linux |
-| Compilation, installation et lancement (iOS 26.5, simulateur) | `ios-ci.yml` |
-| iOS 18 (simulateur) : 25 tests unitaires et 19 parcours | `ios-compat.yml` |
-| Persistance, sauvegarde, effacement, PDF, rappels, contrastes, liens | 25 tests unitaires de l’app |
-| Parcours principaux et audit d’accessibilité | 19 tests d’interface |
-| Écrans en clair, sombre, petit écran et grand texte | Captures relues une à une |
+| Moteur, contenus, migration, sauvegarde | 73 tests sous Linux |
+| Compilation, installation et lancement (iOS 26, simulateur) | `ios-ci.yml` |
+| Application et parcours, iOS 26 | `ios-tests.yml` : en cours |
+| Application et parcours, iOS 18 | `ios-compat.yml` : à lancer |
+| Passage d’une base 1.0.2 à la 2.0 sans perte | `testMigrationFrom102KeepsEverything` |
+| Écrans en clair, sombre, petit écran et grand texte | Captures relues (`ios-screenshots.yml`) |
 | Archive et IPA non signés | `ios-release.yml` |
-| Release `v1.0.1` publiée | IPA et archive retéléchargés, empreintes conformes |
+
+## Performances
+Mesurées sur les simulateurs de GitHub, en configuration Debug. Un iPhone réel sera plus rapide, mais aucun n’a été mesuré.
+
+| Mesure | 1.0.2 | 2.0.0 |
+|---|---|---|
+| Lancement, moyenne de trois | 4,36 s | 4,34 s |
+| IPA non signé | 27 Mo | à construire |
+| Chargement d’un modèle 3D (6, 12, 24, 40 SA) | non mesuré | 0,17 à 0,28 s |
+| Mémoire avant puis après les 42 modèles | non mesuré | 151 puis 157 Mo |
+| Cinq recherches dans la bibliothèque | sans objet | 0,70 s avant optimisation |
 
 ## Fait, mais à vérifier sur un iPhone réel
-Face ID, Santé, Calendrier, appareil photo, réception des notifications, activité en direct et Dynamic Island, Siri, widgets sur l’écran d’accueil, fluidité de la 3D. Les simulateurs iOS 18 et iOS 26.5 ont été essayés, aucun iPhone.
+Face ID, Santé, Calendrier, appareil photo, réception des notifications, activités en direct et Dynamic Island, Siri, widgets sur l’écran d’accueil, fluidité et chauffe de la 3D. Aucun iPhone n’a été essayé.
 
 ## Reste à faire
-- **Relecture par un professionnel de santé** avant toute diffusion publique.
-- Relire en entier les pages d’Ameli, de l’Anses, le calendrier vaccinal du ministère et la page « Chikungunya et grossesse » de l’ARS : ces sites refusent la lecture automatique (voir `SOURCES.md`).
-- **Audit du 28 décembre 2026, points non traités** : revue spécialisée des modèles 3D et revue clinique (personnes qualifiées requises), partage entre deux iPhone (compte Apple Developer payant), mode après la naissance et mode pause (à concevoir).
+- **Relecture par un professionnel de santé** des articles, des conseils, des signes d’alerte et des calendriers. Aucune n’a eu lieu.
+- **Relecture anatomique** des 42 modèles et des organes par une personne qualifiée. Aucune n’a eu lieu.
+- Relire en entier les pages connues seulement par extraits (liste dans `docs/AUDIT.md`) : Ameli, NCBI, Anses et d’autres refusent la lecture automatique.
 - Signature et installation (voir README). La voie GitHub Actions signée n’a jamais été exécutée.
-- Synchronisation avec le deuxième parent : étudiée dans `ARCHITECTURE.md`, non activée. Elle demande un compte Apple Developer payant. Aujourd’hui, le partage se fait par un résumé envoyé à la main.
-- En très grand texte, le bouton « Mes questions » de l’écran Consultation se coupe sur trois lignes.
 
 ## Limites assumées
-- Le bébé 3D est une représentation artistique, pas une image médicale.
-- Tailles et poids sont des moyennes. Le développement semaine par semaine n’est pas rattaché à une source officielle unique.
+- Pas d’app Apple Watch ni de synchronisation entre deux parents : hors du périmètre de la 2.0.
+- Le bébé 3D est une représentation artistique, pas une image médicale. Ses gestes sont décoratifs.
+- Tailles et poids sont des moyennes. La croissance de l’enfant s’affiche sans percentile : la courbe du carnet de santé fait foi.
 - Calendrier et Santé ne sont pas réactivés par une restauration : ils dépendent d’autorisations propres à chaque iPhone.
 - Les sens des prénoms sont donnés à titre indicatif et n’ont pas été vérifiés un par un.

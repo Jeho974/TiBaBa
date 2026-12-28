@@ -18,6 +18,11 @@ Le journal de *iOS Screenshots* contient chaque image réduite : une ligne `@@IM
 - Dans un dépôt public, les artefacts sont téléchargeables par tout compte GitHub. N’y déposer aucun fichier signé en clair.
 - RealityKit masque les faces vues de dos. `Tools/build_baby.py` refuse donc un maillage retourné : sans ce contrôle, l’app montre l’intérieur du modèle.
 
+- iOS ignore une feuille demandée avant l’affichage de la fenêtre : `present{}` attend 0,6 s.
+- RealityKit rend les teintes en valeurs linéaires : les tests comparent donc des valeurs linéaires.
+- Un travail « cancelled » sans étape lancée signifie qu’aucun Mac n’était libre. Relancer avec `gh api -X POST repos/Jeho974/TiBaBa/actions/runs/ID/rerun-failed-jobs`.
+- Après une modification de `Tools/content`, lancer `build_content.py` puis `audit.py` : le second refait le tableau de `SOURCES.md` et `docs/AUDIT.md`.
+
 ## Suite possible
 Voir la section « Reste à faire » de `PROGRESS.md`.
 
