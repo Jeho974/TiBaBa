@@ -74,7 +74,7 @@ struct AppointmentEditor: View {
                     Button { importing = true } label: { Label("Ajouter un fichier", systemImage: "doc.badge.plus") }
                 }
                 if let error { Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Tint.alert) } }
-                if existing != nil { Section { Button("Supprimer ce rendez-vous", role: .destructive) { confirm = true } } }
+                if existing != nil { Section { Button("Supprimer ce rendez-vous", role: .destructive) { confirm = true }.foregroundStyle(Tint.alert) } }
             }.listRowBackground(Tint.surface) }
             .scrollContentBackground(.hidden).paper()
             .navigationTitle("Rendez-vous").navigationBarTitleDisplayMode(.inline)
