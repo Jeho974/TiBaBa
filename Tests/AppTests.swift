@@ -28,6 +28,7 @@ import TiBaBaCore
         // Le contexte ne retient pas son conteneur : il faut le garder le temps de la lecture.
         let reopened = try Database.container(url: url)
         XCTAssertEqual(try reopened.mainContext.fetchCount(FetchDescriptor<JournalEntry>()), 1)
+        reopened.mainContext.insert(ScanMeasure(date: .now)); try reopened.mainContext.save(); XCTAssertEqual(try reopened.mainContext.fetchCount(FetchDescriptor<ScanMeasure>()), 1)
         withExtendedLifetime(reopened) {}
         XCTAssertEqual(TiBaBaMigrations.stages.count, TiBaBaMigrations.schemas.count - 1)
     }
@@ -40,18 +41,56 @@ import TiBaBaCore
         let f = Attachment(name: "r.pdf", data: Data([1, 2]), isImage: false); c.insert(f); f.appointment = a; try c.save()
         XCTAssertEqual(a.attachments.count, 1); c.delete(a); try c.save()
         XCTAssertEqual(try c.fetchCount(FetchDescriptor<Attachment>()), 0)
+        XCTAssertEqual(try c.fetchCount(FetchDescriptor<ScanMeasure>()), 0); XCTAssertEqual(try c.fetchCount(FetchDescriptor<SavedItem>()), 0)
     }
     func testJournalCascadeDeletesPhotos() throws {
         let c = try context(), e = JournalEntry(date: .now); c.insert(e); let p = Photo(kind: "belly", date: .now, data: Data([1])); c.insert(p); p.entry = e; try c.save()
         c.delete(e); try c.save(); XCTAssertEqual(try c.fetchCount(FetchDescriptor<Photo>()), 0)
     }
-    func testBackupRoundTrip() throws {
+    private func suite(_ n: String) -> UserDefaults { let d = UserDefaults(suiteName: "test-" + n)!; d.removePersistentDomain(forName: "test-" + n); return d }
+    private let stamp = Date(timeIntervalSince1970: 1_790_000_000)
+    /// Une base remplie de tout ce que l’app sait enregistrer.
+    private func full() throws -> ModelContext {
         let c = try context(); try DemoData.fill(c, today: Day(2026, 9, 14), week: 21)
-        let one = try Database.backup(c, now: Date(timeIntervalSince1970: 1_000)), data = try one.json(), read = try Backup.read(data)
-        let d = try context(); try Database.restore(read, into: d)
-        let two = try Database.backup(d, now: Date(timeIntervalSince1970: 1_000))
-        XCTAssertEqual(two.pregnancy, one.pregnancy); XCTAssertEqual(two.appointments.count, one.appointments.count); XCTAssertEqual(two.journal.map(\.weightKg), one.journal.map(\.weightKg))
-        XCTAssertEqual(two.kicks.count, one.kicks.count); XCTAssertEqual(two.contractions.count, one.contractions.count); XCTAssertEqual(two.checklists, one.checklists); XCTAssertEqual(two.favoriteNames, one.favoriteNames)
+        let p = try XCTUnwrap(c.fetch(FetchDescriptor<Profile>()).first); p.babySex = "f"; p.childrenAlready = 2; p.inReunion = false; p.redate(to: Pregnancy(dating: .dueDate(Day(2027, 1, 20))))
+        let a = try XCTUnwrap(c.fetch(FetchDescriptor<Appointment>(predicate: #Predicate { $0.stepID == "echo2" })).first); a.reminder = 120
+        let f = Attachment(name: "compte-rendu.pdf", data: Data((0..<2000).map { UInt8($0 % 251) }), isImage: false); c.insert(f); f.appointment = a
+        try c.save(); return c
+    }
+    /// La restauration doit rendre exactement ce qui a été sauvegardé : photos, documents, rappels et réglages compris.
+    func testBackupIsComplete() throws {
+        let c = try full(), from = suite("from"); from.set("dark", forKey: Pref.appearance); from.set(false, forKey: Pref.weekly); from.set(true, forKey: Pref.lock)
+        let one = try Database.backup(c, now: stamp, defaults: from); XCTAssertGreaterThan(one.photoCount, 0); XCTAssertEqual(one.fileCount, 1); XCTAssertEqual(one.scans?.count, 1); XCTAssertEqual(one.saved?.count, 2)
+        let d = try context(), to = suite("to"); try Database.restore(Backup.read(one.json()), into: d, defaults: to)
+        XCTAssertEqual(try Database.backup(d, now: stamp, defaults: to), one)
+    }
+    /// Une panne au dernier moment laisse la base d’origine intacte.
+    func testFailedRestoreChangesNothing() throws {
+        struct Broken: Error {}
+        let c = try full(), prefs = suite("rollback"), before = try Database.backup(c, now: stamp, defaults: prefs)
+        var other = Backup(exportedAt: stamp); other.pregnancy = Pregnancy(dating: .dueDate(Day(2027, 5, 1))); other.parentName = "Autre"; other.settings = .init(appearance: "dark", weekly: false, discreet: true, reminders: true, lock: true)
+        XCTAssertThrowsError(try Database.restore(other, into: c, defaults: prefs) { throw Broken() })
+        XCTAssertEqual(try Database.backup(c, now: stamp, defaults: prefs), before); XCTAssertNil(prefs.string(forKey: Pref.appearance))
+        try Database.restore(other, into: c, defaults: prefs); XCTAssertEqual(try c.fetch(FetchDescriptor<Profile>()).map(\.parentName), ["Autre"]); XCTAssertEqual(try c.fetchCount(FetchDescriptor<Photo>()), 0)
+    }
+    func testDamagedPhotoIsRefusedBeforeAnyChange() throws {
+        let c = try full(), before = try c.fetchCount(FetchDescriptor<JournalEntry>()); var b = try Database.backup(c, now: stamp); b.loosePhotos = [.init(kind: "belly", date: stamp, caption: "", data: Data("pas une image".utf8))]
+        XCTAssertThrowsError(try Database.restore(b, into: c, defaults: suite("photo"))) { XCTAssertEqual($0 as? Backup.ReadError, .invalid("photos")) }; XCTAssertEqual(try c.fetchCount(FetchDescriptor<JournalEntry>()), before)
+    }
+    /// Un ancien fichier ne retire jamais le verrouillage et remet les listes en place.
+    func testRestoreKeepsLockAndRefillsChecklists() throws {
+        let c = try full(), prefs = suite("lock"); prefs.set(true, forKey: Pref.lock)
+        var b = Backup(exportedAt: stamp); b.pregnancy = Pregnancy(dating: .dueDate(Day(2027, 5, 1))); b.settings = .init(appearance: "system", weekly: true, discreet: false, reminders: false, lock: false)
+        try Database.restore(b, into: c, defaults: prefs); XCTAssertTrue(prefs.bool(forKey: Pref.lock)); XCTAssertEqual(try c.fetchCount(FetchDescriptor<CheckItem>()), Library.checklists.count)
+    }
+    func testExportsArePurged() throws {
+        let u = try Exports.write(Data([1]), name: "a/b.pdf"); XCTAssertEqual(u.lastPathComponent, "a-b.pdf"); Exports.purge(olderThan: 3600); XCTAssertTrue(FileManager.default.fileExists(atPath: u.path)); Exports.purge(); XCTAssertFalse(FileManager.default.fileExists(atPath: u.path))
+    }
+    func testDossierOnlyRepeatsWhatWasEntered() throws {
+        let c = try full(), p = try XCTUnwrap(c.fetch(FetchDescriptor<Profile>()).first?.pregnancy)
+        let parts = Dossier.parts(pregnancy: p, today: Day(2026, 9, 14), journal: try c.fetch(FetchDescriptor<JournalEntry>()), scans: try c.fetch(FetchDescriptor<ScanMeasure>()), questions: [])
+        XCTAssertEqual(parts.map(\.title), ["Grossesse", "Poids, 28 derniers jours", "Tension, 28 derniers jours", "Symptômes notés, 28 derniers jours", "Échographies"]); XCTAssertTrue(Dossier.text(parts).contains("poids estimé 405 g"))
+        XCTAssertEqual(Dossier.parts(pregnancy: p, today: Day(2026, 9, 14), journal: [], scans: [], questions: []).count, 1)
     }
     func testEraseRemovesEverything() throws {
         let c = try context(); try DemoData.fill(c, today: Day(2026, 9, 14), week: 21); try Database.eraseAll(c)

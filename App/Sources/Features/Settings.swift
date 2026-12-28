@@ -47,11 +47,11 @@ struct SettingsView: View {
                     if HealthSync.available { Toggle("Enregistrer poids et tension dans Santé", isOn: Binding(get: { health }, set: { on in if on { Task { health = await HealthSync.requestAccess(); if !health { refused = "Santé" } } } else { health = false } })) }
                 } header: { header("Apps Apple") }
                 Section {
-                    ShareLink(item: ExportFile(kind: .json, context: context), preview: SharePreview("Sauvegarde TiBaBa")) { Label("Exporter toutes mes données", systemImage: "square.and.arrow.up") }
+                    ShareLink(item: ExportFile(kind: .json, context: context), preview: SharePreview("Sauvegarde TiBaBa")) { Label("Sauvegarder toutes mes données", systemImage: "square.and.arrow.up") }
                     ShareLink(item: ExportFile(kind: .csv, context: context), preview: SharePreview("Journal TiBaBa")) { Label("Exporter le journal en tableau", systemImage: "tablecells") }
                     Button { importing = true } label: { Label("Restaurer une sauvegarde", systemImage: "arrow.down.doc") }
                     Button(role: .destructive) { erase = true } label: { Label("Effacer toutes mes données", systemImage: "trash") }.accessibilityIdentifier("eraseAll")
-                } header: { header("Vos données") } footer: { Text("Un export contient des informations de santé en clair : gardez-le dans un endroit sûr. Les photos et documents n’en font pas partie, l’album PDF permet de garder les photos.") }
+                } header: { header("Vos données") } footer: { Text("La sauvegarde contient tout : suivi, journal, photos, documents et réglages. Elle est lisible par toute personne qui a le fichier : gardez-la dans un endroit sûr.") }
                 if let error { Section { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Tint.alert) } }
                 Section {
                     NavigationLink("Politique de confidentialité") { PrivacyView() }; NavigationLink("Sources") { SourcesView() }
@@ -60,21 +60,21 @@ struct SettingsView: View {
             }.listRowBackground(Tint.surface) }
             .scrollContentBackground(.hidden).paper().navigationTitle("Réglages").navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("OK") { dismiss() }.accessibilityIdentifier("closeSettings") } }
-            .onDisappear { if profile.modelContext != nil { try? context.save(); model.publish(context) } }
+            .onDisappear { if profile.modelContext != nil { context.commit(model); model.publish(context) } }
             .confirmationDialog("Effacer toutes vos données ?", isPresented: $erase, titleVisibility: .visible) { Button("Tout effacer", role: .destructive, action: eraseAll) } message: { Text("Journal, photos, rendez-vous, listes et réglages seront supprimés de cet iPhone. Cette action est définitive.") }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.json], onCompletion: read)
-            .alert("Remplacer vos données actuelles ?", isPresented: Binding(get: { restore != nil }, set: { if !$0 { restore = nil } }), presenting: restore) { b in Button("Remplacer", role: .destructive) { apply(b) }; Button("Annuler", role: .cancel) {} } message: { b in Text("Sauvegarde du \(b.exportedAt.day.formatted()). Les photos et documents actuels seront supprimés, car ils ne sont pas dans le fichier.") }
+            .alert("Remplacer vos données actuelles ?", isPresented: Binding(get: { restore != nil }, set: { if !$0 { restore = nil } }), presenting: restore) { b in Button("Remplacer", role: .destructive) { apply(b) }; Button("Annuler", role: .cancel) {} } message: { b in Text("Sauvegarde du \(b.exportedAt.day.formatted()) : \(b.contents). Ce que contient l’app aujourd’hui sera remplacé.\(b.isPartial ? " Ce fichier vient d’une ancienne version : il ne contient ni photos, ni documents, et ceux de l’app seront supprimés." : "")") }
             .alert("Accès refusé", isPresented: Binding(get: { refused != nil }, set: { if !$0 { refused = nil } })) { Button("Ouvrir les réglages iOS") { if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) } }; Button("Plus tard", role: .cancel) {} } message: { Text("Autorisez \(refused ?? "") pour TiBaBa dans les réglages de l’iPhone.") }
         }
     }
     private func header(_ t: String) -> some View { Text(t).font(.display(.headline)).ink().textCase(nil) }
-    private func copyAll() { let now = Date.now; for a in (try? context.fetch(FetchDescriptor<Appointment>(predicate: #Predicate { $0.date >= now }))) ?? [] { try? CalendarSync.shared.save(a) }; try? context.save() }
+    private func copyAll() { let now = Date.now; for a in (try? context.fetch(FetchDescriptor<Appointment>(predicate: #Predicate { $0.date >= now }))) ?? [] { do { try CalendarSync.shared.save(a) } catch { model.say("Un rendez-vous n’a pas pu être copié dans Calendrier") } }; context.commit(model) }
     private func read(_ r: Result<URL, Error>) {
         guard case let .success(u) = r else { error = "Le fichier n’a pas pu être ouvert."; return }
         let ok = u.startAccessingSecurityScopedResource(); defer { if ok { u.stopAccessingSecurityScopedResource() } }
-        do { restore = try Backup.read(Data(contentsOf: u)); error = nil } catch Backup.ReadError.newerVersion { error = "Cette sauvegarde vient d’une version plus récente de TiBaBa. Mettez l’app à jour." } catch { self.error = "Ce fichier n’est pas une sauvegarde TiBaBa lisible. Rien n’a été modifié." }
+        do { restore = try Backup.read(Data(contentsOf: u)); error = nil } catch Backup.ReadError.newerVersion { error = "Cette sauvegarde vient d’une version plus récente de TiBaBa. Mettez l’app à jour." } catch let Backup.ReadError.invalid(what) { error = "Cette sauvegarde est abîmée (\(what)). Rien n’a été modifié." } catch { self.error = "Ce fichier n’est pas une sauvegarde TiBaBa lisible. Rien n’a été modifié." }
     }
-    private func apply(_ b: Backup) { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { do { try Database.restore(b, into: context); model.publish(context); model.say("Sauvegarde restaurée") } catch { model.say("La restauration a échoué") } } }
+    private func apply(_ b: Backup) { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { do { try Database.restore(b, into: context); if UserDefaults.standard.bool(forKey: Pref.reminders) { Task { if await !Reminders.requestAccess() { UserDefaults.standard.set(false, forKey: Pref.reminders) }; model.publish(context) } }; model.publish(context); model.say("Sauvegarde restaurée") } catch { model.say("La restauration a échoué. Vos données n’ont pas changé.") } } }
     private func eraseAll() { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { Wipe.run(context: context, model: model) } }
 }
 
@@ -108,7 +108,7 @@ struct RedateView: View {
                     let s = draft.pregnancy.status(on: model.today)
                     VStack(alignment: .leading, spacing: 4) { Text(s.amenorrhea).font(.display(.largeTitle)).foregroundStyle(Tint.rose); Text("Terme le \(draft.pregnancy.dueDate.formatted())").ink(); if let old = profile.pregnancy, old.dueDate != draft.pregnancy.dueDate { let d = draft.pregnancy.dueDate - old.dueDate; Text("\(Format.plural(abs(d), "jour")) plus \(d > 0 ? "tard" : "tôt") que la datation actuelle").font(.subheadline).inkSoft() } }.padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Tint.blush, in: .rect(cornerRadius: 26, style: .continuous))
                 }
-                Button("Enregistrer") { profile.redate(to: draft.pregnancy); try? context.save(); model.publish(context); model.say("Datation mise à jour"); dismiss() }.buttonStyle(MainButtonStyle()).disabled(draft.pregnancy.validate(on: model.today) != nil || draft.pregnancy == profile.pregnancy).accessibilityIdentifier("saveDating")
+                Button("Enregistrer") { profile.redate(to: draft.pregnancy); if context.commit(model, "Datation mise à jour") { model.publish(context); dismiss() } }.buttonStyle(MainButtonStyle()).disabled(draft.pregnancy.validate(on: model.today) != nil || draft.pregnancy == profile.pregnancy).accessibilityIdentifier("saveDating")
                 if !profile.history.isEmpty { VStack(alignment: .leading, spacing: 10) { SectionTitle("Datations précédentes"); ForEach(Array(profile.history.enumerated()), id: \.offset) { _, p in VStack(alignment: .leading, spacing: 2) { Text(p.dating.kind.title).font(.headline).ink(); Text("Terme le \(p.dueDate.formatted())").font(.subheadline).inkSoft() } } } }
                 SourceLink(id: "terme")
             }.padding(20)
@@ -123,8 +123,7 @@ struct ExportFile: Transferable {
     static var transferRepresentation: some TransferRepresentation { FileRepresentation(exportedContentType: .data) { SentTransferredFile(try await $0.write()) } }
     @MainActor func write() throws -> URL {
         let b = try Database.backup(context), day = Day(.now).formatted(.iso)
-        let u = URL.temporaryDirectory.appending(path: kind == .json ? "TiBaBa-sauvegarde-\(day).json" : "TiBaBa-journal-\(day).csv")
-        try (kind == .json ? b.json() : Data(("\u{FEFF}" + b.journalCSV()).utf8)).write(to: u, options: [.atomic, .completeFileProtection]); return u
+        return try Exports.write(kind == .json ? b.json() : Data(b.journalCSV().utf8), name: kind == .json ? "TiBaBa-sauvegarde-\(day).json" : "TiBaBa-journal-\(day).csv")
     }
 }
 
@@ -134,7 +133,7 @@ struct PrivacyView: View {
         ("Ce que l’app enregistre", "Ce que vous saisissez : datation, prénoms, rendez-vous, journal, photos, listes. Ces fichiers sont chiffrés par iOS lorsque l’iPhone est verrouillé."),
         ("Les autorisations", "Notifications, Calendrier, Santé et appareil photo ne sont demandés que lorsque vous activez la fonction. Vous pouvez les retirer dans les réglages de l’iPhone. Les photos choisies sont copiées dans l’app, sans leur position GPS."),
         ("Sauvegardes", "Si vous sauvegardez votre iPhone avec iCloud ou un ordinateur, les données de TiBaBa peuvent en faire partie, selon vos réglages Apple."),
-        ("Partage", "Les exports, l’album et les résumés partent uniquement vers la personne ou l’app que vous choisissez."),
+        ("Partage", "Les exports, l’album et les résumés partent uniquement vers la personne ou l’app que vous choisissez. Les copies préparées pour un partage sont effacées de l’app ensuite."),
         ("Liens", "Ouvrir une source affiche un site officiel dans votre navigateur. Ce site applique ses propres règles."),
         ("Effacer", "Réglages, « Effacer toutes mes données » supprime tout de l’app. Les éléments déjà copiés dans Calendrier ou Santé se suppriment dans ces apps.")]
     var body: some View { ScrollView { VStack(alignment: .leading, spacing: 24) { Text("Votre intimité, chez vous").font(.display(.largeTitle)).ink().accessibilityAddTraits(.isHeader); ForEach(parts, id: \.0) { t, d in VStack(alignment: .leading, spacing: 6) { Text(t).font(.display(.title3, .semibold)).foregroundStyle(Tint.rose); Text(d).ink().lineSpacing(5) } } }.padding(24) }.paper().navigationTitle("Confidentialité").navigationBarTitleDisplayMode(.inline) }

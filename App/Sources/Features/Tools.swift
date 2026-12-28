@@ -3,7 +3,7 @@ import SwiftUI
 import TiBaBaCore
 
 enum ToolRoute: Hashable {
-    case kicks, contractions, checklist(ChecklistKind), names, leave, countdown, warnings, numbers, nutrition, wellbeing, article(Article), premature, partner, sources
+    case kicks, contractions, checklist(ChecklistKind), names, leave, countdown, warnings, numbers, nutrition, wellbeing, article(Article), premature, partner, sources, scans, dossier
 }
 
 struct ToolDestination: View {
@@ -24,6 +24,8 @@ struct ToolDestination: View {
         case .premature: PrematureView(pregnancy: pregnancy)
         case .partner: PartnerView(profile: profile, pregnancy: pregnancy)
         case .sources: SourcesView()
+        case .scans: ScansView(pregnancy: pregnancy)
+        case .dossier: DossierView(pregnancy: pregnancy)
         }
     }
 }
@@ -44,6 +46,12 @@ struct ToolsView: View {
                         hero("Mouvements", "Compter les coups", "tool-pieds", .kicks, Tint.blush)
                         hero("Contractions", "Chronométrer", "tool-chrono", .contractions, Tint.lilac)
                     }
+                    VStack(alignment: .leading, spacing: 4) {
+                        SectionTitle("Ma consultation")
+                        line("Résumé à montrer", "Questions, mesures et symptômes notés", "tool-bulle", .dossier)
+                        line("Échographies", "Les mesures de votre compte rendu", "tool-parchemin", .scans)
+                    }
+                    partner
                     prepare
                     names
                     VStack(alignment: .leading, spacing: 4) {
@@ -56,11 +64,9 @@ struct ToolsView: View {
                         SectionTitle("S’organiser")
                         line("Démarches", progressText(.admin), "tool-dossier", .checklist(.admin))
                         line("Congés", "Maternité, paternité, naissance", "tool-calendrier", .leave)
-                        line("Questions au médecin", progressText(.questions), "tool-bulle", .checklist(.questions))
                         line("Personnes à prévenir", progressText(.people), "tool-enveloppe", .checklist(.people))
                         line("Compte à rebours", "\(max(0, pregnancy.status(on: model.today).daysRemaining)) jours", "tool-sablier", .countdown)
                     }
-                    partner
                 }.padding(.horizontal, 20).padding(.top, 6).padding(.bottom, 30)
             }
             .paper().navigationTitle("Outils")
@@ -130,10 +136,10 @@ struct ToolsView: View {
     private var partner: some View {
         NavigationLink(value: ToolRoute.partner) {
             VStack(spacing: 6) {
-                Image("tool-coeurs").resizable().scaledToFit().frame(height: 120)
+                Image("tool-coeurs").resizable().scaledToFit().frame(height: 84)
                 Text(profile.partnerName.isEmpty ? "L’espace du deuxième parent" : "L’espace \(profile.partnerName.withDe)").font(.display(.title2)).foregroundStyle(.white)
                 Text("Quoi dire, quoi faire, quoi préparer.").font(.subheadline).foregroundStyle(.white.opacity(0.92))
-            }.multilineTextAlignment(.center).padding(24).frame(maxWidth: .infinity).background(LinearGradient(colors: [Color(hex: 0x6E4A86), Color(hex: 0xA8476A)], startPoint: .topLeading, endPoint: .bottomTrailing), in: .rect(cornerRadius: 34, style: .continuous))
+            }.multilineTextAlignment(.center).padding(18).frame(maxWidth: .infinity).background(LinearGradient(colors: [Color(hex: 0x6E4A86), Color(hex: 0xA8476A)], startPoint: .topLeading, endPoint: .bottomTrailing), in: .rect(cornerRadius: 34, style: .continuous))
         }.buttonStyle(PressStyle()).accessibilityElement(children: .combine).accessibilityIdentifier("partnerSpace")
     }
 }

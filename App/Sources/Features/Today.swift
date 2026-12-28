@@ -6,6 +6,7 @@ struct TodayView: View {
     @Environment(AppModel.self) private var model
     let profile: Profile, pregnancy: Pregnancy
     @Query(sort: \Appointment.date) private var appointments: [Appointment]
+    @Query(sort: \ScanMeasure.date, order: .reverse) private var scans: [ScanMeasure]
     @State private var settings = false
     @State private var scrolled = false
 
@@ -20,11 +21,11 @@ struct TodayView: View {
                 VStack(spacing: 0) {
                     hero
                     VStack(alignment: .leading, spacing: 30) {
-                        size.rise(0)
-                        duo.rise(1)
-                        if let tip = Library.tip(for: status) { TipQuote(tip: tip).rise(2) }
-                        appointment.rise(3)
-                        quick.rise(4)
+                        appointment.rise(0)
+                        quick.rise(1)
+                        size.rise(2)
+                        duo.rise(3)
+                        if let tip = Library.tip(for: status) { TipQuote(tip: tip).rise(4) }
                         journey.rise(5)
                         Notice(text: "TiBaBa informe et accompagne, sans remplacer un professionnel de santé. En cas de doute, appelez votre maternité ou le 15.")
                     }
@@ -42,6 +43,7 @@ struct TodayView: View {
         .sheet(isPresented: $settings) { SettingsView(profile: profile) }
     }
 
+    private var remaining: String { let d = status.daysRemaining; return d > 0 ? "\(Format.plural(d, "jour")) avant la date prévue" : d == 0 ? "C’est la date prévue" : "\(Format.plural(-d, "jour")) après la date prévue" }
     private var greeting: String {
         let h = Calendar.current.component(.hour, from: model.now), hi = h < 18 ? "Bonjour" : "Bonsoir"
         return profile.parentName.isEmpty ? hi : "\(hi) \(profile.parentName)"
@@ -59,25 +61,26 @@ struct TodayView: View {
                     }
                     Spacer()
                     Button { settings = true } label: { Image(systemName: "gearshape").font(.title3).frame(width: 46, height: 46).glassIfAvailable(Circle()).environment(\.colorScheme, .dark) }.accessibilityLabel("Réglages").accessibilityIdentifier("settings")
-                }.padding(.horizontal, 20).padding(.top, 66)
+                }.padding(.horizontal, 20).padding(.top, 62)
                 ZStack {
                     ProgressRing(progress: status.progress).padding(8)
-                    Button { model.babyWeek = nil; model.tab = .baby } label: { Floating { BabyImage(week: status.weeks) }.padding(28) }.buttonStyle(PressStyle()).accessibilityLabel("Voir \(profile.babyLabel) en 3D")
-                }.frame(height: 340).padding(.horizontal, 20).padding(.top, 4)
+                    Button { model.babyWeek = nil; model.tab = .baby } label: { Floating { BabyImage(week: status.weeks) }.padding(22) }.buttonStyle(PressStyle()).accessibilityLabel("Voir \(profile.babyLabel) en 3D")
+                }.frame(height: 246).padding(.horizontal, 20)
                 NavigationLink(value: status.guideWeek) {
                     VStack(spacing: 6) {
                         Text(status.amenorrhea).font(.system(size: 46, weight: .medium, design: .serif)).minimumScaleFactor(0.6).lineLimit(1).contentTransition(.numericText())
                         Text("\(status.gestation) · \(status.monthLabel) · \(status.trimester.title)").font(.subheadline.weight(.medium)).multilineTextAlignment(.center)
+                        Text(remaining).font(.subheadline.weight(.semibold))
                         HStack(spacing: 6) { Text(guide.title); Image(systemName: "chevron.right").imageScale(.small) }.font(.display(.headline)).padding(.top, 2)
                     }
                 }.buttonStyle(PressStyle()).accessibilityIdentifier("weekLink")
-                    .accessibilityLabel("\(status.weeks) semaines d’aménorrhée et \(status.days) jours, \(status.monthLabel), \(status.trimester.title). Ouvrir la semaine : \(guide.title)")
+                    .accessibilityLabel("\(status.weeks) semaines d’aménorrhée et \(status.days) jours, \(status.monthLabel), \(status.trimester.title). \(remaining). Ouvrir la semaine : \(guide.title)")
             }.foregroundStyle(.white).shadow(color: Color(hex: 0x4A1D38).opacity(0.5), radius: 8).padding(.bottom, 62)
         }
     }
 
     @ViewBuilder private var size: some View {
-        let g = Growth.at(day: status.elapsed)
+        let g = Growth.at(week: status.guideWeek)
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .center, spacing: 6) {
                 VStack(alignment: .leading, spacing: 8) {
@@ -95,7 +98,8 @@ struct TodayView: View {
                     if let w = g.weightText { Rectangle().fill(Tint.line).frame(width: 1, height: 44).padding(.horizontal, 18); measure(w, "poids moyen") }
                     Spacer(minLength: 0)
                 }
-                Text("Moyennes à ce terme, et non des mesures de votre bébé.").font(.caption).inkSoft()
+                Text("Moyennes à \(g.week) SA, et non des mesures de votre bébé.").font(.caption).inkSoft()
+                if let s = scans.first, let v = s.grams { NavigationLink(value: ToolRoute.scans) { HStack { Text("À l’échographie du \(s.date.day.formatted(.dayMonth)) : \(v) g estimés").font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading); Image(systemName: "chevron.right").imageScale(.small) }.foregroundStyle(Tint.mauve).frame(minHeight: 44) }.buttonStyle(PressStyle()) }
             }
         }
     }
@@ -132,7 +136,7 @@ struct TodayView: View {
                         Spacer(minLength: 0)
                         Text(days == 0 ? "Aujourd’hui" : days == 1 ? "Demain" : "Dans \(days) j").font(.caption.weight(.semibold)).foregroundStyle(a.kind.color)
                     }.padding(18).surface()
-                }.buttonStyle(PressStyle()).accessibilityElement(children: .combine)
+                }.buttonStyle(PressStyle()).accessibilityElement(children: .combine).accessibilityIdentifier("nextAppointment")
             } else {
                 Button { model.tab = .agenda } label: { HStack { Text("Rien de prévu. Voir les étapes conseillées").font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading); Spacer(); Image(systemName: "arrow.right") }.foregroundStyle(Tint.rose).padding(18).background(Tint.blush, in: .rect(cornerRadius: 22, style: .continuous)) }.buttonStyle(PressStyle())
             }
@@ -144,14 +148,14 @@ struct TodayView: View {
             SectionTitle("À portée de main")
             ScrollView(.horizontal) {
                 HStack(spacing: 18) {
-                    shortcut("Mouvements", "tool-pieds", .kicks); shortcut("Contractions", "tool-chrono", .contractions); shortcut("Alimentation", "tool-assiette", .nutrition)
-                    shortcut("Valise", "tool-valise", .checklist(.bag)); shortcut("Alertes", "tool-cloche", .warnings); shortcut("Prénoms", "tool-cubes", .names); shortcut("2e parent", "tool-coeurs", .partner)
+                    shortcut("Alertes", "tool-cloche", .warnings); shortcut(profile.partnerName.isEmpty ? "2e parent" : profile.partnerName, "tool-coeurs", .partner); shortcut("Alimentation", "tool-assiette", .nutrition); shortcut("Consultation", "tool-bulle", .dossier)
+                    shortcut("Mouvements", "tool-pieds", .kicks); shortcut("Contractions", "tool-chrono", .contractions); shortcut("Valise", "tool-valise", .checklist(.bag)); shortcut("Prénoms", "tool-cubes", .names)
                 }.padding(.horizontal, 20)
             }.scrollIndicators(.hidden).padding(.horizontal, -20)
         }
     }
     private func shortcut(_ t: String, _ art: String, _ r: ToolRoute) -> some View {
-        NavigationLink(value: r) { VStack(spacing: 4) { Image(art).resizable().scaledToFit().frame(width: 82, height: 82); Text(t).font(.footnote.weight(.medium)).ink() } }.buttonStyle(PressStyle())
+        NavigationLink(value: r) { VStack(spacing: 4) { Image(art).resizable().scaledToFit().frame(width: 82, height: 82); Text(t).font(.footnote.weight(.medium)).ink().lineLimit(1) }.frame(minWidth: 82) }.buttonStyle(PressStyle()).accessibilityIdentifier("quick-" + art)
     }
 
     private var journey: some View {

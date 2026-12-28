@@ -13,7 +13,8 @@ Lait pasteurisé ou UHT | Laitages | ok | Une bonne source de calcium. Refermez 
 Yaourt | Laitages | ok | Au lait pasteurisé, il convient très bien : calcium et protéines. | alimentation | yaourt yogourt skyr
 Œufs bien cuits | Œufs | ok | Durs ou en omelette bien prise, blanc et jaune cuits. | manger | oeuf omelette dur
 Œufs crus ou peu cuits | Œufs | avoid | À la coque, mollets, au plat, ou dans une mayonnaise, une mousse ou un tiramisu maison : risque de salmonelle. Les versions industrielles ne posent en principe pas ce problème. | manger | mayonnaise mousse chocolat tiramisu coque mollet plat miroir
-Viande bien cuite | Viandes | ok | Cuite à cœur, sans partie rosée : bonne source de fer et de protéines. | toxo | boeuf porc agneau steak poulet volaille
+Viande bien cuite | Viandes | ok | Cuite à cœur, sans partie rosée : bonne source de fer et de protéines. | toxo | boeuf porc agneau steak hache poulet volaille cabri canard cari civet daube roti massale reunion
+Cari de poisson ou de crustacés | Poissons | ok | Possible si le poisson ou les crustacés sont cuits à cœur, puis mangés aussitôt. Pour l’espèce, suivez les conseils donnés pour chaque poisson. | manger | reunion cari poisson bichiques zourite langouste camarons
 Viande crue ou saignante | Viandes | avoid | Tartare, carpaccio, viande rosée : risque de toxoplasmose et d’autres infections. | toxo | tartare carpaccio saignant bleu rose steak
 Viande fumée, marinée ou salée | Viandes | avoid | Fumer, saler ou mariner ne suffit pas à éliminer le parasite de la toxoplasmose. | toxo | bacon viande sechee boucane
 Boucané | Viandes | care | Comme toute viande fumée, il doit être cuit à cœur et longtemps, par exemple en cari bien mijoté. | toxo | reunion cari boucane fume
@@ -32,6 +33,7 @@ Crevettes déjà cuites et décortiquées | Poissons | avoid | Vendues prêtes �
 Coquillages et crevettes bien cuits | Poissons | ok | Possibles si vous les cuisez vous-même, à cœur, et les mangez rapidement. | manger | moules crevettes gambas camaron crabe
 Fruits | Fruits et légumes | ok | Lavez-les soigneusement, épluchez-les si possible. | toxo | pomme poire mangue letchi ananas papaye banane goyavier fraise
 Crudités | Fruits et légumes | care | Bien lavées à grande eau pour enlever toute trace de terre. Au restaurant, ou si vous ignorez comment elles ont été lavées, préférez les légumes cuits. | manger | salade carotte tomate concombre radis
+Achards et rougails de légumes ou de fruits crus | Fruits et légumes | care | Les légumes et les fruits y restent crus. Possibles s’ils ont été bien lavés ou épluchés ; si vous l’ignorez, préférez des légumes cuits. | manger | reunion achard legumes rougail tomate mangue dakatine citron
 Légumes cuits | Fruits et légumes | ok | À volonté : fibres, vitamines et folates, sans risque de toxoplasmose. | alimentation | brocoli epinard haricot vert chouchou brede bredes
 Graines germées crues | Fruits et légumes | avoid | Pousses de soja, d’alfalfa, de radis : à éviter crues. | aliments | soja germe pousse alfalfa
 Herbes aromatiques fraîches | Fruits et légumes | care | À laver très soigneusement ou à cuire. | toxo | persil coriandre menthe basilic
@@ -49,7 +51,7 @@ Thé | Boissons | care | Il contient de la caféine et réduit l’absorption du
 Tisanes | Boissons | care | Toutes les plantes ne sont pas sans risque. Demandez conseil à votre pharmacien. | complements | tisane infusion plante zerbaz zerbage
 Boissons énergisantes | Boissons | avoid | Trop riches en caféine : à éviter pendant la grossesse. | complements | red bull monster energy
 Sodas et jus | Boissons | care | Très sucrés, et parfois caféinés. Un fruit entier rassasie mieux. | alimentation | coca soda jus limonade
-Alcool | Boissons | avoid | Zéro alcool, de la première à la dernière semaine. Aucune quantité n’est reconnue sans risque, et la cuisson n’élimine pas tout l’alcool d’un plat. | bienetre | vin biere champagne rhum punch alcool cocktail
+Alcool | Boissons | avoid | Zéro alcool, de la première à la dernière semaine. Aucune quantité n’est reconnue sans risque, et la cuisson n’élimine pas tout l’alcool d’un plat. | bienetre | vin biere champagne rhum arrange punch dodo alcool cocktail
 Produits enrichis en phytostérols | Divers | avoid | Certaines margarines anticholestérol : déconseillées pendant la grossesse. | aliments | margarine phytosterols cholesterol
 Compléments alimentaires | Divers | care | Uniquement sur conseil d’un professionnel : cumuler les produits peut provoquer un surdosage. | complements | vitamine complement fer iode omega
 Édulcorants | Divers | care | Sans bénéfice démontré. Mieux vaut réduire peu à peu le goût sucré. | complements | aspartame stevia sucrette light zero

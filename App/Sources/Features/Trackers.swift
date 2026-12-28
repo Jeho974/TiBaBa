@@ -61,14 +61,14 @@ struct KicksView: View {
                 }
             }.padding(20)
         }.paper().navigationTitle("Mouvements").navigationBarTitleDisplayMode(.inline)
-        .confirmationDialog("Supprimer cette séance ?", isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }), titleVisibility: .visible) { Button("Supprimer", role: .destructive) { if let r = removing { context.delete(r); try? context.save() } } }
+        .confirmationDialog("Supprimer cette séance ?", isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }), titleVisibility: .visible) { Button("Supprimer", role: .destructive) { if let r = removing { context.delete(r); context.commit(model) } } }
     }
     private func tap() { withAnimation(.snappy) { if live == nil { live = .init(start: .now, times: [.now]) } else { live?.times.append(.now) } }; pulse += 1; LiveKicks.store(live) }
     private func undo() { _ = live?.times.popLast(); if live?.times.isEmpty == true { live = nil }; LiveKicks.store(live) }
     private func finish() {
         guard let l = live else { return }
         context.insert(KickSession(start: l.start, end: .now, times: l.times))
-        do { try context.save(); withAnimation { live = nil }; LiveKicks.store(nil); model.say("Séance enregistrée") } catch { model.say("Enregistrement impossible. La séance continue.") }
+        do { try context.save(); withAnimation { live = nil }; LiveKicks.store(nil); model.say("Séance enregistrée") } catch { context.rollback(); model.say("Enregistrement impossible. La séance continue.") }
     }
 }
 /// Chaque coup placé sur la durée de la séance.
@@ -91,15 +91,16 @@ struct ContractionsView: View {
     @State private var running = UserDefaults.standard.object(forKey: ContractionsView.key) as? Date
     @State private var clear = false
 
-    private var summary: ContractionSummary { ContractionSummary(all.map(\.sample), week: pregnancy.status(on: model.today).weeks) }
+    /// Réévalué chaque minute, pour qu’une série terminée cesse d’alerter même si l’écran reste ouvert.
+    var body: some View { TimelineView(.everyMinute) { _ in content(ContractionSummary(all.map(\.sample), week: pregnancy.status(on: model.today).weeks, now: running == nil ? model.now : nil)) } }
 
-    var body: some View {
-        let s = summary
+    private func content(_ s: ContractionSummary) -> some View {
         ScrollView {
             VStack(spacing: 26) {
                 TimelineView(.animation(minimumInterval: 0.1, paused: running == nil)) { t in wave(t.date) }
                 Button(running == nil ? "La contraction commence" : "Elle est passée") { toggle() }.buttonStyle(MainButtonStyle(tint: running == nil ? Tint.roseFill : Color(hex: 0x7A5796))).sensoryFeedback(.impact(weight: .heavy), trigger: running).accessibilityIdentifier("contraction")
-                if s.count > 0 {
+                if s.advice == .ended { Notice(text: s.message, icon: "checkmark.circle") }
+                else if s.count > 0 {
                     HStack(alignment: .top) {
                         stat("\(s.count)", s.count > 1 ? "dans la série" : "enregistrée"); Spacer(); stat(Format.duration(s.averageDuration), "durée moyenne"); Spacer(); stat(s.averageInterval.map { Format.duration($0) } ?? "–", "intervalle moyen")
                     }.padding(.horizontal, 6)
@@ -111,6 +112,12 @@ struct ContractionsView: View {
                         }.padding(18).frame(maxWidth: .infinity, alignment: .leading).background(Tint.alertSoft, in: .rect(cornerRadius: 24, style: .continuous))
                     }
                 } else { Notice(text: "Touchez au début et à la fin de chaque contraction. TiBaBa calcule la durée et l’intervalle, sans remplacer l’avis de la maternité.") }
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Quel que soit le rythme, appelez sans attendre").font(.headline).ink()
+                    Text("Perte de liquide, saignement, fièvre, bébé qui bouge moins ou douleur qui ne s’arrête pas entre deux contractions.").font(.subheadline).ink().lineSpacing(3)
+                    NavigationLink(value: ToolRoute.numbers) { Label("Mes numéros", systemImage: "phone") }.buttonStyle(SoftButtonStyle())
+                    SourceLink(id: "accouchement")
+                }.padding(18).frame(maxWidth: .infinity, alignment: .leading).surface()
                 if !all.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
                         SectionTitle("Historique", action: ("Tout effacer", { clear = true }))
@@ -120,17 +127,16 @@ struct ContractionsView: View {
                                 Capsule().fill(Tint.mauve.gradient).frame(width: min(120, max(14, c.sample.duration * 1.4)), height: 12).accessibilityHidden(true)
                                 Text(Format.duration(c.sample.duration)).font(.subheadline).ink()
                                 Spacer(minLength: 0)
-                                if i + 1 < all.count { Text("+ " + gap(c, all[i + 1])).font(.caption).inkSoft() }
-                                Button { context.delete(c); try? context.save(); live() } label: { Image(systemName: "xmark").imageScale(.small).inkSoft().frame(width: 44, height: 44).contentShape(.rect) }.accessibilityLabel("Supprimer la contraction de \(c.start.timeText)")
+                                if i + 1 < all.count, c.start.timeIntervalSince(all[i + 1].start) <= ContractionSummary.pause { Text("+ " + Format.duration(c.start.timeIntervalSince(all[i + 1].start))).font(.caption).inkSoft() } else { Text("Début de série, \(c.start.day.formatted(.dayMonth))").font(.caption.weight(.semibold)).foregroundStyle(Tint.mauve) }
+                                Button { context.delete(c); context.commit(model); live() } label: { Image(systemName: "xmark").imageScale(.small).inkSoft().frame(width: 44, height: 44).contentShape(.rect) }.accessibilityLabel("Supprimer la contraction de \(c.start.timeText)")
                             }
                         }
                     }
                 }
             }.padding(20)
         }.paper().navigationTitle("Contractions").navigationBarTitleDisplayMode(.inline)
-        .confirmationDialog("Effacer tout l’historique ?", isPresented: $clear, titleVisibility: .visible) { Button("Tout effacer", role: .destructive) { for c in all { context.delete(c) }; try? context.save(); ContractionActivityController.end() } }
+        .confirmationDialog("Effacer tout l’historique ?", isPresented: $clear, titleVisibility: .visible) { Button("Tout effacer", role: .destructive) { for c in all { context.delete(c) }; context.commit(model); ContractionActivityController.end() } }
     }
-    private func gap(_ a: Contraction, _ b: Contraction) -> String { let d = a.start.timeIntervalSince(b.start); return d > 86400 ? a.start.day.formatted(.dayMonth) : Format.duration(d) }
     private func wave(_ now: Date) -> some View {
         let t = running.map { max(0, now.timeIntervalSince($0)) } ?? 0, power = running == nil ? 0.12 : min(1, 0.3 + sin(min(t, 60) / 60 * .pi) * 0.7)
         return ZStack {
@@ -150,7 +156,7 @@ struct ContractionsView: View {
     private func stat(_ v: String, _ l: String) -> some View { VStack(spacing: 2) { Text(v).font(.display(.title2, .semibold)).foregroundStyle(Tint.mauve).lineLimit(1).minimumScaleFactor(0.6); Text(l).font(.caption).inkSoft() }.accessibilityElement(children: .combine) }
     private func toggle() {
         if let r = running {
-            context.insert(Contraction(start: r, end: .now)); do { try context.save() } catch { model.say("Enregistrement impossible"); return }
+            context.insert(Contraction(start: r, end: .now)); guard context.commit(model) else { return }
             withAnimation(.smooth) { running = nil }; UserDefaults.standard.removeObject(forKey: Self.key)
         } else { withAnimation(.smooth) { running = .now }; UserDefaults.standard.set(running, forKey: Self.key) }
         live()

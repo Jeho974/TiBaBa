@@ -59,8 +59,8 @@ struct NamesView: View {
                     HStack {
                         VStack(alignment: .leading, spacing: 4) { Text(f.name).font(.display(.title)).ink(); Text(Library.names.first { $0.name == f.name }.map(\.subtitle) ?? "Ajouté par vous").font(.subheadline).inkSoft() }
                         Spacer(minLength: 6)
-                        HStack(spacing: 0) { ForEach(1..<4) { i in Button { withAnimation(.bouncy) { f.rating = i }; try? context.save() } label: { Image(systemName: i <= f.rating ? "heart.fill" : "heart").foregroundStyle(Tint.rose).frame(width: 34, height: 44) }.buttonStyle(.plain).accessibilityLabel("Note \(i) sur 3").accessibilityAddTraits(i == f.rating ? .isSelected : []) } }
-                        Button { withAnimation { context.delete(f) }; try? context.save() } label: { Image(systemName: "xmark").imageScale(.small).inkSoft().frame(width: 40, height: 44) }.accessibilityLabel("Retirer \(f.name)")
+                        HStack(spacing: 0) { ForEach(1..<4) { i in Button { withAnimation(.bouncy) { f.rating = i }; context.commit(model) } label: { Image(systemName: i <= f.rating ? "heart.fill" : "heart").foregroundStyle(Tint.rose).frame(width: 34, height: 44) }.buttonStyle(.plain).accessibilityLabel("Note \(i) sur 3").accessibilityAddTraits(i == f.rating ? .isSelected : []) } }
+                        Button { withAnimation { context.delete(f) }; context.commit(model) } label: { Image(systemName: "xmark").imageScale(.small).inkSoft().frame(width: 40, height: 44) }.accessibilityLabel("Retirer \(f.name)")
                     }.padding(.leading, 18).padding(.vertical, 14).padding(.trailing, 4).surface()
                 }
                 if favorites.count > 1 { Button("Comparer mes prénoms") { comparing = true }.buttonStyle(MainButtonStyle()) }
@@ -68,11 +68,11 @@ struct NamesView: View {
             }
         }
     }
-    private func toggle(_ n: String) { withAnimation(.snappy) { if let f = fav(n) { context.delete(f) } else { context.insert(FavoriteName(name: n)) } }; try? context.save() }
+    private func toggle(_ n: String) { withAnimation(.snappy) { if let f = fav(n) { context.delete(f) } else { context.insert(FavoriteName(name: n)) } }; context.commit(model) }
     private func add() {
         let n = own.trimmingCharacters(in: .whitespacesAndNewlines).capitalizedFirst; guard !n.isEmpty else { return }
         if favorites.contains(where: { Format.searchKey($0.name) == Format.searchKey(n) }) { model.say("\(n) est déjà dans vos choix"); return }
-        context.insert(FavoriteName(name: n, custom: !Library.names.contains { $0.name == n })); try? context.save(); model.say("\(n) ajouté"); search = ""; scope = .hearts
+        context.insert(FavoriteName(name: n, custom: !Library.names.contains { $0.name == n })); guard context.commit(model, "\(n) ajouté") else { return }; search = ""; scope = .hearts
     }
 }
 private struct NameCard: View {

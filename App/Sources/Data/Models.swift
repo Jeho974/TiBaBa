@@ -103,9 +103,34 @@ enum SchemaV1: VersionedSchema {
     }
 }
 
+/// Version 1.0.2 : ajoute les mesures d’échographie et les favoris. Les modèles de la version 1 ne changent pas.
+enum SchemaV2: VersionedSchema {
+    static let versionIdentifier = Schema.Version(2, 0, 0)
+    static var models: [any PersistentModel.Type] { SchemaV1.models + [ScanMeasure.self, SavedItem.self] }
+
+    /// Mesures recopiées depuis un compte rendu d’échographie. Jamais mélangées aux moyennes.
+    @Model final class ScanMeasure {
+        var date = Date.now
+        var grams: Int?
+        var headMm: Int?
+        var abdomenMm: Int?
+        var femurMm: Int?
+        var note = ""
+        init(date: Date) { self.date = date }
+    }
+    /// Aliment ou article gardé en favori.
+    @Model final class SavedItem {
+        /// "food" ou "article".
+        var kind = ""
+        var key = ""
+        var addedAt = Date.now
+        init(kind: String, key: String) { self.kind = kind; self.key = key }
+    }
+}
+
 enum TiBaBaMigrations: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [SchemaV1.self] }
-    static var stages: [MigrationStage] { [] }
+    static var schemas: [any VersionedSchema.Type] { [SchemaV1.self, SchemaV2.self] }
+    static var stages: [MigrationStage] { [.lightweight(fromVersion: SchemaV1.self, toVersion: SchemaV2.self)] }
 }
 
 typealias Profile = SchemaV1.Profile
@@ -117,6 +142,8 @@ typealias KickSession = SchemaV1.KickSession
 typealias Contraction = SchemaV1.Contraction
 typealias CheckItem = SchemaV1.CheckItem
 typealias FavoriteName = SchemaV1.FavoriteName
+typealias ScanMeasure = SchemaV2.ScanMeasure
+typealias SavedItem = SchemaV2.SavedItem
 
 extension Profile {
     var pregnancy: Pregnancy? {

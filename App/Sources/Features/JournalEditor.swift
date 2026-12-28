@@ -34,6 +34,7 @@ struct JournalEditor: View {
     @State private var confirm = false
     @State private var error: String?
     @State private var loaded = false
+    @State private var details = false
 
     static let known = ["Mal de dos", "Jambes lourdes", "Crampes", "Brûlures d’estomac", "Constipation", "Maux de tête", "Essoufflement", "Insomnie", "Ballonnements", "Vertiges", "Gonflement", "Tiraillements", "Envies fréquentes d’uriner"]
     private var existing: JournalEntry? { if case let .edit(e) = target { e } else { nil } }
@@ -61,6 +62,8 @@ struct JournalEditor: View {
                         }
                         if let e = checked.problem { Label(e, systemImage: "exclamationmark.circle").font(.subheadline).foregroundStyle(Tint.alert).accessibilityIdentifier("entryError") }
                     }
+                    Button { withAnimation(.snappy) { details.toggle() } } label: { HStack { Text(details ? "Masquer ressentis et symptômes" : "Ajouter ressentis et symptômes").font(.subheadline.weight(.semibold)); Spacer(); Image(systemName: "chevron.down").rotationEffect(.degrees(details ? 180 : 0)) }.foregroundStyle(Tint.rose).frame(minHeight: 44).contentShape(.rect) }.buttonStyle(.plain).accessibilityIdentifier("entryDetails")
+                    if details {
                     VStack(alignment: .leading, spacing: 18) {
                         SectionTitle("Ressentis")
                         LevelPicker(title: "Énergie", value: $energy, low: "À plat", high: "Au top", tint: Tint.sage); LevelPicker(title: "Fatigue", value: $fatigue, tint: Tint.clay); LevelPicker(title: "Nausées", value: $nausea, low: "Aucune", high: "Fortes", tint: Tint.mauve); LevelPicker(title: "Douleurs", value: $pain, low: "Aucune", high: "Fortes")
@@ -69,6 +72,7 @@ struct JournalEditor: View {
                     VStack(alignment: .leading, spacing: 14) {
                         SectionTitle("Symptômes")
                         Flow { ForEach(Self.known, id: \.self) { s in let on = symptoms.contains(s); Button { withAnimation(.snappy) { if on { symptoms.remove(s) } else { symptoms.insert(s) } } } label: { Text(s).font(.subheadline.weight(.medium)).foregroundStyle(on ? .white : Tint.ink).padding(.horizontal, 14).frame(minHeight: 44).background(on ? Tint.roseFill : Tint.surface, in: .capsule) }.buttonStyle(PressStyle()).accessibilityAddTraits(on ? .isSelected : []) } }.sensoryFeedback(.selection, trigger: symptoms)
+                    }
                     }
                     if let error { Label(error, systemImage: "exclamationmark.triangle").foregroundStyle(Tint.alert) }
                     if existing != nil { Button("Supprimer cette page", role: .destructive) { confirm = true }.frame(maxWidth: .infinity, minHeight: 44).foregroundStyle(Tint.alert) }
@@ -83,7 +87,7 @@ struct JournalEditor: View {
             .onAppear(perform: load)
             .onChange(of: picks) { _, items in guard !items.isEmpty else { return }; Task { for i in items { if let d = try? await i.loadTransferable(type: Data.self), let c = Images.compress(d) { added.append((UUID(), c, kind)) } else { error = "Une photo n’a pas pu être lue." } }; picks = [] } }
             .fullScreenCover(isPresented: $camera) { CameraView { if let i = $0, let d = i.jpegData(compressionQuality: 0.95), let c = Images.compress(d) { added.append((UUID(), c, kind)) }; camera = false }.ignoresSafeArea() }
-            .confirmationDialog("Supprimer cette page ?", isPresented: $confirm, titleVisibility: .visible) { Button("Supprimer", role: .destructive) { if let e = existing { dismiss(); context.delete(e); try? context.save() } } } message: { Text("Ses photos seront aussi supprimées.") }
+            .confirmationDialog("Supprimer cette page ?", isPresented: $confirm, titleVisibility: .visible) { Button("Supprimer", role: .destructive) { if let e = existing { dismiss(); context.delete(e); context.commit(model) } } } message: { Text("Ses photos seront aussi supprimées.") }
         }
     }
 
@@ -116,6 +120,7 @@ struct JournalEditor: View {
         if case let .mood(m) = target { mood = m }
         guard let e = existing else { return }
         date = e.date; mood = e.mood; energy = e.energy; fatigue = e.fatigue; nausea = e.nausea; pain = e.pain; symptoms = Set(e.symptoms); note = e.note; memory = e.isMemory; sleep = e.sleepHours; kept = e.photos
+        details = e.energy != nil || e.fatigue != nil || e.nausea != nil || e.pain != nil || !e.symptoms.isEmpty
         weight = e.weightKg.map { Format.decimal($0, 1) } ?? ""; sys = e.systolic.map(String.init) ?? ""; dia = e.diastolic.map(String.init) ?? ""
     }
     private func save() {
@@ -129,7 +134,7 @@ struct JournalEditor: View {
         do {
             try context.save(); model.say("Page enregistrée"); dismiss()
             if health, HealthSync.enabled { Task { do { try await HealthSync.save(weightKg: c.kg, systolic: c.sys, diastolic: c.dia, date: e.date) } catch { model.say("Enregistré ici, mais pas dans Santé") } } }
-        } catch { self.error = "Enregistrement impossible. Vérifiez l’espace disponible." }
+        } catch { context.rollback(); self.error = "Enregistrement impossible. Vérifiez l’espace disponible." }
     }
 }
 

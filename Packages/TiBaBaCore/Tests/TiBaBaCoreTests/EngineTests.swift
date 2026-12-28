@@ -171,6 +171,18 @@ final class TrackingTests: XCTestCase {
         let mixed = series(1, every: 1) + series(1, every: 1, from: 200) + series(1, every: 1, from: 1500) + series(1, every: 1, from: 1700)
         XCTAssertEqual(ContractionSummary(mixed, week: 40).advice, .observe)
     }
+    /// Une vieille série régulière ne doit plus rien déclencher le lendemain.
+    func testFinishedSeriesNeverAlerts() {
+        let old = series(5, every: 300), end = old.last!.end
+        XCTAssertEqual(ContractionSummary(old, week: 30, now: end.addingTimeInterval(60)).advice, .callPreterm)
+        XCTAssertEqual(ContractionSummary(old, week: 30, now: end.addingTimeInterval(1801)).advice, .ended)
+        let next = ContractionSummary(old + series(1, every: 1, from: 86400), week: 40, now: t0.addingTimeInterval(86460))
+        XCTAssertEqual(next.count, 1); XCTAssertEqual(next.advice, .observe); XCTAssertNil(next.averageInterval)
+    }
+    func testSeriesAreSplit() { XCTAssertEqual(ContractionSummary.series(series(2, every: 300, from: 9000) + series(5, every: 300)).map(\.count), [5, 2]); XCTAssertTrue(ContractionSummary.series([]).isEmpty) }
+    func testNoMessageAsksToWait() {
+        XCTAssertTrue(ContractionSummary(series(1, every: 300), week: 30).message.contains("Appelez")); XCTAssertTrue(ContractionSummary(series(1, every: 300), week: 40).message.contains("appelez"))
+    }
     func testGapStartsNewSeries() { XCTAssertEqual(ContractionSummary(series(5, every: 300) + series(2, every: 300, from: 9000), week: 40).count, 2) }
     func testEmptyAndReversedDates() {
         XCTAssertEqual(ContractionSummary([], week: nil).count, 0)
@@ -184,7 +196,6 @@ final class GrowthTests: XCTestCase {
         for w in 5..<42 { XCTAssertLessThan(Growth.at(week: w).millimeters!, Growth.at(week: w + 1).millimeters!) }
         for w in 10..<42 { XCTAssertLessThan(Growth.at(week: w).grams!, Growth.at(week: w + 1).grams!) }
     }
-    func testNoMixBetweenMeasures() { XCTAssertEqual(Growth.at(day: 19 * 7 + 6).millimeters, Growth.at(week: 19).millimeters) }
     func testTexts() {
         XCTAssertEqual(Growth.at(week: 12).lengthText, "5,4 cm"); XCTAssertEqual(Growth.at(week: 30).weightText, "1,6 kg"); XCTAssertEqual(Growth.at(week: 7).lengthText, "1 cm")
         XCTAssertNil(Growth.at(week: 2).lengthText); XCTAssertEqual(Growth.at(week: 24).weightText, "670 g")
@@ -192,19 +203,39 @@ final class GrowthTests: XCTestCase {
 }
 
 final class BackupTests: XCTestCase {
-    func testRoundTrip() throws {
-        var b = Backup(exportedAt: Date(timeIntervalSince1970: 1_800_000_000)); b.parentName = "Camille"; b.favoriteNames = ["Zoé"]
-        b.journal = [.init(date: b.exportedAt, weightKg: 62.4, symptoms: ["Nausées"], note: "Douce journée")]
-        XCTAssertEqual(try Backup.read(b.json()), b)
+    private let when = Date(timeIntervalSince1970: 1_800_000_000)
+    private func sample() -> Backup {
+        var b = Backup(exportedAt: when); b.parentName = "Camille"; b.favoriteNames = ["Zoé"]; b.nameRatings = [3]; b.pregnancy = Pregnancy(dating: .dueDate(Day(2027, 1, 10)))
+        b.journal = [.init(date: when, weightKg: 62.4, symptoms: ["Nausées"], note: "Douce journée")]; b.journal[0].photos = [.init(kind: "belly", date: when, caption: "Ventre", data: Data([1, 2, 3]))]
+        var a = Backup.Appointment(title: "Écho", date: when, category: "ultrasound", place: "", notes: "", done: false); a.stepID = "echo2"; a.reminder = 60; a.uid = "u1"; a.files = [.init(name: "r.pdf", isImage: false, data: Data([255, 0]))]; b.appointments = [a]
+        b.family = .init(babySex: "f", childrenAlready: 2, inReunion: false, maternityPhone: "0262", previousDatings: [b.pregnancy!]); b.settings = .init(appearance: "dark", weekly: false, discreet: true, reminders: true, lock: true)
+        b.scans = [.init(date: when, grams: 410, headMm: 190, abdomenMm: nil, femurMm: 35, note: "")]; b.saved = [.init(kind: "food", key: "Miel")]
+        return b
     }
-    func testErrors() {
+    func testRoundTrip() throws { let b = sample(); XCTAssertEqual(try Backup.read(b.json()), b); XCTAssertEqual(b.contents, "1 rendez-vous, 1 page de journal, 1 photo, 1 document") }
+    /// Un fichier exporté par la 1.0.0 ou la 1.0.1 doit rester lisible.
+    func testReadsVersion1() throws {
+        var o = try XCTUnwrap(JSONSerialization.jsonObject(with: sample().json()) as? [String: Any]); o["schema"] = 1
+        for k in ["family", "settings", "nameRatings", "loosePhotos", "scans", "saved"] { o[k] = nil }
+        o["appointments"] = (o["appointments"] as! [[String: Any]]).map { $0.filter { !["stepID", "reminder", "uid", "files"].contains($0.key) } }
+        o["journal"] = (o["journal"] as! [[String: Any]]).map { $0.filter { $0.key != "photos" } }
+        let b = try Backup.read(JSONSerialization.data(withJSONObject: o)); XCTAssertTrue(b.isPartial); XCTAssertEqual(b.appointments.count, 1); XCTAssertEqual(b.photoCount, 0)
+    }
+    func testErrors() throws {
         XCTAssertThrowsError(try Backup.read(Data("oups".utf8))) { XCTAssertEqual($0 as? Backup.ReadError, .unreadable) }
         XCTAssertThrowsError(try Backup.read(Data(#"{"schema":99}"#.utf8))) { XCTAssertEqual($0 as? Backup.ReadError, .newerVersion) }
+        let whole = try sample().json(); XCTAssertThrowsError(try Backup.read(whole.prefix(whole.count / 2)))
+    }
+    func testInvalidContentIsRefused() throws {
+        func refuse(_ change: (inout Backup) -> Void, line: UInt = #line) { var b = sample(); change(&b); XCTAssertThrowsError(try Backup.read(b.json()), line: line) { if case .invalid = $0 as? Backup.ReadError {} else { XCTFail("\($0)", line: line) } } }
+        refuse { $0.pregnancy = nil }; refuse { $0.journal[0].weightKg = 900 }; refuse { $0.journal[0].photos![0].data = Data() }; refuse { $0.nameRatings = [] }
+        refuse { $0.appointments.append($0.appointments[0]) }; refuse { $0.scans![0].grams = -3 }; refuse { $0.kicks = [.init(start: self.when, end: self.when.addingTimeInterval(-9), times: [])] }
     }
     func testCSV() {
         var b = Backup(exportedAt: Date())
         b.journal = [.init(date: Day(2026, 3, 2).date(), weightKg: 61.5, systolic: 118, note: "a;b \"c\"\nd"), .init(date: Day(2026, 3, 1).date(), note: "=SOMME(A1)")]
         let csv = b.journalCSV()
+        XCTAssertEqual(csv.unicodeScalars.filter { $0 == "\u{FEFF}" }.count, 1)
         XCTAssertTrue(csv.contains("2026-03-02;61,5;118;")); XCTAssertTrue(csv.contains("\"a;b \"\"c\"\"\nd\"")); XCTAssertTrue(csv.contains("'=SOMME"))
         XCTAssertLessThan(csv.range(of: "2026-03-01")!.lowerBound, csv.range(of: "2026-03-02")!.lowerBound)
     }

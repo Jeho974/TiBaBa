@@ -18,6 +18,7 @@ extension ChecklistKind {
 }
 
 struct ChecklistView: View {
+    @Environment(AppModel.self) private var model
     @Environment(\.modelContext) private var context
     let kind: ChecklistKind
     @Query private var items: [CheckItem]
@@ -47,9 +48,9 @@ struct ChecklistView: View {
             ForEach(groups, id: \.0) { g, list in
                 Section {
                     ForEach(list) { i in
-                        Button { withAnimation(.snappy) { i.done.toggle() }; try? context.save() } label: {
+                        Button { withAnimation(.snappy) { i.done.toggle() }; context.commit(model) } label: {
                             HStack(spacing: 14) { Image(systemName: i.done ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(i.done ? Tint.sage : Tint.inkSoft).contentTransition(.symbolEffect(.replace)); Text(i.title).ink().strikethrough(i.done, color: Tint.inkSoft).opacity(i.done ? 0.65 : 1).multilineTextAlignment(.leading); Spacer(minLength: 0) }.frame(minHeight: 44).contentShape(.rect)
-                        }.buttonStyle(.plain).accessibilityAddTraits(i.done ? .isSelected : []).swipeActions { Button("Supprimer", role: .destructive) { context.delete(i); try? context.save() } }
+                        }.buttonStyle(.plain).accessibilityAddTraits(i.done ? .isSelected : []).swipeActions { Button("Supprimer", role: .destructive) { context.delete(i); context.commit(model) } }
                     }
                 } header: { Text(g).font(.display(.headline)).ink().textCase(nil) }
             }.listRowBackground(Tint.surface)
@@ -62,6 +63,6 @@ struct ChecklistView: View {
     private func add() {
         let t = new.trimmingCharacters(in: .whitespacesAndNewlines); guard !t.isEmpty else { return }
         withAnimation(.snappy) { context.insert(CheckItem(list: kind.rawValue, group: "Mes ajouts", title: t, order: (items.map(\.order).max() ?? 0) + 1, custom: true)) }
-        try? context.save(); new = ""; focus = true
+        context.commit(model); new = ""; focus = true
     }
 }

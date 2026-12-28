@@ -1,0 +1,40 @@
+name: iOS 18
+# Vérifie l’app sur la plus ancienne version d’iOS prise en charge. À lancer à la main avant une publication.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/ios-compat.yml", "project.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: compat-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ios18:
+    name: Tests sur iOS 18
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: { persist-credentials: false }
+      - name: Préparer
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version
+          which xcodegen || HOMEBREW_NO_AUTO_UPDATE=1 brew install --quiet xcodegen
+          xcodegen generate; xcrun simctl list runtimes
+          U=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys,re
+          d=json.load(sys.stdin)["devices"]; c=[(int(m[1]),x["name"],x["udid"]) for r,l in d.items() if (m:=re.search(r"iOS-18-(\d+)",r)) for x in l if x["name"].startswith("iPhone 16")]
+          print(max(c)[2] if c else "")')
+          [ -n "$U" ] || { echo "Aucun simulateur iOS 18"; exit 1; }
+          echo "SIM=$U" >> "$GITHUB_ENV"; xcrun simctl boot "$U" || true
+      - name: Compiler
+        run: |
+          mkdir -p build/logs
+          xcodebuild build-for-testing -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$SIM" -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- > build/logs/build.log 2>&1 || { grep -E "error:" build/logs/build.log | sort -u | head -40; exit 1; }
+      - name: Tests unitaires et parcours
+        timeout-minutes: 40
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$SIM" -derivedDataPath build/DerivedData -only-testing:TiBaBaTests -only-testing:TiBaBaUITests/FlowTests -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 2>&1 | tee build/logs/test.log | grep -E "Test Case.*(passed|failed)|error:|Executed|\*\*"

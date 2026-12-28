@@ -235,6 +235,7 @@ private struct PhotoSheet: View {
     @Bindable var photo: Photo; let pregnancy: Pregnancy
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppModel.self) private var model
     @State private var confirm = false
     var body: some View {
         NavigationStack {
@@ -243,8 +244,8 @@ private struct PhotoSheet: View {
                 TextField("Légende", text: $photo.caption, axis: .vertical).font(.display(.title3)).multilineTextAlignment(.center)
                 Spacer(minLength: 0)
             }.padding(20).paper().navigationTitle(pregnancy.status(on: photo.date.day).amenorrhea).navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Supprimer", role: .destructive) { confirm = true } }; ToolbarItem(placement: .confirmationAction) { Button("OK") { try? context.save(); dismiss() } } }
-                .confirmationDialog("Supprimer cette photo ?", isPresented: $confirm, titleVisibility: .visible) { Button("Supprimer", role: .destructive) { dismiss(); context.delete(photo); try? context.save() } }
+                .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Supprimer", role: .destructive) { confirm = true } }; ToolbarItem(placement: .confirmationAction) { Button("OK") { if context.commit(model) { dismiss() } } } }
+                .confirmationDialog("Supprimer cette photo ?", isPresented: $confirm, titleVisibility: .visible) { Button("Supprimer", role: .destructive) { dismiss(); context.delete(photo); context.commit(model) } }
         }
     }
 }

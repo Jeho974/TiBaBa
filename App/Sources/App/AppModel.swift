@@ -14,6 +14,9 @@ enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal,
     var todayPath = NavigationPath()
     var locked: Bool
     var toast: String?
+    /// L’app est au premier plan : le déverrouillage peut être proposé.
+    var active = false
+    var unlockAsked = false
     let demo: Bool
     private let fixedDay: Day?
     /// Instance vivante, pour les raccourcis Siri qui ouvrent un écran.
@@ -47,6 +50,8 @@ enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal,
         case "bienetre": show(.wellbeing)
         case "conges": show(.leave)
         case "parent": show(.partner)
+        case "echographies": show(.scans)
+        case "consultation": show(.dossier)
         case "valise": show(.checklist(.bag))
         case "rebours": show(.countdown)
         case "semaine": tab = .today; if let w = Int(url.lastPathComponent), (1...42).contains(w) { todayPath = NavigationPath([w]) }

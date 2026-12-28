@@ -10,6 +10,7 @@ struct BabyView: View {
     @State private var focus: Focus?
     @State private var illustration = false
     @State private var info = false
+    @State private var comparing = false
 
     enum Focus: String, CaseIterable, Identifiable { case brain = "Cerveau", senses = "Sens", organs = "Organes", moves = "Mouvements"
         var id: String { rawValue }
@@ -26,17 +27,19 @@ struct BabyView: View {
         ZStack {
             ZStack { WombGlow().overlay(Color(hex: 0x3B1A35).opacity(0.18)); Drift() }.ignoresSafeArea()
             Group {
-                if flat { Floating { BabyImage(week: shown) }.padding(36).padding(.bottom, 60) } else { BabyStage(scene: scene, week: shown) }
+                if flat { Floating { BabyImage(week: shown) }.padding(36).padding(.bottom, 60) } else { Floating { BabyStage(scene: scene, week: shown) } }
             }.padding(.top, 40).padding(.bottom, 210).accessibilityElement().accessibilityLabel("Illustration du bébé à \(shown) semaines d’aménorrhée").accessibilityIdentifier("babyStage")
             VStack(spacing: 0) {
                 top
                 Spacer()
                 if let focus { caption(focus).padding(.horizontal, 16).padding(.bottom, 10).transition(.move(edge: .bottom).combined(with: .opacity)) }
+                if shown != current { Button { withAnimation(.snappy) { week = current } } label: { Label("Revenir à \(current) SA", systemImage: "arrow.uturn.backward").font(.subheadline.weight(.semibold)).foregroundStyle(.white).padding(.horizontal, 16).frame(minHeight: 44).glassIfAvailable(Capsule()).environment(\.colorScheme, .dark) }.buttonStyle(PressStyle()).accessibilityIdentifier("backToCurrent").transition(.opacity) }
                 bottom
             }
         }
         .onAppear { week = model.babyWeek ?? (week == 0 ? current : week); model.babyWeek = nil }
         .sheet(isPresented: $info) { about.tint(Tint.rose).presentationDetents([.medium, .large]) }
+        .sheet(isPresented: $comparing) { WeekCompare(left: shown < current ? shown : max(5, current - 8), right: max(shown, current)).tint(Tint.rose) }
     }
 
     private var top: some View {
@@ -44,21 +47,29 @@ struct BabyView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(shown) SA").font(.system(size: 42, weight: .medium, design: .serif)).contentTransition(.numericText(value: Double(shown)))
                 Text(sizeText).font(.subheadline.weight(.medium)).opacity(0.94)
+                if Growth.at(week: shown).lengthText != nil { Text("en moyenne").font(.caption).opacity(0.94) }
             }.accessibilityElement(children: .combine)
             Spacer()
             VStack(spacing: 10) {
-                round("info", "À propos de cette représentation") { info = true }
-                if BabyArt.stage(for: shown) != nil, !scene.failed { round(illustration ? "rotate.3d" : "photo", illustration ? "Afficher en 3D" : "Afficher l’illustration") { withAnimation { illustration.toggle() } } }
-                if !flat {
-                    round(scene.surroundings ? "circle.dotted" : "circle.circle", scene.surroundings ? "Masquer le placenta et le cordon" : "Afficher le placenta et le cordon") { scene.surroundings.toggle() }
-                    round("arrow.up.and.down.righttriangle.up.righttriangle.down", scene.headDown ? "Placer la tête en haut" : "Placer la tête en bas") { scene.headDown.toggle() }
-                    round("arrow.counterclockwise", "Recentrer") { focus = nil; scene.reset() }
+                Button { info = true } label: { bubble("info", "À propos") }.accessibilityLabel("À propos de cette représentation")
+                if BabyArt.stage(for: shown) != nil, !scene.failed {
+                    Menu {
+                        Button(illustration ? "Afficher en 3D" : "Afficher l’illustration", systemImage: illustration ? "rotate.3d" : "photo") { withAnimation { illustration.toggle() } }
+                        if !flat {
+                            Button(scene.surroundings ? "Masquer le placenta et le cordon" : "Afficher le placenta et le cordon", systemImage: "circle.circle") { scene.surroundings.toggle() }
+                            Button(scene.headDown ? "Placer la tête en haut" : "Placer la tête en bas", systemImage: "arrow.up.arrow.down") { scene.headDown.toggle() }
+                            Button("Recentrer", systemImage: "arrow.counterclockwise") { focus = nil; scene.reset() }
+                        }
+                    } label: { bubble("slider.horizontal.3", "Affichage") }.accessibilityLabel("Affichage").accessibilityIdentifier("babyMenu")
                 }
+                Button { comparing = true } label: { bubble("square.split.2x1", "Comparer") }.accessibilityLabel("Comparer deux semaines").accessibilityIdentifier("compareWeeks")
             }
         }.foregroundStyle(.white).padding(.horizontal, 20).padding(.top, 8)
     }
     private var sizeText: String { let g = Growth.at(week: shown); return [g.lengthText, g.weightText].compactMap { $0 }.joined(separator: " · ").nonEmpty ?? "Un point minuscule" }
-    private func round(_ icon: String, _ label: String, _ act: @escaping () -> Void) -> some View { Button(action: act) { Image(systemName: icon).font(.headline).frame(width: 44, height: 44).glassIfAvailable(Circle()).environment(\.colorScheme, .dark) }.accessibilityLabel(label) }
+    private func bubble(_ icon: String, _ title: String) -> some View {
+        VStack(spacing: 3) { Image(systemName: icon).font(.headline).frame(width: 44, height: 44).glassIfAvailable(Circle()).environment(\.colorScheme, .dark); Text(title).font(.caption2.weight(.semibold)).lineLimit(1).dynamicTypeSize(...DynamicTypeSize.xLarge) }.foregroundStyle(.white).frame(minWidth: 60).contentShape(.rect)
+    }
 
     private func caption(_ f: Focus) -> some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -90,6 +101,33 @@ struct BabyView: View {
                 Text("Glissez pour tourner, écartez deux doigts pour zoomer.").inkSoft()
             }.padding(26)
         }.paper()
+    }
+}
+
+/// Deux semaines côte à côte, avec leurs moyennes.
+private struct WeekCompare: View {
+    @Environment(\.dismiss) private var dismiss
+    @State var left: Int
+    @State var right: Int
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    HStack(alignment: .top, spacing: 12) { column($left, "gauche"); column($right, "droite") }
+                    Notice(text: "Illustrations et moyennes, à titre de repère. La taille des dessins n’est pas à l’échelle.")
+                }.padding(20)
+            }.paper().navigationTitle("Comparer").navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .confirmationAction) { Button("OK") { dismiss() } } }
+        }
+    }
+    private func column(_ w: Binding<Int>, _ side: String) -> some View {
+        let v = w.wrappedValue, g = Growth.at(week: v)
+        return VStack(spacing: 12) {
+            ZStack { WombGlow(); BabyImage(week: v).padding(14) }.frame(height: 210).clipShape(.rect(cornerRadius: 26, style: .continuous)).accessibilityHidden(true)
+            Picker("Semaine à \(side)", selection: w) { ForEach(1...42, id: \.self) { Text("\($0) SA").tag($0) } }.pickerStyle(.menu).frame(minHeight: 44)
+            Text(g.lengthText.map { "\($0) \(g.measure.label)" } ?? "Un point minuscule").font(.subheadline.weight(.semibold)).ink()
+            if let t = g.weightText { Text(t).font(.subheadline).ink() }
+            Text(Library.week(v).baby).font(.subheadline).inkSoft().lineSpacing(3).frame(maxWidth: .infinity, alignment: .leading)
+        }.multilineTextAlignment(.center).frame(maxWidth: .infinity)
     }
 }
 

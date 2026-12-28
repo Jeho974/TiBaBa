@@ -100,8 +100,7 @@ struct AppointmentEditor: View {
         }
     }
     private func show(_ name: String, _ data: Data) {
-        let u = URL.temporaryDirectory.appending(path: name.replacingOccurrences(of: "/", with: "-"))
-        do { try data.write(to: u, options: [.atomic, .completeFileProtection]); preview = u } catch { self.error = "Aperçu impossible." }
+        do { preview = try Exports.write(data, name: name) } catch { self.error = "Aperçu impossible." }
     }
     private func save() {
         let a = existing ?? Appointment(title: "", date: date, category: category)
@@ -110,13 +109,13 @@ struct AppointmentEditor: View {
         for x in a.attachments where !kept.contains(where: { $0 === x }) { context.delete(x) }
         for f in pending { let x = Attachment(name: f.name, data: f.data, isImage: f.isImage); context.insert(x); x.appointment = a }
         do {
-            try? CalendarSync.shared.save(a)
-            try context.save(); model.publish(context); model.say("Rendez-vous enregistré"); dismiss()
-        } catch { self.error = "Enregistrement impossible. Vérifiez l’espace disponible." }
+            var copied = true; do { try CalendarSync.shared.save(a) } catch { copied = false }
+            try context.save(); model.publish(context); model.say(copied ? "Rendez-vous enregistré" : "Enregistré ici, mais pas dans Calendrier"); dismiss()
+        } catch { context.rollback(); self.error = "Enregistrement impossible. Vérifiez l’espace disponible." }
     }
     private func remove() {
         guard let a = existing else { return }
-        CalendarSync.shared.remove(a); context.delete(a); try? context.save(); model.publish(context); model.say("Rendez-vous supprimé"); dismiss()
+        CalendarSync.shared.remove(a); context.delete(a); if context.commit(model, "Rendez-vous supprimé") { model.publish(context); dismiss() }
     }
 }
 

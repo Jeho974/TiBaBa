@@ -12,6 +12,8 @@ import TiBaBaCore
         let args = ProcessInfo.processInfo.arguments
         // Les essais automatisés partent toujours d’un état vierge et n’écrivent rien de durable.
         if args.contains("-demo") || args.contains("-uitest"), let id = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: id) }
+        if args.contains("-uilock") { UserDefaults.standard.set(true, forKey: Pref.lock) }
+        Exports.purge()
         container = Result { try Database.container(inMemory: args.contains("-demo") || args.contains("-uitest")) }
         if case let .success(c) = container, args.contains("-demo") {
             let i = args.firstIndex(of: "-demoWeek").map { args[min($0 + 1, args.count - 1)] }

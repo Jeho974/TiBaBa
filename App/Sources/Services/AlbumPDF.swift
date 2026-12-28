@@ -6,7 +6,7 @@ import TiBaBaCore
     struct Page { let day: Day, caption: String, note: String, image: UIImage? }
     static func make(profile: Profile, pages: [Page]) throws -> URL {
         let size = CGSize(width: 595, height: 842), box = CGRect(origin: .zero, size: size)
-        let url = URL.temporaryDirectory.appending(path: "Album-TiBaBa.pdf"), preg = profile.pregnancy
+        let preg = profile.pregnancy
         let data = UIGraphicsPDFRenderer(bounds: box).pdfData { ctx in MainActor.assumeIsolated {
             @MainActor func draw<V: View>(_ v: V) {
                 ctx.beginPage()
@@ -16,8 +16,7 @@ import TiBaBaCore
             draw(Cover(profile: profile, pregnancy: preg))
             for (i, p) in pages.enumerated() { draw(Leaf(page: p, term: preg?.status(on: p.day).amenorrhea, number: i + 1)) }
         } }
-        try data.write(to: url, options: [.atomic, .completeFileProtection])
-        return url
+        return try Exports.write(data, name: "Album-TiBaBa.pdf")
     }
     private struct Cover: View {
         let profile: Profile, pregnancy: Pregnancy?

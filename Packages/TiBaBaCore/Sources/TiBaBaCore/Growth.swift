@@ -34,14 +34,6 @@ public struct Growth: Equatable, Sendable {
         let w = min(42, max(1, week)), f = fruit[w]
         return Growth(week: w, millimeters: mm[w], grams: g[w], measure: mm[w] == nil ? .none : w < 20 ? .crownRump : .crownHeel, comparison: f.map { .init(name: $0.0, art: "fruit-" + $0.1) })
     }
-    /// Interpolation entre deux semaines, sans mélanger deux façons de mesurer.
-    public static func at(day elapsed: Int) -> Growth {
-        let w = max(1, min(42, elapsed / 7)), a = at(week: w)
-        guard w < 42 else { return a }
-        let b = at(week: w + 1), t = Double(elapsed % 7) / 7
-        func mix(_ x: Double?, _ y: Double?) -> Double? { guard let x else { return nil }; guard let y else { return x }; return x + (y - x) * t }
-        return Growth(week: w, millimeters: a.measure == b.measure ? mix(a.millimeters, b.millimeters) : a.millimeters, grams: mix(a.grams, b.grams), measure: a.measure, comparison: a.comparison)
-    }
     public var lengthText: String? {
         guard let v = millimeters else { return nil }
         return v < 10 ? "\(Int(v.rounded())) mm" : (v < 200 ? Format.decimal(v / 10, 1) : "\(Int((v / 10).rounded()))") + " cm"

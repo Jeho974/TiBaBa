@@ -72,9 +72,25 @@ import XCTest
         let e = a.buttons["eraseAll"]; for _ in 0..<8 where !(e.exists && e.isHittable) { a.swipeUp() }; e.tap(); a.buttons["Tout effacer"].firstMatch.tap()
         XCTAssertTrue(a.buttons["start"].waitForExistence(timeout: 10))
     }
+    /// Le verrouillage doit recouvrir aussi une feuille ouverte.
+    func testLockCoversOpenSheet() {
+        let a = launch(["-demo", "-uilock"]); XCTAssertTrue(a.buttons["settings"].waitForExistence(timeout: 20)); a.buttons["settings"].tap()
+        XCTAssertTrue(a.buttons["closeSettings"].waitForExistence(timeout: 5)); XCUIDevice.shared.press(.home); sleep(2); a.activate()
+        XCTAssertTrue(a.buttons["Déverrouiller"].waitForExistence(timeout: 10)); XCTAssertTrue(a.buttons["Déverrouiller"].isHittable)
+        XCTAssertFalse(a.buttons["closeSettings"].exists && a.buttons["closeSettings"].isHittable)
+    }
+    func testAddScanMeasures() {
+        let a = demo("echographies"); let add = a.buttons["addScan"]; XCTAssertTrue(add.waitForExistence(timeout: 20)); add.tap()
+        let g = a.textFields["scanGrams"]; XCTAssertTrue(g.waitForExistence(timeout: 5)); XCTAssertFalse(a.buttons["saveScan"].isEnabled); g.tap(); g.typeText("512"); a.buttons["saveScan"].tap()
+        XCTAssertTrue(a.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '512 g'")).firstMatch.waitForExistence(timeout: 5))
+    }
+    func testBabyReturnsToCurrentWeek() {
+        let a = demo("bebe"); let d = any(a, "weekDial"); XCTAssertTrue(d.waitForExistence(timeout: 20)); XCTAssertFalse(a.buttons["backToCurrent"].exists)
+        d.swipeLeft(); let b = a.buttons["backToCurrent"]; XCTAssertTrue(b.waitForExistence(timeout: 5)); b.tap(); XCTAssertTrue(b.waitForNonExistence(timeout: 5)); XCTAssertTrue((d.value as? String ?? "").hasPrefix("21"))
+    }
     func testAccessibilityAudit() throws {
         continueAfterFailure = true
-        for s in ["aujourdhui", "agenda", "outils", "alimentation", "journal", "contractions", "mouvements", "prenoms", "valise", "conges"] {
+        for s in ["aujourdhui", "agenda", "outils", "alimentation", "journal", "contractions", "mouvements", "prenoms", "valise", "conges", "echographies", "consultation"] {
             let a = demo(s); XCTAssertTrue(a.tabBars.firstMatch.waitForExistence(timeout: 20)); sleep(2)
             try a.performAccessibilityAudit(for: [.sufficientElementDescription, .trait, .hitRegion]) { i in
                 // Les barres système (recherche, onglets) ne dépendent pas de l’app.

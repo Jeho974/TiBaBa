@@ -23,9 +23,11 @@ enum DemoData {
             if i % 4 == 0 { let ph = Photo(kind: "belly", date: e.date, data: art(i), caption: "Mon ventre"); ph.entry = e; c.insert(ph) }
         }
         for i in 0..<5 { let s = at(-1 - i * 2, 21); c.insert(KickSession(start: s, end: s.addingTimeInterval(Double(1500 + i * 240)), times: (0..<10).map { s.addingTimeInterval(Double($0) * 130 + 20) })) }
-        for i in 0..<5 { let s = at(0, 7).addingTimeInterval(Double(i) * 1140); c.insert(Contraction(start: s, end: s.addingTimeInterval(Double(34 + i * 3)))) }
+        for i in 0..<5 { let s = at(0, 8, 40).addingTimeInterval(Double(i) * 1140); c.insert(Contraction(start: s, end: s.addingTimeInterval(Double(34 + i * 3)))) }
         for n in ["Alma", "Noé", "Romy"] { let f = FavoriteName(name: n); f.rating = n == "Alma" ? 3 : 2; c.insert(f) }
         for (i, x) in try c.fetch(FetchDescriptor<CheckItem>(sortBy: [.init(\.list), .init(\.order)])).enumerated() where i % 3 == 0 { x.done = true }
+        if week >= 21 { let s = ScanMeasure(date: at(-6, 9)); s.grams = 405; s.headMm = 192; s.abdomenMm = 160; s.femurMm = 36; c.insert(s) }
+        c.insert(SavedItem(kind: "food", key: "Boucané")); c.insert(SavedItem(kind: "article", key: "travail"))
         try c.save()
     }
     /// Silhouette dessinée : aucune photographie réelle n’est utilisée.

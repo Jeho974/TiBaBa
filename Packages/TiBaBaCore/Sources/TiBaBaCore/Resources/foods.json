@@ -117,7 +117,15 @@
 "level": "ok",
 "advice": "Cuite à cœur, sans partie rosée : bonne source de fer et de protéines.",
 "ref": "toxo",
-"aliases": "boeuf porc agneau steak poulet volaille"
+"aliases": "boeuf porc agneau steak hache poulet volaille cabri canard cari civet daube roti massale reunion"
+},
+{
+"name": "Cari de poisson ou de crustacés",
+"group": "Poissons",
+"level": "ok",
+"advice": "Possible si le poisson ou les crustacés sont cuits à cœur, puis mangés aussitôt. Pour l’espèce, suivez les conseils donnés pour chaque poisson.",
+"ref": "manger",
+"aliases": "reunion cari poisson bichiques zourite langouste camarons"
 },
 {
 "name": "Viande crue ou saignante",
@@ -264,6 +272,14 @@
 "aliases": "salade carotte tomate concombre radis"
 },
 {
+"name": "Achards et rougails de légumes ou de fruits crus",
+"group": "Fruits et légumes",
+"level": "care",
+"advice": "Les légumes et les fruits y restent crus. Possibles s’ils ont été bien lavés ou épluchés ; si vous l’ignorez, préférez des légumes cuits.",
+"ref": "manger",
+"aliases": "reunion achard legumes rougail tomate mangue dakatine citron"
+},
+{
 "name": "Légumes cuits",
 "group": "Fruits et légumes",
 "level": "ok",
@@ -405,7 +421,7 @@
 "level": "avoid",
 "advice": "Zéro alcool, de la première à la dernière semaine. Aucune quantité n’est reconnue sans risque, et la cuisson n’élimine pas tout l’alcool d’un plat.",
 "ref": "bienetre",
-"aliases": "vin biere champagne rhum punch alcool cocktail"
+"aliases": "vin biere champagne rhum arrange punch dodo alcool cocktail"
 },
 {
 "name": "Produits enrichis en phytostérols",

@@ -5,6 +5,8 @@ public struct Reference: Identifiable, Hashable, Sendable {
     public let id: String, publisher: String, title: String, url: URL
     init(_ id: String, _ p: String, _ t: String, _ u: String) { self.id = id; publisher = p; title = t; url = URL(string: u)! }
 
+    /// Date de la dernière vérification des contenus, à changer avec SOURCES.md.
+    public static let edition = "Contenus vérifiés le 27 décembre 2026 sur les sources ci-dessous, certaines sur extraits seulement."
     public static let all: [Reference] = [
         .init("examens", "Service-Public.gouv.fr", "Grossesse : examens médicaux", "https://www.service-public.gouv.fr/particuliers/vosdroits/F963"),
         .init("suivi", "Ameli", "Le programme de suivi et la première consultation", "https://www.ameli.fr/assure/sante/themes/grossesse/grossesse-programme-de-suivi-et-premiere-consultation"),

@@ -109,7 +109,7 @@ struct AppointmentRow: View {
                     Spacer(minLength: 0)
                 }.padding(.leading, 14).padding(.vertical, 14)
             }.buttonStyle(PressStyle())
-            Button { withAnimation(.snappy) { item.done.toggle() }; try? context.save(); model.publish(context) } label: { Image(systemName: item.done ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(item.done ? Tint.sage : Tint.inkSoft).frame(width: 56, height: 56).contentTransition(.symbolEffect(.replace)) }
+            Button { withAnimation(.snappy) { item.done.toggle() }; context.commit(model); model.publish(context) } label: { Image(systemName: item.done ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(item.done ? Tint.sage : Tint.inkSoft).frame(width: 56, height: 56).contentTransition(.symbolEffect(.replace)) }
                 .buttonStyle(.plain).accessibilityLabel(item.done ? "Marquer à faire" : "Marquer comme fait").sensoryFeedback(.success, trigger: item.done)
         }.surface(22).opacity(item.done ? 0.75 : 1)
     }

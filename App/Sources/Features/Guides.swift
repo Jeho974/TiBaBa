@@ -3,10 +3,12 @@ import SwiftUI
 import TiBaBaCore
 
 struct NutritionView: View {
+    @Query(filter: #Predicate<SavedItem> { $0.kind == "food" }) private var saved: [SavedItem]
+    @State private var onlySaved = false
     @State private var search = ""
     @State private var level: Food.Level?
     @State private var open: String?
-    private var results: [Food] { (search.isEmpty ? Library.foods : Library.searchFoods(search)).filter { level == nil || $0.level == level } }
+    private var results: [Food] { (search.isEmpty ? Library.foods : Library.searchFoods(search)).filter { f in (level == nil || f.level == level) && (!onlySaved || saved.contains { $0.key == f.id }) } }
     private var groups: [(String, [Food])] { search.isEmpty ? Dictionary(grouping: results, by: \.group).sorted { $0.key.localizedStandardCompare($1.key) == .orderedAscending }.map { ($0.key, $0.value) } : [("Résultats", results)] }
     var body: some View {
         ScrollView {
@@ -15,7 +17,8 @@ struct NutritionView: View {
                 HStack(spacing: 8) { ForEach(Food.Level.allCases) { l in
                     Button { withAnimation(.snappy) { level = level == l ? nil : l } } label: { VStack(spacing: 6) { Image(systemName: l.icon).font(.headline).foregroundStyle(level == l ? l.color : .white).frame(width: 34, height: 34).background(level == l ? Tint.surface : l.color, in: .circle); Text(l.short).font(.footnote.weight(.semibold)).foregroundStyle(l.color) }.frame(maxWidth: .infinity).padding(.vertical, 12).background(l.fill, in: .rect(cornerRadius: 20, style: .continuous)).overlay { if level == l { RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(l.color, lineWidth: 2) } } }.buttonStyle(PressStyle()).accessibilityLabel(l.title).accessibilityAddTraits(level == l ? .isSelected : [])
                 } }.sensoryFeedback(.selection, trigger: level)
-                if results.isEmpty { EmptyState(art: "tool-assiette", title: "Aliment non répertorié", text: "Demandez à votre sage-femme, à votre médecin ou à votre pharmacien. Dans le doute, choisissez bien cuit et bien lavé.") }
+                if !saved.isEmpty || onlySaved { Toggle(isOn: $onlySaved.animation(.snappy)) { Label("Mes favoris seulement", systemImage: "bookmark").font(.subheadline.weight(.semibold)).ink() }.tint(Tint.roseFill).frame(minHeight: 44) }
+                if results.isEmpty { EmptyState(art: "tool-assiette", title: onlySaved ? "Pas de favori ici" : "Aliment non répertorié", text: "Demandez à votre sage-femme, à votre médecin ou à votre pharmacien. Dans le doute, choisissez bien cuit et bien lavé.") }
                 ForEach(groups, id: \.0) { g, list in
                     if !list.isEmpty {
                         VStack(alignment: .leading, spacing: 2) {
@@ -33,15 +36,16 @@ struct NutritionView: View {
             Button { withAnimation(.snappy) { open = open == f.id ? nil : f.id } } label: {
                 HStack(spacing: 12) { Circle().fill(f.level.color).frame(width: 10, height: 10); Text(f.name).font(.headline.weight(.medium)).ink().multilineTextAlignment(.leading); Spacer(); Text(f.level.short).font(.subheadline.weight(.semibold)).foregroundStyle(f.level.color); Image(systemName: "chevron.down").imageScale(.small).inkSoft().rotationEffect(.degrees(open == f.id ? 180 : 0)) }.frame(minHeight: 50).contentShape(.rect)
             }.buttonStyle(.plain).accessibilityHint("Afficher l’explication")
-            if open == f.id { VStack(alignment: .leading, spacing: 4) { Text(f.advice).ink().lineSpacing(4); SourceLink(id: f.ref) }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(f.level.fill, in: .rect(cornerRadius: 18, style: .continuous)).padding(.bottom, 10).transition(.opacity.combined(with: .move(edge: .top))) }
+            if open == f.id { VStack(alignment: .leading, spacing: 4) { Text(f.advice).ink().lineSpacing(4); HStack { SourceLink(id: f.ref); Spacer(minLength: 0); SaveButton(kind: "food", key: f.id) } }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(f.level.fill, in: .rect(cornerRadius: 18, style: .continuous)).padding(.bottom, 10).transition(.opacity.combined(with: .move(edge: .top))) }
             Rectangle().fill(Tint.line).frame(height: 1)
         }.clipped()
     }
 }
 
 struct WellbeingView: View {
+    @Query(filter: #Predicate<SavedItem> { $0.kind == "article" }) private var saved: [SavedItem]
     @State private var search = ""
-    private var sections: [(String, [Article])] { var o: [String] = [], d: [String: [Article]] = [:]; for a in search.isEmpty ? Library.articles : Library.searchArticles(search) { if d[a.section] == nil { o.append(a.section) }; d[a.section, default: []].append(a) }; return o.map { ($0, d[$0]!) } }
+    private var sections: [(String, [Article])] { var o: [String] = [], d: [String: [Article]] = [:]; for a in search.isEmpty ? Library.articles : Library.searchArticles(search) { if d[a.section] == nil { o.append(a.section) }; d[a.section, default: []].append(a) }; let mine = search.isEmpty ? Library.articles.filter { a in saved.contains { $0.key == a.id } } : []; return (mine.isEmpty ? [] : [("Mes favoris", mine)]) + o.map { ($0, d[$0]!) } }
     private func fill(_ s: String) -> (Color, Color) { switch s { case "Prévention": (Tint.sageSoft, Tint.sage); case "Bien-être": (Tint.lilac, Tint.mauve); case "Inconforts": (Tint.sand, Tint.clay); default: (Tint.blush, Tint.rose) } }
     var body: some View {
         ScrollView {
@@ -74,7 +78,7 @@ struct ArticleView: View {
                 SourceLink(id: article.ref)
                 Notice(text: "Information générale. Votre médecin ou votre sage-femme connaît votre situation.")
             }.padding(24)
-        }.paper().navigationTitle(article.section).navigationBarTitleDisplayMode(.inline)
+        }.paper().navigationTitle(article.section).navigationBarTitleDisplayMode(.inline).toolbar { ToolbarItem(placement: .primaryAction) { SaveButton(kind: "article", key: article.id) } }
     }
 }
 
@@ -136,6 +140,7 @@ struct WarningsView: View {
 }
 
 struct NumbersView: View {
+    @Environment(AppModel.self) private var model
     @Bindable var profile: Profile
     @Environment(\.modelContext) private var context
     var body: some View {
@@ -143,7 +148,7 @@ struct NumbersView: View {
             VStack(alignment: .leading, spacing: 22) {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Ma maternité").font(.display(.title2)).ink()
-                    HStack { TextField("Numéro de votre maternité", text: $profile.maternityPhone).keyboardType(.phonePad).textContentType(.telephoneNumber).font(.title3).frame(minHeight: 48).accessibilityIdentifier("maternityPhone").onChange(of: profile.maternityPhone) { try? context.save() }; if !profile.maternityPhone.isEmpty { CallButton(number: profile.maternityPhone, label: "Appeler") } }
+                    HStack { TextField("Numéro de votre maternité", text: $profile.maternityPhone).keyboardType(.phonePad).textContentType(.telephoneNumber).font(.title3).frame(minHeight: 48).accessibilityIdentifier("maternityPhone").onChange(of: profile.maternityPhone) { context.commit(model) }; if !profile.maternityPhone.isEmpty { CallButton(number: profile.maternityPhone, label: "Appeler") } }
                     Text("Demandez-le dès l’inscription. Il reste sur votre iPhone.").font(.footnote).inkSoft()
                 }.padding(20).background(Tint.blush, in: .rect(cornerRadius: 28, style: .continuous))
                 VStack(spacing: 0) { ForEach(EmergencyNumber.national) { n in
@@ -183,6 +188,7 @@ struct CountdownView: View {
 }
 
 struct LeaveView: View {
+    @Environment(AppModel.self) private var model
     @Bindable var profile: Profile; let pregnancy: Pregnancy
     @Environment(\.modelContext) private var context
     @State private var shift = 0
@@ -195,7 +201,7 @@ struct LeaveView: View {
                     LeaveBar(m: m)
                     HStack(alignment: .top) { date("Début", m.start); Spacer(); date("Terme", m.due); Spacer(); date("Fin", m.end) }
                     VStack(spacing: 0) {
-                        Stepper(value: $profile.childrenAlready, in: 0...10) { VStack(alignment: .leading) { Text("Enfants déjà à charge").ink(); Text("\(profile.childrenAlready)").font(.headline).foregroundStyle(Tint.rose) } }.padding(.vertical, 12).onChange(of: profile.childrenAlready) { try? context.save(); shift = 0 }
+                        Stepper(value: $profile.childrenAlready, in: 0...10) { VStack(alignment: .leading) { Text("Enfants déjà à charge").ink(); Text("\(profile.childrenAlready)").font(.headline).foregroundStyle(Tint.rose) } }.padding(.vertical, 12).onChange(of: profile.childrenAlready) { context.commit(model); shift = 0 }
                         Divider()
                         Stepper(value: $shift.animation(.snappy), in: range) { VStack(alignment: .leading) { Text("Semaines déplacées").ink(); Text(shift == 0 ? "Aucune" : shift > 0 ? "\(Format.plural(shift, "semaine")) après la naissance" : "\(Format.plural(-shift, "semaine")) avant la naissance").font(.headline).foregroundStyle(Tint.rose) } }.padding(.vertical, 12)
                     }.padding(.horizontal, 18).surface()
@@ -240,6 +246,7 @@ struct SourcesView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("D’où viennent ces informations").font(.display(.largeTitle)).ink().accessibilityAddTraits(.isHeader)
                 Text("TiBaBa s’appuie sur des organismes publics français. Les textes sont rédigés pour l’app, puis reliés à leur source. Les tailles et poids sont des moyennes issues de courbes de croissance fœtale : ils n’ont pas valeur de mesure.").inkSoft().lineSpacing(4)
+                Notice(text: "\(Reference.edition) Ils n’ont pas encore été relus par un professionnel de santé : en cas de différence, suivez votre soignant.", icon: "calendar")
                 ForEach(Dictionary(grouping: Reference.all, by: \.publisher).sorted { $0.key < $1.key }, id: \.key) { k, v in VStack(alignment: .leading, spacing: 2) { Text(k).font(.display(.title3)).ink(); ForEach(v) { r in Link(destination: r.url) { HStack { Text(r.title).font(.subheadline).multilineTextAlignment(.leading); Spacer(); Image(systemName: "arrow.up.right").imageScale(.small) }.foregroundStyle(Tint.rose).frame(minHeight: 44) } } }.padding(18).surface() }
             }.padding(20)
         }.paper().navigationTitle("Sources").navigationBarTitleDisplayMode(.inline)
