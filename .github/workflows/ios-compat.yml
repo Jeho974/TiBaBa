@@ -4,13 +4,15 @@ on:
   workflow_dispatch:
     inputs:
       only: { description: "Un seul essai, par exemple FlowTests/testKickCounter", type: string, default: "" }
+      runtime: { description: "Version d’iOS, par exemple iOS-26", type: string, default: "iOS-18" }
+      device: { description: "Début du nom du simulateur", type: string, default: "iPhone 16" }
   push:
     branches: ["claude/**"]
     paths: [".github/workflows/ios-compat.yml", "project.yml"]
 permissions:
   contents: read
 concurrency:
-  group: compat-${{ github.ref }}
+  group: compat-${{ github.ref }}-${{ inputs.only }}-${{ inputs.runtime }}
   cancel-in-progress: true
 jobs:
   ios18:
@@ -21,15 +23,16 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with: { persist-credentials: false }
       - name: Préparer
+        env: { RT: "${{ inputs.runtime || 'iOS-18' }}", DEVICE: "${{ inputs.device || 'iPhone 16' }}" }
         run: |
           X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version
           which xcodegen || HOMEBREW_NO_AUTO_UPDATE=1 brew install --quiet xcodegen
           xcodegen generate; xcrun simctl list runtimes
           U=$(xcrun simctl list devices available -j | python3 -c '
-          import json,sys,re
-          d=json.load(sys.stdin)["devices"]; c=[(int(m[1]),x["name"],x["udid"]) for r,l in d.items() if (m:=re.search(r"iOS-18-(\d+)",r)) for x in l if x["name"].startswith("iPhone 16")]
+          import json,os,sys,re
+          d=json.load(sys.stdin)["devices"]; c=[(int(m[1]),x["name"],x["udid"]) for r,l in d.items() if (m:=re.search(os.environ["RT"]+r"-(\d+)",r)) for x in l if x["name"].startswith(os.environ["DEVICE"])]; print(max(c) if c else sorted({(r,x["name"]) for r,l in d.items() for x in l}),file=sys.stderr)
           print(max(c)[2] if c else "")')
-          [ -n "$U" ] || { echo "Aucun simulateur iOS 18"; exit 1; }
+          [ -n "$U" ] || { echo "Aucun simulateur"; exit 1; }
           echo "SIM=$U" >> "$GITHUB_ENV"; xcrun simctl boot "$U" || true
       - name: Compiler
         run: |
@@ -40,8 +43,12 @@ jobs:
         env: { ONLY: "${{ inputs.only }}" }
         run: |
           set -o pipefail; T="-only-testing:TiBaBaTests -only-testing:TiBaBaUITests/FlowTests"; [ -z "$ONLY" ] || { T=""; for t in $ONLY; do T="$T -only-testing:TiBaBaUITests/$t"; done; }
-          xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$SIM" -derivedDataPath build/DerivedData $T -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 2>&1 | tee build/logs/test.log | grep -E "Test Case.*(passed|failed)|error:|Executed|\*\*"
+          # En essai ciblé, relève ce que fait l’app, pour expliquer un éventuel blocage.
+          [ -z "$ONLY" ] || { ( while true; do sleep 6; P=$(pgrep -x TiBaBa | head -1); [ -n "$P" ] && sample "$P" 1 -file "build/logs/pile-$(date +%H%M%S).txt" >/dev/null 2>&1; done ) & }
+          xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$SIM" -derivedDataPath build/DerivedData $T -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 2>&1 | tee build/logs/test.log | grep -E "Test Case.*(passed|failed)|error:|Executed|PERF|\*\*"
           ! grep -E "Swift(Data|UI)?/.*Fatal error" build/logs/test.log
       - name: Expliquer un échec
         if: failure()
-        run: grep -aA90 "FlowTests.swift:.*error" build/logs/test.log | cut -c1-190 | head -500 || true
+        run: |
+          for f in $(ls build/logs/pile-*.txt 2>/dev/null | tail -6); do echo "== $f"; grep -A45 "com.apple.main-thread" "$f" | cut -c1-190 | head -60; done
+          grep -aA90 "FlowTests.swift:.*error" build/logs/test.log | cut -c1-190 | head -500 || true
