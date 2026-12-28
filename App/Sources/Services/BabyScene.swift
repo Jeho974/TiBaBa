@@ -8,7 +8,7 @@ struct BabyLook: Equatable {
         var id: String { rawValue }
         var title: String { switch self { case .rose: "Rosée"; case .sand: "Sable"; case .amber: "Ambrée"; case .brown: "Brune"; case .ebony: "Ébène" } }
         /// Multiplie la texture d’origine.
-        var tint: UIColor { let h: UInt32 = switch self { case .rose: 0xFFFFFF; case .sand: 0xF0D6BE; case .amber: 0xCFA585; case .brown: 0x9A6F56; case .ebony: 0x6A473A }; return UIColor(hex: h) }
+        var tint: UIColor { let h: UInt32 = switch self { case .rose: 0xFFFFFF; case .sand: 0xF2DEC8; case .amber: 0xCFB495; case .brown: 0x967C66; case .ebony: 0x644E40 }; return UIColor(hex: h) }
         var swatch: Color { let h: UInt32 = switch self { case .rose: 0xF1B7A4; case .sand: 0xE3B48F; case .amber: 0xC08A64; case .brown: 0x8A5A42; case .ebony: 0x5A372B }; return Color(hex: h) }
     }
     enum Iris: String, CaseIterable, Identifiable { case slate = "ardoise", brown = "brun", hazel = "noisette", green = "vert"
@@ -64,8 +64,8 @@ extension Organ {
     /// Première semaine où une forme simplifiée est montrée en 3D. Avant, seul le texte explique ce qui se met en place.
     var modelFrom: Int { switch self { case .brain, .heart, .nerves, .senses: 6; case .lungs, .digestive: 7; case .kidneys, .skeleton: 8; case .muscles: 9 } }
     var icon: String { switch self { case .brain: "brain.head.profile"; case .heart: "heart"; case .lungs: "lungs"; case .digestive: "fork.knife"; case .kidneys: "drop"; case .skeleton: "figure.stand"; case .muscles: "figure.arms.open"; case .nerves: "bolt.horizontal"; case .senses: "ear" } }
-    /// Décalage vertical, zoom et angle qui montrent l’organe.
-    var view: (y: Float, zoom: Float, yaw: Float) { switch self { case .brain: (0.46, 1.6, 0.9); case .heart: (0.12, 2.0, 0.5); case .lungs: (0.10, 1.9, 0.5); case .digestive: (-0.12, 1.9, 0.5); case .kidneys: (-0.18, 1.9, 0.9); case .skeleton, .muscles, .nerves: (0, 1.05, 0.75); case .senses: (0.33, 1.7, 0.35) } }
+    /// Zoom et angle qui montrent l’organe. Le centre est lu dans le modèle.
+    var view: (zoom: Float, yaw: Float) { switch self { case .brain: (1.7, 0.9); case .heart: (2.6, 0.5); case .lungs: (2.4, 0.5); case .digestive: (2.2, 0.5); case .kidneys: (2.4, 0.9); case .skeleton, .muscles, .nerves: (1.15, 0.75); case .senses: (1.7, 0.35) } }
 }
 
 /// État de la scène 3D, indépendant de la vue pour être testé.
@@ -73,7 +73,10 @@ extension Organ {
     var yaw: Float = 0.75
     var pitch: Float = 0.05
     var zoom: Float = 1
-    var lift: Float = 0
+    /// Point du modèle ramené au centre de la zone libre.
+    var focus: SIMD3<Float> = .zero
+    /// Part de la hauteur couverte par une carte, de 0 à 0,7.
+    var cover: Float = 0
     var surroundings = false
     var headDown = false
     var moving = true
@@ -100,17 +103,24 @@ extension Organ {
     /// Squelette du modèle affiché : pose de repos et noms courts des articulations.
     struct Rig { let model: ModelEntity, rest: [Transform], names: [String] }
 
-    func reset() { yaw = 0.75; pitch = 0.05; zoom = 1; lift = 0 }
-    func look(at v: (y: Float, zoom: Float, yaw: Float)?) { guard let v else { reset(); return }; yaw = v.yaw; pitch = 0.05; zoom = v.zoom; lift = headDown ? -v.y : v.y }
+    func reset() { yaw = 0.75; pitch = 0.05; zoom = 1; focus = .zero }
+    /// Cadre l’organe choisi, ou tout le corps tant qu’il est trop petit pour être montré.
+    func frame() {
+        guard let organ, (stage ?? 0) >= organ.modelFrom, let e = inside?.findEntity(named: organ.rawValue) else { reset(); return }
+        yaw = organ.view.yaw; pitch = 0.05; zoom = organ.view.zoom; focus = e.visualBounds(relativeTo: spin).center
+    }
+    private var inside: Entity? { spin.children.first { $0.name == "organes" } }
     func rotate(dx: Float, dy: Float) { yaw += dx; pitch = min(1.1, max(-1.1, pitch + dy)) }
 
     /// Taille affichée : le bébé grandit nettement sans devenir illisible au début.
     static func scale(week: Int) -> Float { 0.62 + 0.38 * Float(min(40, max(5, week)) - 5) / 35 }
 
+    /// Hauteur visible à la distance du bébé, et débord du rendu autour de sa zone pour ne jamais couper le modèle.
+    static let distance: Float = 3.7, half: Float = tan(17 * .pi / 180), span = 2 * distance * half, bleed: Float = 1.6
     func setUp() {
         guard lamps.isEmpty else { return }
         for from in [SIMD3<Float>(-2.2, 2.6, 3), [3, 0.8, -1.4], [-2.6, -1.2, -1.6], [0.6, -2, 2.4]] { let l = DirectionalLight(); l.shadow = nil; l.look(at: .zero, from: from, relativeTo: nil); root.addChild(l); lamps.append(l) }
-        let cam = PerspectiveCamera(); cam.camera.fieldOfViewInDegrees = 34; cam.position = [0, 0, 3.7]; root.addChild(cam); root.addChild(spin); relight()
+        let cam = PerspectiveCamera(); cam.camera.fieldOfViewInDegrees = 2 * atan(Self.half * Self.bleed) * 180 / .pi; cam.position = [0, 0, Self.distance]; root.addChild(cam); root.addChild(spin); relight()
     }
     private func relight() { for (l, v) in zip(lamps, look.light.lamps) { l.light.color = UIColor(hex: v.0); l.light.intensity = v.1 } }
 
@@ -122,7 +132,11 @@ extension Organ {
             stage = s
             if bodies[s] == nil {
                 loading = true; defer { loading = false }
-                guard let url = Self.file("bebe", week: s), let e = try? await Entity(contentsOf: url) else { if stage == s { failed = true }; return }
+                guard let url = Self.file("bebe", week: s), let e = try? await Entity(contentsOf: url) else {
+                    // Un écran quitté pendant le chargement n’est pas un modèle illisible.
+                    if stage == s { if Task.isCancelled { stage = nil } else { failed = true } }
+                    return
+                }
                 Self.polish(e); bodies[s] = e
             }
             guard stage == s, let e = bodies[s] else { return }
@@ -130,7 +144,7 @@ extension Organ {
             for c in Array(spin.children) { c.removeFromParent() }
             spin.addChild(e); rig = Self.rig(in: e); blend = 0
         }
-        await loadOrgans(); dress(); apply(week: week)
+        await loadOrgans(); dress(); if organ != nil { frame() }; apply(week: week)
     }
     private func keep(_ s: Int) {
         recent.removeAll { $0 == s }; recent.append(s)
@@ -139,7 +153,7 @@ extension Organ {
     /// Les organes ne sont chargés que lorsqu’on les demande.
     func loadOrgans() async {
         guard let organ, let s = stage, s >= organ.modelFrom else { return }
-        if organs[s] == nil, let url = Self.file("organes", week: s), let e = try? await Entity(contentsOf: url) { e.name = "organes"; organs[s] = e }
+        if organs[s] == nil, let url = Self.file("organes", week: s), let e = try? await Entity(contentsOf: url), organs[s] == nil { e.name = "organes"; organs[s] = e }
         guard stage == s, let e = organs[s], e.parent == nil else { return }
         spin.addChild(e)
     }
@@ -147,7 +161,7 @@ extension Organ {
     /// Applique l’apparence, la transparence et l’organe choisi.
     func dress() {
         relight()
-        let body = spin.children.first { $0.name != "organes" }, inside = spin.children.first { $0.name == "organes" }
+        let body = spin.children.first { $0.name != "organes" }, inside = self.inside
         let shown = organ.map { (stage ?? 0) >= $0.modelFrom } ?? false
         inside?.isEnabled = shown
         if let inside, let organ { for o in Organ.allCases { inside.findEntity(named: o.rawValue)?.isEnabled = o == organ } }
@@ -163,7 +177,9 @@ extension Organ {
             switch i {
             case 0: p.baseColor.tint = look.skin.tint; p.emissiveIntensity = look.skin == .rose ? 0.10 : 0.04; p.blending = clear ? .transparent(opacity: 0.20) : .opaque
             case 2: p.baseColor.tint = look.iris.color; p.blending = clear ? .transparent(opacity: 0.1) : .opaque
-            case 4: p.baseColor.tint = look.hair.color; p.blending = .transparent(opacity: .init(scale: clear || look.hair == .none ? 0 : 1, texture: strands(p)))
+            case 4:
+                // Sans seuil ni mat, la coque transparente garderait un reflet visible sur les peaux foncées.
+                p.opacityThreshold = 0.08; p.specular = 0; p.roughness = 1; p.baseColor.tint = look.hair.color; p.blending = .transparent(opacity: .init(scale: clear || look.hair == .none ? 0 : 1, texture: strands(p)))
             default: p.blending = clear ? .transparent(opacity: 0.1) : .opaque
             }
             m.materials[i] = p
@@ -173,7 +189,8 @@ extension Organ {
 
     func apply(week: Int, animated: Bool = true) {
         var t = Transform(); t.rotation = simd_quatf(angle: pitch, axis: [1, 0, 0]) * simd_quatf(angle: yaw, axis: [0, 1, 0]) * simd_quatf(angle: headDown ? .pi : 0, axis: [0, 0, 1])
-        t.scale = .init(repeating: Self.scale(week: week) * zoom); t.translation = [0, -lift * zoom * Self.scale(week: week), 0]
+        let k = Self.scale(week: week) * zoom * (1 - cover)
+        t.scale = .init(repeating: k); t.translation = [0, cover / 2 * Self.span, 0] - t.rotation.act(focus) * k
         if animated { spin.move(to: t, relativeTo: spin.parent, duration: 0.35, timingFunction: .easeOut) } else { spin.transform = t }
     }
 
@@ -223,17 +240,18 @@ struct BabyStage: View {
     @State private var pinch: Float?
     @State private var updates: EventSubscription?
     var body: some View {
-        RealityView { content in
+        GeometryReader { g in RealityView { content in
             content.camera = .virtual
             scene.setUp(); content.add(scene.root)
             updates = content.subscribe(to: SceneEvents.Update.self) { e in MainActor.assumeIsolated { scene.tick(e.deltaTime, still: reduce || phase != .active) } }
-        }
+        }.frame(width: g.size.width, height: g.size.height * CGFloat(BabyScene.bleed)).position(x: g.size.width / 2, y: g.size.height / 2) }
         .overlay { if scene.loading { ProgressView().tint(.white).controlSize(.large) } }
         .task(id: week) { await scene.load(week: week) }
-        .task(id: scene.organ) { if scene.stage != nil { await scene.loadOrgans(); scene.dress() } }
+        .task(id: scene.organ) { if scene.stage != nil { await scene.loadOrgans(); scene.dress(); scene.frame(); scene.apply(week: week) } }
         .onChange(of: scene.look) { scene.dress() }.onChange(of: scene.isolated) { scene.dress() }
-        .onChange(of: [scene.yaw, scene.pitch, scene.zoom, scene.lift]) { scene.apply(week: week, animated: last == .zero && pinch == nil) }
-        .onChange(of: scene.surroundings) { scene.dress() }.onChange(of: scene.headDown) { scene.lift = -scene.lift; scene.apply(week: week) }
+        .onChange(of: scene.cover) { scene.apply(week: week) }
+        .onChange(of: [scene.yaw, scene.pitch, scene.zoom]) { scene.apply(week: week, animated: last == .zero && pinch == nil) }
+        .onChange(of: scene.surroundings) { scene.dress() }.onChange(of: scene.headDown) { scene.apply(week: week) }
         .gesture(DragGesture(minimumDistance: 4).onChanged { g in scene.rotate(dx: Float(g.translation.width - last.width) * 0.009, dy: Float(g.translation.height - last.height) * 0.006); last = g.translation }.onEnded { _ in last = .zero })
         .simultaneousGesture(MagnifyGesture().onChanged { g in if pinch == nil { pinch = scene.zoom }; scene.zoom = min(2.6, max(0.7, (pinch ?? 1) * Float(g.magnification))) }.onEnded { _ in pinch = nil })
     }

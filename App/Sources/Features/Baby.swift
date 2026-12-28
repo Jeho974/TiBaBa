@@ -23,6 +23,8 @@ struct BabyView: View {
     @State private var comparing = false
     @State private var styling = false
     @State private var gallery = false
+    @State private var cardHeight: CGFloat = 0
+    @State private var stageHeight: CGFloat = 0
 
     private var current: Int { pregnancy.status(on: model.today).guideWeek }
     private var shown: Int { week == 0 ? (model.babyWeek ?? current) : week }
@@ -35,7 +37,7 @@ struct BabyView: View {
             ZStack { WombGlow().overlay(light.veil); Drift() }.ignoresSafeArea()
             Group {
                 if flat { Floating { BabyImage(week: shown) }.padding(36).padding(.bottom, 60) } else { Floating { BabyStage(scene: scene, week: shown) } }
-            }.padding(.top, 40).padding(.bottom, 200).accessibilityElement().accessibilityLabel("Illustration du bébé à \(shown) semaines d’aménorrhée").accessibilityHint("Glissez pour tourner, écartez deux doigts pour zoomer").accessibilityAdjustableAction { scene.rotate(dx: $0 == .increment ? 0.5 : -0.5, dy: 0) }.accessibilityIdentifier("babyStage")
+            }.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { stageHeight = $0; fit() }.padding(.top, 40).padding(.bottom, 200).accessibilityElement().accessibilityLabel("Illustration du bébé à \(shown) semaines d’aménorrhée").accessibilityHint("Glissez pour tourner, écartez deux doigts pour zoomer").accessibilityAdjustableAction { scene.rotate(dx: $0 == .increment ? 0.5 : -0.5, dy: 0) }.accessibilityIdentifier("babyStage")
             VStack(spacing: 0) {
                 top
                 Spacer(minLength: 8)
@@ -81,13 +83,15 @@ struct BabyView: View {
         let closing = panel == p
         // L’organe d’abord : la carte ne doit jamais s’ouvrir vide.
         if closing || p != .organs { pick(nil) } else { pick(scene.organ ?? .brain) }
-        withAnimation(.smooth) { panel = closing ? nil : p }
+        withAnimation(.smooth) { panel = closing ? nil : p }; fit()
     }
-    private func pick(_ o: Organ?) { scene.organ = o; scene.isolated = false; if !flat { scene.look(at: o?.view) } }
+    /// Le bébé, ou l’organe, reste visible au-dessus de la carte.
+    private func fit() { scene.cover = panel == nil || stageHeight == 0 ? 0 : Float(min(0.6, (cardHeight + 10) / stageHeight)) }
+    private func pick(_ o: Organ?) { scene.organ = o; scene.isolated = false }
 
     @ViewBuilder private func card(_ p: Panel) -> some View {
         let ink = Color(hex: 0x3E2338)
-        CardScroll {
+        CardScroll(limit: 210) {
             VStack(alignment: .leading, spacing: 10) {
                 switch p {
                 case .organs: if let o = scene.organ { OrganCard(organ: o, week: shown, guide: guide, scene: scene, flat: flat) { w in withAnimation(.snappy) { week = w } } }
@@ -100,7 +104,8 @@ struct BabyView: View {
                     }
                 }
             }.foregroundStyle(ink).frame(maxWidth: .infinity, alignment: .leading).environment(\.colorScheme, .light)
-        }.padding(18).background(Color(hex: 0xFFF6F1).opacity(0.96), in: .rect(cornerRadius: 24, style: .continuous))
+        }.padding(18).background(Color(hex: 0xFFF6F1), in: .rect(cornerRadius: 24, style: .continuous))
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { cardHeight = $0; fit() }
     }
 
     private var bottom: some View {

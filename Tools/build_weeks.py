@@ -1,7 +1,7 @@
 """Construit les 42 modèles animables et leurs illustrations. Usage : python3 Tools/build_weeks.py 1-42 [usdz,hero] [dossier d'essai]"""
 import sys,os,math,time,numpy as np,bpy
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import sculpt,rig,build_baby as bb
+import sculpt,rig,mend_skin,build_baby as bb
 from preview import reset,obj,light,cam,world
 from sculpt import Field,rot
 R3=np.array; TRIS=12500
@@ -67,7 +67,7 @@ def baby(week,what,out,assets,low):
     cv,cf=bb.cord(week); pv,pf=bb.placenta(week); bb.outward(cv,cf); bb.outward(pv,pf)
     pl=obj(to(pv),pf,'placenta'); pl.data.materials.append(simple('placenta',(.62,.20,.20),.35)); decimate(pl,2600); c=obj(to(cv),cf,'cordon'); c.data.materials.append(simple('cordon',(.86,.66,.64),.35)); decimate(c,2600)
     if low and 'pose' in what: test_pose(o,ao,week,out)
-    export(f'{out}/bebe-{week:02d}.usdz')
+    export(f'{out}/bebe-{week:02d}.usdz'); mend_skin.mend(f'{out}/bebe-{week:02d}.usdz')
 def faces_np(faces):
     class L(list):
         def tolist(s): return [tuple(map(int,q)) for q in s]

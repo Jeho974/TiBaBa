@@ -249,7 +249,11 @@ import TiBaBaCore
         for _ in 0..<60 { s.tick(0.05, still: false) }; s.moving = false; for _ in 0..<60 { s.tick(0.05, still: false) }; XCTAssertEqual(rig.model.jointTransforms, rig.rest)
     }
     func testOrgansAndLook() async throws {
-        let s = BabyScene(); await s.load(week: 24); s.organ = .heart; await s.loadOrgans(); s.dress(); let e = try XCTUnwrap(s.spin.children.first { $0.name == "organes" })
+        let s = BabyScene(); await s.load(week: 24); s.organ = .heart; 
+        // Deux demandes simultanées ne doivent pas afficher deux modèles, dont un non filtré.
+        async let a: Void = s.loadOrgans(); async let b: Void = s.loadOrgans(); _ = await (a, b); XCTAssertEqual(s.spin.children.count, 2)
+        s.dress(); let e = try XCTUnwrap(s.spin.children.first { $0.name == "organes" })
+        s.frame(); XCTAssertEqual(s.zoom, Organ.heart.view.zoom); XCTAssertLessThan(abs(s.focus.y), 0.3); XCTAssertNotEqual(s.focus, .zero)
         for o in Organ.allCases { let x = try XCTUnwrap(e.findEntity(named: o.rawValue), o.rawValue); XCTAssertEqual(x.isEnabled, o == .heart) }
         s.isolated = true; s.dress(); XCTAssertFalse(s.spin.children[0].isEnabled); s.organ = nil; s.dress(); XCTAssertTrue(s.spin.children[0].isEnabled); XCTAssertFalse(e.isEnabled)
         let m = try XCTUnwrap(BabyScene.rig(in: s.spin.children[0])?.model); s.look.skin = .brown; s.dress(); // RealityKit rend la teinte en valeurs linéaires.
