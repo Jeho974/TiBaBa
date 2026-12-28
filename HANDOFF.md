@@ -31,3 +31,4 @@ Voir la section « Reste à faire » de `PROGRESS.md`.
 2. Le commit visé par le tag ne doit pas contenir `[skip ci]` : pour la 1.0.1, il en portait un et la publication n’a pas démarré.
 3. Sur GitHub, créer la release avec le tag `vX.Y.Z` sur `main`, son titre et ses notes. Une session cloud ne peut ni pousser de tag, ni modifier une release.
 4. `ios-release.yml` y ajoute l’IPA non signé, l’archive et les empreintes. S’il n’a pas démarré, le lancer à la main sur le tag.
+- Bébé 3D : la semaine et l’organe se chargent en parallèle. `loadOrgans` revérifie le cache après l’attente, sinon deux modèles d’organes s’affichent, dont un non filtré. Le cadrage au-dessus de la carte dépend de `BabyScene.cover`.

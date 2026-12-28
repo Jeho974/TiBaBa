@@ -27,22 +27,22 @@
 |---|---|
 | Moteur, contenus, migration, sauvegarde | 73 tests sous Linux |
 | Compilation, installation et lancement (iOS 26, simulateur) | `ios-ci.yml` |
-| Application et parcours, iOS 26 | `ios-tests.yml` : en cours |
+| Application et parcours, iOS 26 | `ios-tests.yml` : 42 tests unitaires et 34 parcours, aucun échec |
 | Application et parcours, iOS 18 | `ios-compat.yml` : à lancer |
 | Passage d’une base 1.0.2 à la 2.0 sans perte | `testMigrationFrom102KeepsEverything` |
 | Écrans en clair, sombre, petit écran et grand texte | Captures relues (`ios-screenshots.yml`) |
 | Archive et IPA non signés | `ios-release.yml` |
 
 ## Performances
-Mesurées sur les simulateurs de GitHub, en configuration Debug. Un iPhone réel sera plus rapide, mais aucun n’a été mesuré.
+Mesurées sur les simulateurs de GitHub, en configuration Debug. Aucun iPhone réel n’a été mesuré. L’IPA grossit de 21 Mo, à cause des modèles 3D et des images.
 
 | Mesure | 1.0.2 | 2.0.0 |
 |---|---|---|
 | Lancement, moyenne de trois | 4,36 s | 4,34 s |
-| IPA non signé | 27 Mo | à construire |
-| Chargement d’un modèle 3D (6, 12, 24, 40 SA) | non mesuré | 0,17 à 0,28 s |
-| Mémoire avant puis après les 42 modèles | non mesuré | 151 puis 157 Mo |
-| Cinq recherches dans la bibliothèque | sans objet | 0,70 s avant optimisation |
+| IPA non signé | 27 Mo | 48 Mo |
+| Chargement d’un modèle 3D (6, 12, 24, 40 SA) | non mesuré | 0,17 à 0,33 s selon les passages |
+| Mémoire avant puis après les 42 modèles | non mesuré | 159 puis 162 Mo |
+| Cinq recherches dans la bibliothèque | sans objet | 0,30 s (0,70 s avant optimisation) |
 
 ## Fait, mais à vérifier sur un iPhone réel
 Face ID, Santé, Calendrier, appareil photo, réception des notifications, activités en direct et Dynamic Island, Siri, widgets sur l’écran d’accueil, fluidité et chauffe de la 3D. Aucun iPhone n’a été essayé.
