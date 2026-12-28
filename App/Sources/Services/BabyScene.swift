@@ -179,7 +179,7 @@ extension Organ {
             case 2: p.baseColor.tint = look.iris.color; p.blending = clear ? .transparent(opacity: 0.1) : .opaque
             case 4:
                 // Sans seuil ni mat, la coque transparente garderait un reflet visible sur les peaux foncées.
-                p.opacityThreshold = 0.08; p.specular = 0; p.roughness = 1; p.baseColor.tint = look.hair.color; p.blending = .transparent(opacity: .init(scale: clear || look.hair == .none ? 0 : 1, texture: strands(p)))
+                p.opacityThreshold = 0.08; p.specular = 0.0; p.roughness = 1.0; p.baseColor.tint = look.hair.color; p.blending = .transparent(opacity: .init(scale: clear || look.hair == .none ? 0 : 1, texture: strands(p)))
             default: p.blending = clear ? .transparent(opacity: 0.1) : .opaque
             }
             m.materials[i] = p
