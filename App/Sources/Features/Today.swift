@@ -99,7 +99,7 @@ struct TodayView: View {
                     Spacer(minLength: 0)
                 }
                 Text("Moyennes à \(g.week) SA, et non des mesures de votre bébé.").font(.caption).inkSoft()
-                if let s = scans.first, let v = s.grams { NavigationLink(value: ToolRoute.scans) { HStack { Text("À l’échographie du \(s.date.day.formatted(.dayMonth)) : \(v) g estimés").font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading); Image(systemName: "chevron.right").imageScale(.small) }.foregroundStyle(Tint.mauve).frame(minHeight: 44) }.buttonStyle(PressStyle()) }
+                if let s = scans.first, let v = s.grams { NavigationLink(value: ToolRoute.scans) { HStack { Text("À l’échographie du \(s.date.day.formatted(.dayMonth)) : \(v)\u{00A0}g\u{00A0}estimés").font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading); Image(systemName: "chevron.right").imageScale(.small) }.foregroundStyle(Tint.mauve).frame(minHeight: 44) }.buttonStyle(PressStyle()) }
             }
         }
     }

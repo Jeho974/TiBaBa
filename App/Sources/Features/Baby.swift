@@ -60,7 +60,7 @@ struct BabyView: View {
                             Button(scene.headDown ? "Placer la tête en haut" : "Placer la tête en bas", systemImage: "arrow.up.arrow.down") { scene.headDown.toggle() }
                             Button("Recentrer", systemImage: "arrow.counterclockwise") { focus = nil; scene.reset() }
                         }
-                    } label: { bubble("slider.horizontal.3", "Affichage") }.accessibilityLabel("Affichage").accessibilityIdentifier("babyMenu")
+                    } label: { bubble("slider.horizontal.3", "Affichage") }.tint(Tint.rose).accessibilityLabel("Affichage").accessibilityIdentifier("babyMenu")
                 }
                 Button { comparing = true } label: { bubble("square.split.2x1", "Comparer") }.accessibilityLabel("Comparer deux semaines").accessibilityIdentifier("compareWeeks")
             }
