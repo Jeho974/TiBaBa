@@ -42,10 +42,12 @@ jobs:
         env: { ONLY: "${{ inputs.only }}", U: "${{ steps.setup.outputs.udid }}" }
         run: |
           set -o pipefail; SEL=""; for t in $ONLY; do SEL="$SEL -only-testing:TiBaBaUITests/$t"; done
-          # Relève ce que fait l’app toutes les six secondes, pour expliquer un éventuel blocage.
-          ( set +e; while true; do sleep 4; P=$(pgrep -x TiBaBa | head -1); [ -n "$P" ] && sample "$P" 1 -file "build/logs/pile-$(date +%H%M%S).txt" >/dev/null 2>&1; done ) & S=$!
+          # Relève ce que fait l’app, pour expliquer un éventuel blocage. `sample` peut être très lent : on l’attend.
+          ( set +e; while [ ! -f build/fin ]; do sleep 3; uptime; P=$(pgrep -x TiBaBa | head -1); [ -n "$P" ] && sample "$P" 1 -mayDie -file "build/logs/pile-$(date +%H%M%S).txt" 2>&1 | tail -2; done > build/logs/releve.log 2>&1 ) & S=$!
           R=0; xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$U" -derivedDataPath build/DerivedData $SEL -parallel-testing-enabled NO -resultBundlePath build/ui.xcresult 2>&1 | tee build/logs/ui.log | grep -E "Test Case.*(passed|failed)|error:|Executed|PERF|\*\*" | cut -c1-400 || R=$?
-          kill $S || true
+          touch build/fin; for i in $(seq 30); do kill -0 $S 2>/dev/null || break; sleep 2; done
+          xcrun simctl spawn "$U" log show --last 6m --style compact --predicate 'subsystem == "TiBaBa"' | grep -o "TBB.*" | head -200 || true
+          grep -v "^Sampling" build/logs/releve.log | cut -c1-200 | head -60 || true
           python3 Tools/stacks.py $(ls build/logs/pile-*.txt | head -16) || true
           exit $R
       - name: Parcours d’interface
