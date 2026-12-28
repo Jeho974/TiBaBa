@@ -18,16 +18,11 @@ Le journal de *iOS Screenshots* contient chaque image réduite : une ligne `@@IM
 - Dans un dépôt public, les artefacts sont téléchargeables par tout compte GitHub. N’y déposer aucun fichier signé en clair.
 - RealityKit masque les faces vues de dos. `Tools/build_baby.py` refuse donc un maillage retourné : sans ce contrôle, l’app montre l’intérieur du modèle.
 
-## Publier une version
-1. Mettre à jour `MARKETING_VERSION` dans `project.yml` et `CHANGELOG.md`.
-2. Vérifier que les trois workflows sont verts et regarder les captures.
-3. Pousser un tag `vX.Y.Z` : `ios-release.yml` crée l’archive et la release.
-
 ## Suite possible
 Voir la section « Reste à faire » de `PROGRESS.md`.
 
 ## Publier une version
-1. Mettre à jour `MARKETING_VERSION` dans `project.yml` et `CHANGELOG.md`, puis fusionner dans `main`.
+1. Mettre à jour `MARKETING_VERSION` dans `project.yml` et `CHANGELOG.md`, lancer *iOS 18*, regarder les captures, puis fusionner dans `main`.
 2. Le commit visé par le tag ne doit pas contenir `[skip ci]` : pour la 1.0.1, il en portait un et la publication n’a pas démarré.
 3. Sur GitHub, créer la release avec le tag `vX.Y.Z` sur `main`, son titre et ses notes. Une session cloud ne peut ni pousser de tag, ni modifier une release.
 4. `ios-release.yml` y ajoute l’IPA non signé, l’archive et les empreintes. S’il n’a pas démarré, le lancer à la main sur le tag.

@@ -27,6 +27,7 @@ L’app ne fait aucune requête réseau : tous les parcours sont donc des essais
 |---|---|---|
 | `ios-ci.yml` | push, pull request | Tests du moteur sous Linux, compilation, installation et lancement |
 | `ios-tests.yml` | push, pull request | Tests unitaires et parcours, rapports `.xcresult` |
+| `ios-compat.yml` | manuel, ou changement de version | Tests unitaires et parcours sur iOS 18 |
 | `ios-screenshots.yml` | push sur l’interface | Captures en clair, sombre, petit écran et grand texte |
 | `ios-release.yml` | tag `v*.*.*`, manuel | Archive, IPA non signé, release |
 
@@ -40,3 +41,5 @@ L’app ne fait aucune requête réseau : tous les parcours sont donc des essais
 
 ## Incident connu
 Le 27 décembre 2026, une exécution des parcours d’interface s’est figée jusqu’à la limite de 60 minutes, sans journal exploitable. La même version de l’app est passée ensuite en entier (14 sur 14). La cause n’est pas établie. Chaque parcours a désormais une limite de durée, pour que le rapport nomme un éventuel blocage.
+
+Un message « Fatal error » de SwiftData fait échouer les tests, même s’il survient après le dernier. Il révélait, pendant la 1.0.2, un arrêt brutal après une restauration.
