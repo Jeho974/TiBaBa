@@ -17,6 +17,9 @@ enum AppTab: String, CaseIterable, Hashable { case today, agenda, baby, journal,
     /// L’app est au premier plan : le déverrouillage peut être proposé.
     var active = false
     var unlockAsked = false
+    /// Change quand le contexte SwiftData doit être abandonné avec ses modifications en attente ; l’interface est alors reconstruite.
+    private(set) var contextID = 0
+    func renewContext() { toolPath = .init(); todayPath = .init(); contextID += 1 }
     let demo: Bool
     private let fixedDay: Day?
     /// Instance vivante, pour les raccourcis Siri qui ouvrent un écran.

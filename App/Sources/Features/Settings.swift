@@ -74,7 +74,7 @@ struct SettingsView: View {
         let ok = u.startAccessingSecurityScopedResource(); defer { if ok { u.stopAccessingSecurityScopedResource() } }
         do { restore = try Backup.read(Data(contentsOf: u)); error = nil } catch Backup.ReadError.newerVersion { error = "Cette sauvegarde vient d’une version plus récente de TiBaBa. Mettez l’app à jour." } catch let Backup.ReadError.invalid(what) { error = "Cette sauvegarde est abîmée (\(what)). Rien n’a été modifié." } catch { self.error = "Ce fichier n’est pas une sauvegarde TiBaBa lisible. Rien n’a été modifié." }
     }
-    private func apply(_ b: Backup) { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { do { try Database.restore(b, into: context); if UserDefaults.standard.bool(forKey: Pref.reminders) { Task { if await !Reminders.requestAccess() { UserDefaults.standard.set(false, forKey: Pref.reminders) }; model.publish(context) } }; model.publish(context); model.say("Sauvegarde restaurée") } catch { model.say("La restauration a échoué. Vos données n’ont pas changé.") } } }
+    private func apply(_ b: Backup) { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { do { try Database.restore(b, into: context); if UserDefaults.standard.bool(forKey: Pref.reminders) { Task { if await !Reminders.requestAccess() { UserDefaults.standard.set(false, forKey: Pref.reminders) }; model.publish(context) } }; model.publish(context); model.say("Sauvegarde restaurée") } catch { model.renewContext(); model.say("La restauration a échoué. Vos données n’ont pas changé.") } } }
     private func eraseAll() { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { Wipe.run(context: context, model: model) } }
 }
 
@@ -87,7 +87,7 @@ struct SettingsView: View {
             for f in (try? FileManager.default.contentsOfDirectory(at: .temporaryDirectory, includingPropertiesForKeys: nil)) ?? [] { try? FileManager.default.removeItem(at: f) }
             Reminders.removeAll(); ContractionActivityController.end()
             model.tab = .today; model.toolPath = .init(); model.todayPath = .init(); model.publish(context); model.say("Toutes vos données ont été effacées")
-        } catch { model.say("L’effacement a échoué. Réessayez.") }
+        } catch { context.autosaveEnabled = false; model.renewContext(); model.say("L’effacement a échoué. Réessayez.") }
     }
 }
 

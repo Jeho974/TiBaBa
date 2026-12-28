@@ -26,9 +26,9 @@ struct RootView: View {
         .task { do { try Database.seedChecklists(context) } catch { model.say("Les listes n’ont pas pu être préparées") }; model.publish(context) }
         .task {
             // Essai automatisé : restaure une sauvegarde pendant que l’app est affichée.
-            guard model.demo, ProcessInfo.processInfo.arguments.contains("-uirestore") else { return }
+            let args = ProcessInfo.processInfo.arguments; guard model.demo, model.contextID == 0, args.contains("-uirestore") || args.contains("-uirestorefail") else { return }
             try? await Task.sleep(for: .seconds(3))
-            do { var b = try Database.backup(context); b.parentName = "Restauration"; try Database.restore(b, into: context); model.publish(context); model.say("Sauvegarde restaurée") } catch { model.say("La restauration a échoué") }
+            do { var b = try Database.backup(context); b.parentName = "Restauration"; try Database.restore(b, into: context) { if args.contains("-uirestorefail") { throw CancellationError() } }; model.publish(context); model.say("Sauvegarde restaurée") } catch { model.renewContext(); model.say("La restauration a échoué") }
         }
         .accessibilityHidden(covered)
         .onAppear { model.active = phase == .active; Shield.update(covered, model: model, appearance: appearance) }

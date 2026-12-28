@@ -71,14 +71,17 @@ enum Database {
     private static func copy(_ p: Photo) -> Backup.Photo { .init(kind: p.kind, date: p.date, caption: p.caption, data: p.data) }
 
     /// Remplace les données par celles du fichier, en un seul enregistrement : en cas d’échec, rien ne change.
+    /// Après une erreur, le contexte garde des modifications jamais enregistrées et doit être abandonné (`AppModel.renewContext`) :
+    /// `rollback()` après des suppressions en cascade fait lui aussi planter SwiftData.
     /// `beforeSave` sert aux tests à simuler une panne.
     @MainActor static func restore(_ b: Backup, into context: ModelContext, defaults: UserDefaults = .standard, beforeSave: () throws -> Void = {}) throws {
         try b.validate()
         for d in b.journal.flatMap({ $0.photos ?? [] }) + (b.loosePhotos ?? []) { guard UIImage(data: d.data) != nil else { throw Backup.ReadError.invalid("photos") } }
         if context.hasChanges { try context.save() }
-        // Contexte séparé, simplement abandonné en cas d’échec : `rollback()` après des suppressions en cascade fait planter SwiftData (iOS 26.5).
-        let work = ModelContext(context.container); work.autosaveEnabled = false
-        try deleteAll(work); fill(work, b); try beforeSave(); try work.save()
+        // Un seul contexte vivant : modifier la base depuis un second fait planter SwiftData quand le premier relit une photo supprimée (iOS 26.5).
+        let auto = context.autosaveEnabled; context.autosaveEnabled = false
+        try deleteAll(context); fill(context, b); try beforeSave(); try context.save()
+        context.autosaveEnabled = auto
         if let s = b.settings {
             defaults.set(s.appearance, forKey: Pref.appearance); defaults.set(s.weekly, forKey: Pref.weekly); defaults.set(s.discreet, forKey: Pref.discreet); defaults.set(s.reminders, forKey: Pref.reminders)
             // Une sauvegarde peut activer le verrouillage, jamais le retirer.
@@ -118,8 +121,8 @@ extension ModelContext {
     /// Enregistre ou, en cas d’échec, annule la modification et le dit. Aucune erreur n’est passée sous silence.
     @MainActor @discardableResult func commit(_ model: AppModel, _ done: String? = nil) -> Bool {
         do { try save(); if let done { model.say(done) }; return true } catch {
-            // Une suppression en attente n’est pas annulée (voir `Database.restore`) : elle sera retentée au prochain enregistrement.
-            if deletedModelsArray.isEmpty { rollback() }
+            // `rollback()` plante après une suppression en cascade : on repart alors d’un contexte neuf.
+            if deletedModelsArray.isEmpty { rollback() } else { autosaveEnabled = false; model.renewContext() }
             model.say("Enregistrement impossible. Vérifiez l’espace disponible."); return false
         }
     }

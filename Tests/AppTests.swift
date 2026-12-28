@@ -7,7 +7,9 @@ import TiBaBaCore
 @MainActor final class DataTests: XCTestCase {
 
     private var keep: ModelContainer?
-    private func context() throws -> ModelContext { let c = try Database.container(inMemory: true); keep = c; return c.mainContext }
+    /// Laisse SwiftData finir son travail différé, pour qu’un arrêt brutal soit attribué au bon test.
+    override func tearDown() async throws { try await Task.sleep(for: .milliseconds(150)) }
+    private func context() throws -> ModelContext { let c = try Database.container(inMemory: true); keep = c; return ModelContext(c) }
     private func temp() -> URL { URL.temporaryDirectory.appending(path: "test-\(UUID().uuidString).store") }
 
     func testDataSurvivesReopening() throws {
@@ -70,8 +72,8 @@ import TiBaBaCore
         let c = try full(), prefs = suite("rollback"), before = try Database.backup(c, now: stamp, defaults: prefs)
         var other = Backup(exportedAt: stamp); other.pregnancy = Pregnancy(dating: .dueDate(Day(2027, 5, 1))); other.parentName = "Autre"; other.settings = .init(appearance: "dark", weekly: false, discreet: true, reminders: true, lock: true)
         XCTAssertThrowsError(try Database.restore(other, into: c, defaults: prefs) { throw Broken() })
-        XCTAssertEqual(try Database.backup(c, now: stamp, defaults: prefs), before); XCTAssertNil(prefs.string(forKey: Pref.appearance))
-        try Database.restore(other, into: c, defaults: prefs); XCTAssertEqual(try c.fetch(FetchDescriptor<Profile>()).map(\.parentName), ["Autre"]); XCTAssertEqual(try c.fetchCount(FetchDescriptor<Photo>()), 0)
+        // Comme dans l’app : le contexte en échec est abandonné, un neuf relit la base.
+        let n = ModelContext(c.container); XCTAssertEqual(try Database.backup(n, now: stamp, defaults: prefs), before); XCTAssertNil(prefs.string(forKey: Pref.appearance))
     }
     /// Sur un vrai fichier : la restauration remplace une base remplie et survit à une réouverture.
     func testRestoreOverFilledStoreOnDisk() throws {

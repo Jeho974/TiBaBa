@@ -104,7 +104,7 @@ struct ContractionsView: View {
                     HStack(alignment: .top) {
                         stat("\(s.count)", s.count > 1 ? "dans la série" : "enregistrée"); Spacer(); stat(Format.duration(s.averageDuration), "durée moyenne"); Spacer(); stat(s.averageInterval.map { Format.duration($0) } ?? "–", "intervalle moyen")
                     }.padding(.horizontal, 6)
-                    if s.advice == .observe { Notice(text: s.message) }
+                    if s.advice == .observe, s.count < 2 || pregnancy.status(on: model.today).weeks >= 37 { Notice(text: s.message) }
                     else {
                         VStack(alignment: .leading, spacing: 12) {
                             Text(s.message).font(.headline).ink()

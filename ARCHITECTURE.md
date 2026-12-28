@@ -31,7 +31,7 @@ Un écran sans logique propre n’a pas de vue-modèle dédié : la logique est 
 ## Données
 - Base SwiftData locale, dans un dossier protégé (`completeUnlessOpen`). CloudKit est désactivé explicitement.
 - Schéma versionné (`SchemaV1`, `SchemaV2`, `TiBaBaMigrations`). `SchemaV2` ajoute `ScanMeasure` et `SavedItem` sans toucher aux modèles existants.
-- Restauration : `Backup.validate()`, puis un seul enregistrement dans un contexte séparé, abandonné en cas d’échec (`rollback()` plante après des suppressions en cascade). Le format 2 lit les fichiers du format 1.
+- Restauration : `Backup.validate()`, puis un seul enregistrement. En cas d’échec, le contexte est abandonné et l’interface reconstruite sur un neuf (`AppModel.renewContext`). Ne pas utiliser `rollback()` après des suppressions en cascade, ni un second contexte : les deux font planter SwiftData sous iOS 26.5. Le format 2 lit les fichiers du format 1.
 - Verrouillage : `Shield` affiche une fenêtre au-dessus de toute l’app, feuilles comprises.
 - Séance de mouvements et contraction en cours sont gardées dans `UserDefaults`, pour survivre à la fermeture de l’app.
 - Les widgets lisent un seul fichier du groupe d’apps. Sans groupe signé, l’app fonctionne et les widgets invitent à l’ouvrir.

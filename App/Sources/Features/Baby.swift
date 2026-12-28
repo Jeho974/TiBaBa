@@ -68,7 +68,7 @@ struct BabyView: View {
     }
     private var sizeText: String { let g = Growth.at(week: shown); return [g.lengthText, g.weightText].compactMap { $0 }.joined(separator: " · ").nonEmpty ?? "Un point minuscule" }
     private func bubble(_ icon: String, _ title: String) -> some View {
-        VStack(spacing: 3) { Image(systemName: icon).font(.headline).frame(width: 44, height: 44).glassIfAvailable(Circle()).environment(\.colorScheme, .dark); Text(title).font(.caption2.weight(.semibold)).lineLimit(1).dynamicTypeSize(...DynamicTypeSize.xLarge) }.foregroundStyle(.white).frame(minWidth: 60).contentShape(.rect)
+        VStack(spacing: 3) { Image(systemName: icon).font(.headline).frame(width: 44, height: 44).glassIfAvailable(Circle()).environment(\.colorScheme, .dark); Text(title).font(.caption2.weight(.semibold)).lineLimit(1).shadow(color: .black.opacity(0.75), radius: 3).dynamicTypeSize(...DynamicTypeSize.xLarge) }.foregroundStyle(.white).frame(minWidth: 60).contentShape(.rect)
     }
 
     private func caption(_ f: Focus) -> some View {

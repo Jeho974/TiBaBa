@@ -147,7 +147,7 @@ struct TodayView: View {
         VStack(alignment: .leading, spacing: 14) {
             SectionTitle("À portée de main")
             ScrollView(.horizontal) {
-                HStack(spacing: 18) {
+                HStack(spacing: 14) {
                     shortcut("Alertes", "tool-cloche", .warnings); shortcut(profile.partnerName.isEmpty ? "2e parent" : profile.partnerName, "tool-coeurs", .partner); shortcut("Alimentation", "tool-assiette", .nutrition); shortcut("Consultation", "tool-bulle", .dossier)
                     shortcut("Mouvements", "tool-pieds", .kicks); shortcut("Contractions", "tool-chrono", .contractions); shortcut("Valise", "tool-valise", .checklist(.bag)); shortcut("Prénoms", "tool-cubes", .names)
                 }.padding(.horizontal, 20)
@@ -155,7 +155,7 @@ struct TodayView: View {
         }
     }
     private func shortcut(_ t: String, _ art: String, _ r: ToolRoute) -> some View {
-        NavigationLink(value: r) { VStack(spacing: 4) { Image(art).resizable().scaledToFit().frame(width: 82, height: 82); Text(t).font(.footnote.weight(.medium)).ink().lineLimit(1) }.frame(minWidth: 82) }.buttonStyle(PressStyle()).accessibilityIdentifier("quick-" + art)
+        NavigationLink(value: r) { VStack(spacing: 4) { Image(art).resizable().scaledToFit().frame(width: 72, height: 72); Text(t).font(.footnote.weight(.medium)).ink().lineLimit(1) }.frame(minWidth: 76) }.buttonStyle(PressStyle()).accessibilityIdentifier("quick-" + art)
     }
 
     private var journey: some View {
