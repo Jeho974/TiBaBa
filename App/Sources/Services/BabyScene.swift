@@ -142,6 +142,10 @@ extension Organ {
             failed = false; keep(s)
             for c in Array(spin.children) { c.removeFromParent() }
             spin.addChild(e); rig = Self.rig(in: e); blend = 0; loading = false; empty = false
+
+#if DEBUG
+Trace.mark("affiché \(s)")
+#endif
         }
         await loadOrgans(); dress(); if organ != nil { frame() }; apply(week: week)
     }
@@ -149,6 +153,10 @@ extension Organ {
     private func model(_ name: String, week: Int) async -> Entity? {
         guard let url = Self.file(name, week: week) else { return nil }
         if let running = loads[url] { return await running.value }
+
+#if DEBUG
+Trace.mark("lecture \(name) \(week)"); defer { Trace.mark("lu \(name) \(week)") }
+#endif
         let load = Task { try? await Entity(contentsOf: url) }
         loads[url] = load; defer { loads[url] = nil }
         return await load.value
@@ -249,6 +257,10 @@ struct BabyStage: View {
     var body: some View {
         GeometryReader { g in RealityView { content in
             content.camera = .virtual
+
+#if DEBUG
+Trace.mark("vue 3D")
+#endif
             scene.setUp(); content.add(scene.root)
             updates = content.subscribe(to: SceneEvents.Update.self) { e in MainActor.assumeIsolated { scene.tick(e.deltaTime, still: reduce || phase != .active) } }
         }.frame(width: g.size.width, height: g.size.height * CGFloat(BabyScene.bleed)).position(x: g.size.width / 2, y: g.size.height / 2) }

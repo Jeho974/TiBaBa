@@ -45,8 +45,14 @@ jobs:
         env: { ONLY: "${{ inputs.only }}" }
         run: |
           set -o pipefail; T="-only-testing:TiBaBaTests -only-testing:TiBaBaUITests/FlowTests"; [ -z "$ONLY" ] || { T=""; for t in $ONLY; do T="$T -only-testing:TiBaBaUITests/$t"; done; }
+          [ -z "$ONLY" ] || { ( set +e; while true; do date +%T; sysctl -n vm.loadavg; top -l 2 -n 7 -s 2 -o cpu -stats command,cpu,time | tail -8; sleep 8; done > build/logs/top.log 2>&1 ) & }
           xcodebuild test-without-building -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=$SIM" -derivedDataPath build/DerivedData $T -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 2>&1 | tee build/logs/test.log | grep -E "Test Case.*(passed|failed)|error:|Executed|PERF|\*\*"
           ! grep -E "Swift(Data|UI)?/.*Fatal error" build/logs/test.log
+      - name: Mesures
+        if: always() && inputs.only
+        run: |
+          xcrun simctl spawn "$SIM" log show --last 12m --style compact --predicate 'subsystem == "TiBaBa"' | grep -o "TBB.*" | head -300 || true
+          head -260 build/logs/top.log || true
       - name: Expliquer un échec
         if: failure()
         run: |

@@ -17,6 +17,15 @@ import XCTest
         XCTAssertTrue(any(a, "weekLink").waitForExistence(timeout: 10)); XCTAssertTrue(a.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Camille'")).firstMatch.exists)
     }
     /// Le modèle doit arriver à chaque ouverture, volet ouvert ou non.
+    /// Mesure provisoire : ouvertures avec et sans 3D, dans la même série.
+    func testZMeasure() {
+        for i in 0..<10 {
+            let baby = i % 2 == 1, t0 = Date(), a = demo(baby ? "bebe/28/mouvements" : "aujourdhui"), t1 = Date()
+            let e = any(a, baby ? "babyStage" : "weekLink"); _ = e.waitForExistence(timeout: 60); let t2 = Date()
+            if baby { let x = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == 'Modèle en 3D'"), object: e); _ = XCTWaiter().wait(for: [x], timeout: 60) }
+            print(String(format: "PERF %@ : lancé %.1f, écran %.1f, prêt %.1f", baby ? "bébé" : "accueil", t1.timeIntervalSince(t0), t2.timeIntervalSince(t1), Date().timeIntervalSince(t2)))
+        }
+    }
     func testBabyModelAlwaysArrives() {
         for open in ["bebe/28/mouvements", "bebe/28/taille", "bebe/28/organes", "bebe/34", "bebe/28/mouvements", "bebe/28/taille"] {
             let a = demo(open), stage = any(a, "babyStage"); XCTAssertTrue(stage.waitForExistence(timeout: 20), open); let t = Date()

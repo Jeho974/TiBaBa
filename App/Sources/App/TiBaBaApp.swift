@@ -9,6 +9,10 @@ import TiBaBaCore
     init() {
         // Grands titres en New York, comme le reste de la voix éditoriale.
         if let d = UIFontDescriptor.preferredFontDescriptor(withTextStyle: .largeTitle).withDesign(.serif)?.addingAttributes([.traits: [UIFontDescriptor.TraitKey.weight: UIFont.Weight.medium]]) { UINavigationBar.appearance().largeTitleTextAttributes = [.font: UIFont(descriptor: d, size: 0)] }
+
+#if DEBUG
+Trace.watch()
+#endif
         let args = ProcessInfo.processInfo.arguments
         // Les essais automatisés partent toujours d’un état vierge et n’écrivent rien de durable.
         if args.contains("-demo") || args.contains("-uitest"), !args.contains("-keepTimers"), let id = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: id) }
