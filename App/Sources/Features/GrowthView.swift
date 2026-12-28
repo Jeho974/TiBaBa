@@ -37,8 +37,8 @@ private struct GrowthContent: View {
                     Text("\(sel.date.day.formatted()) · \(child.age(on: sel.date.day)?.text ?? "")").font(.subheadline).inkSoft()
                 }.accessibilityElement(children: .combine)
                 if p.count > 1 { chart(p) } else { Text("La courbe se dessinera dès la deuxième mesure.").font(.subheadline).inkSoft() }
-            } else { EmptyState(art: "tool-pieds", title: "Pas encore de mesure", text: "Recopiez les mesures du carnet de santé après chaque examen.") }
-            Button { adding = true } label: { Label("Ajouter une mesure", systemImage: "plus") }.buttonStyle(MainButtonStyle()).accessibilityIdentifier("addGrowth")
+                add
+            } else { EmptyState(art: "tool-pieds", title: "Pas encore de mesure", text: "Recopiez les mesures du carnet de santé après chaque examen."); add }
         }
         if let c = child.corrected(on: model.today) { Notice(text: "Né avant 37 SA. Âge corrigé : \(c.text). C’est celui qu’utilise le médecin pour suivre sa croissance, jusqu’à deux ans.") }
         Notice(text: "TiBaBa montre uniquement les mesures de votre enfant. Les courbes officielles sont dans le carnet de santé : c’est la forme de la courbe dans le temps, lue par un professionnel, qui compte.")
@@ -54,6 +54,7 @@ private struct GrowthContent: View {
         }
         Color.clear.frame(height: 0).sheet(item: $edit) { GrowthEditor(child: child, target: $0) }.sheet(isPresented: $adding) { GrowthEditor(child: child, target: nil) }
     }
+    private var add: some View { Button { adding = true } label: { Label("Ajouter une mesure", systemImage: "plus") }.buttonStyle(MainButtonStyle()).accessibilityIdentifier("addGrowth") }
     private func line(_ i: GrowthEntry) -> String { [i.grams.map { InfantInput.kilos($0) + " kg" }, i.millimeters.map { InfantInput.centimeters($0) + " cm" }, i.headMm.map { "tête " + InfantInput.centimeters($0) + " cm" }].compactMap { $0 }.joined(separator: " · ") }
     private func chart(_ p: [(date: Date, value: Double)]) -> some View {
         let lo = p.map(\.value).min()!, hi = p.map(\.value).max()!, pad = max(metric == .weight ? 0.2 : 1, (hi - lo) * 0.2), color = metric.color

@@ -81,7 +81,7 @@ struct StoryPlayer: View {
                         if let r = Reference.get(story.ref) { Link(destination: r.url) { Label("\(r.publisher) : \(r.title)", systemImage: "checkmark.seal").font(.footnote).multilineTextAlignment(.leading).frame(minHeight: 44) } }
                     }.transition(.opacity)
                 }
-                HStack { nav("chevron.left", "Page précédente", page > 0 || index > 0, back).accessibilityIdentifier("storyBack"); Spacer(); Text("\(index + 1) sur \(stories.count)").font(.caption.weight(.semibold)).opacity(0.85); Spacer(); nav(last && index == stories.count - 1 ? "checkmark" : "chevron.right", last && index == stories.count - 1 ? "Terminer" : "Page suivante", true, forward).accessibilityIdentifier("storyNext") }.padding(.top, 8)
+                HStack { nav("chevron.left", "Page précédente", page > 0 || index > 0, back).accessibilityIdentifier("storyBack"); Spacer(); Text("Histoire \(index + 1) sur \(stories.count)").font(.caption.weight(.semibold)).opacity(0.85); Spacer(); nav(last && index == stories.count - 1 ? "checkmark" : "chevron.right", last && index == stories.count - 1 ? "Terminer" : "Page suivante", true, forward).accessibilityIdentifier("storyNext") }.padding(.top, 8)
             }.padding(.horizontal, 20).padding(.vertical, 12)
         }
         .foregroundStyle(.white).environment(\.colorScheme, .dark).sensoryFeedback(.selection, trigger: page)

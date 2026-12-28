@@ -63,6 +63,7 @@ struct ParentToday: View {
     @Query(sort: \RecoveryEntry.date, order: .reverse) private var recovery: [RecoveryEntry]
     @Query private var journeys: [Journey]
     @State private var settings = false
+    @State private var scrolled = false
     @State private var mood: RecoveryTarget?
     @State private var booking: EditorTarget?
     private var greeting: String { let h = Calendar.current.component(.hour, from: model.now), hi = h < 18 && h > 4 ? "Bonjour" : "Bonsoir"; return profile.parentName.isEmpty ? hi : "\(hi) \(profile.parentName)" }
@@ -87,6 +88,8 @@ struct ParentToday: View {
                 }
             }
             .ignoresSafeArea(edges: .top).background(alignment: .top) { Color(hex: 0x8C4A63).frame(height: 320).ignoresSafeArea() }.paper()
+            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y > 60 } action: { _, v in withAnimation(.easeOut(duration: 0.2)) { scrolled = v } }
+            .overlay(alignment: .top) { Rectangle().fill(.bar).ignoresSafeArea(edges: .top).frame(height: 0).opacity(scrolled ? 1 : 0).accessibilityHidden(true) }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: ToolRoute.self) { ToolDestination(route: $0, profile: profile, pregnancy: pregnancy) }
             .sheet(isPresented: $settings) { SettingsView(profile: profile) }

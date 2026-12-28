@@ -252,7 +252,9 @@ import TiBaBaCore
         let s = BabyScene(); await s.load(week: 24); s.organ = .heart; await s.loadOrgans(); s.dress(); let e = try XCTUnwrap(s.spin.children.first { $0.name == "organes" })
         for o in Organ.allCases { let x = try XCTUnwrap(e.findEntity(named: o.rawValue), o.rawValue); XCTAssertEqual(x.isEnabled, o == .heart) }
         s.isolated = true; s.dress(); XCTAssertFalse(s.spin.children[0].isEnabled); s.organ = nil; s.dress(); XCTAssertTrue(s.spin.children[0].isEnabled); XCTAssertFalse(e.isEnabled)
-        let m = try XCTUnwrap(BabyScene.rig(in: s.spin.children[0])?.model); s.look.skin = .brown; s.dress(); XCTAssertEqual((m.model?.materials.first as? PhysicallyBasedMaterial)?.baseColor.tint, BabyLook.Skin.brown.tint)
+        let m = try XCTUnwrap(BabyScene.rig(in: s.spin.children[0])?.model); s.look.skin = .brown; s.dress(); // RealityKit rend la teinte en valeurs linéaires.
+        func linear(_ c: UIColor) -> [CGFloat] { var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0; c.getRed(&r, green: &g, blue: &b, alpha: &a); return [r, g, b].map { $0 <= 0.04045 ? $0 / 12.92 : pow(($0 + 0.055) / 1.055, 2.4) } }
+        let read = try XCTUnwrap((m.model?.materials.first as? PhysicallyBasedMaterial)?.baseColor.tint.cgColor.components); for (x, y) in zip(read, linear(BabyLook.Skin.brown.tint)) { XCTAssertEqual(x, y, accuracy: 0.01) }
         for w in [25, 26, 27, 28] { await s.load(week: w) }; XCTAssertLessThanOrEqual(s.cached, BabyScene.cacheSize)
     }
     func testJournalInput() {

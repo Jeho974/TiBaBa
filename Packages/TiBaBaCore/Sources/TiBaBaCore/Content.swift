@@ -119,11 +119,12 @@ public enum Library {
 
     /// Mots de liaison ignorés : « œufs au plat » se cherche comme « œufs plat ».
     private static let stopWords: Set<String> = ["a", "au", "aux", "d", "de", "des", "du", "en", "et", "l", "la", "le", "les", "un", "une"]
-    private static func score(_ query: String, title: String, extra: String) -> Int? {
+    private static func words(_ s: String) -> [String] { Format.searchKey(s).split(separator: " ").map(String.init) }
+    private static func score(_ query: String, title: String, extra: String) -> Int? { score(query, words(title), words(extra)) }
+    private static func score(_ query: String, _ t: [String], _ e: [String]) -> Int? {
         let all = Format.searchKey(query).split(separator: " ").map(String.init), useful = all.filter { !stopWords.contains($0) }
         let words = useful.isEmpty ? all : useful
         guard !words.isEmpty else { return 0 }
-        let t = Format.searchKey(title).split(separator: " ").map(String.init), e = Format.searchKey(extra).split(separator: " ").map(String.init)
         var total = 0
         for w in words {
             let stem = w.count > 3 && (w.hasSuffix("s") || w.hasSuffix("x")) ? String(w.dropLast()) : w
@@ -146,13 +147,16 @@ public enum Library {
         items.enumerated().compactMap { i, x in let (t, e) = f(x); return score(q, title: t, extra: e).map { (x, $0, i) } }.sorted { ($1.1, $0.2) < ($0.1, $1.2) }.map(\.0)
     }
     public static func searchFoods(_ q: String) -> [Food] { rank(foods, q) { ($0.name, $0.aliases + " " + $0.group) } }
+    /// Mots des articles, préparés une seule fois : la recherche suit chaque lettre saisie.
+    private static let articleKeys: [(title: [String], rest: [String], key: String, section: String, keywords: String)] = articles.map { (words($0.title + " " + $0.keywords), words($0.summary + " " + $0.section + " " + $0.body), Format.searchKey($0.title), Format.searchKey($0.section), Format.searchKey($0.keywords)) }
     /// Le titre et la rubrique passent avant les mots-clés, puis le texte.
     public static func searchArticles(_ q: String) -> [Article] {
-        let found = rankArticles(q), k = Format.searchKey(q); guard !k.isEmpty else { return found }
-        func bonus(_ a: Article) -> Int { (Format.searchKey(a.title).contains(k) ? 2 : 0) + (Format.searchKey(a.section).contains(k) ? 2 : 0) + (Format.searchKey(a.keywords).contains(k) ? 1 : 0) }
-        return found.enumerated().map { ($1, bonus($1), $0) }.sorted { ($1.1, $0.2) < ($0.1, $1.2) }.map(\.0)
+        let k = Format.searchKey(q)
+        let found = articles.indices.compactMap { i in score(q, articleKeys[i].title, articleKeys[i].rest).map { (i, $0) } }.sorted { ($1.1, $0.0) < ($0.1, $1.0) }.map(\.0)
+        guard !k.isEmpty else { return found.map { articles[$0] } }
+        func bonus(_ i: Int) -> Int { let a = articleKeys[i]; return (a.key.contains(k) ? 2 : 0) + (a.section.contains(k) ? 2 : 0) + (a.keywords.contains(k) ? 1 : 0) }
+        return found.enumerated().map { ($1, bonus($1), $0) }.sorted { ($1.1, $0.2) < ($0.1, $1.2) }.map { articles[$0.0] }
     }
-    private static func rankArticles(_ q: String) -> [Article] { rank(articles, q) { ($0.title + " " + $0.keywords, $0.summary + " " + $0.section + " " + $0.body) } }
     public static func searchNames(_ q: String) -> [BabyName] {
         let k = Format.searchKey(q)
         return k.isEmpty ? names : names.filter { Format.searchKey($0.name).hasPrefix(k) } + names.filter { let n = Format.searchKey($0.name); return !n.hasPrefix(k) && (n.contains(k) || Format.searchKey($0.meaning).contains(k) || Format.searchKey($0.origin) == k) }

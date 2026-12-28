@@ -268,7 +268,7 @@ extension Child {
     var title: String { name.isEmpty ? (order == 0 ? "Bébé" : "Bébé \(order + 1)") : name }
     func age(on day: Day) -> InfantAge? { InfantAge(birth: birth, on: day) }
     func corrected(on day: Day) -> InfantAge? { due.flatMap { InfantAge.corrected(birth: birth, due: $0, on: day) } }
-    var birthTime: String? { birthMinutes.map { String(format: "%02d h %02d", $0 / 60, $0 % 60) } }
+    var birthTime: String? { birthMinutes.map { String(format: "%d h %02d", $0 / 60, $0 % 60) } }
 }
 extension PregnancyArchive {
     var pregnancy: Pregnancy? { try? JSONDecoder().decode(Pregnancy.self, from: pregnancyData) }

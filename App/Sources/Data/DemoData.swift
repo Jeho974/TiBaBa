@@ -35,7 +35,7 @@ enum DemoData {
         try fill(c, today: today, week: 40 + days / 7)
         guard let p = try c.fetch(FetchDescriptor<Profile>()).first else { return }
         for a in try c.fetch(FetchDescriptor<Appointment>()) where a.date.day >= today - days { c.delete(a) }; try c.save()
-        var list = [Birth.Newborn(name: "Alix", sex: "f", grams: 3280, millimeters: 500, headMm: 345, minutes: 372, info: "Un matin très calme.", photo: portrait())]; if twins { list.append(.init(name: "Noa", sex: "m", grams: 3010, millimeters: 490, headMm: 340)) }
+        var list = [Birth.Newborn(name: "Alix", sex: "f", grams: 3280, millimeters: 500, headMm: 345, minutes: 372, info: "Un matin très calme.")]; if twins { list.append(.init(name: "Noa", sex: "m", grams: 3010, millimeters: 490, headMm: 340)) }
         let kids = try Birth.declare(list, on: today - days, mode: .vaginal, profile: p, today: today, context: c), uid = "demo-0"
         // Identifiants fixes : un essai relance l’app et doit retrouver le même enfant.
         for (i, k) in kids.enumerated() { k.uid = "demo-\(i)" }; try Birth.journey(c).activeChild = uid
@@ -54,11 +54,6 @@ enum DemoData {
         for d in stride(from: 0, to: min(days, 20), by: 2) { let r = RecoveryEntry(date: at(d, 8)); r.mood = [4, 3, 4, 2, 3][d / 2 % 5]; r.fatigue = [3, 4, 3, 5, 4][d / 2 % 5]; r.pain = min(4, d / 4); r.sleepHours = 5 + Double((d * 3) % 4) * 0.5; r.flow = d < 8 ? .light : .medium; r.discomforts = d % 4 == 0 ? ["Seins tendus"] : []; if d == 2 { r.note = "Première promenade tous les trois." }; if d > 0 { c.insert(r) } }
         c.insert(Appointment(title: "Consultation postnatale", date: (today + 12).date(hour: 10, minute: 30), category: .consultation, place: "Maison des sages-femmes")); c.insert(SavedItem(kind: "story", key: "art:dodosur"))
         try c.save()
-    }
-    /// Portrait dessiné à partir du modèle de l’app, sans photographie.
-    private static func portrait() -> Data? {
-        guard let i = UIImage(named: "bebe-40") else { return nil }
-        return UIGraphicsImageRenderer(size: CGSize(width: 500, height: 500)).jpegData(withCompressionQuality: 0.85) { ctx in UIColor(hex: 0xF6DCDA).setFill(); ctx.fill(CGRect(x: 0, y: 0, width: 500, height: 500)); i.draw(in: CGRect(x: 0, y: 0, width: 500, height: 500)) }
     }
     /// Silhouette dessinée : aucune photographie réelle n’est utilisée.
     private static func art(_ i: Int) -> Data {

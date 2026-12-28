@@ -52,7 +52,9 @@ struct BabyView: View {
         .sheet(isPresented: $gallery) { NavigationStack { EchoGallery(week: shown).toolbar { ToolbarItem(placement: .confirmationAction) { Button("OK") { gallery = false }.accessibilityIdentifier("closeGallery") } } }.tint(Tint.rose) }
     }
     /// Ouverture directe depuis un lien interne.
-    private func openRequested() { guard let p = model.babyPanel else { return }; model.babyPanel = nil; switch p { case "organes": select(.organs); case "galerie": gallery = true; case "apparence": styling = true; case "taille": select(.size); default: select(.moves) } }
+    /// iOS ignore une feuille demandée avant que la fenêtre soit affichée.
+    private func present(_ f: @escaping () -> Void) { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6, execute: f) }
+    private func openRequested() { guard let p = model.babyPanel else { return }; model.babyPanel = nil; switch p { case "organes": select(.organs); case "galerie": present { gallery = true }; case "apparence": present { styling = true }; case "taille": select(.size); default: select(.moves) } }
 
     private var top: some View {
         HStack(alignment: .top) {
@@ -200,7 +202,7 @@ struct SizePicker: View {
         let on = SizeGuide.kinds(stored)
         Flow(spacing: 8) { ForEach(SizeKind.allCases) { k in
             let sel = on.contains(k)
-            Button { let n = sel ? on.filter { $0 != k } : SizeKind.allCases.filter { on.contains($0) || $0 == k }; withAnimation(.snappy) { stored = n.map(\.rawValue).joined(separator: ",") } } label: { Label(k.title, systemImage: sel ? "checkmark" : "plus").font(.footnote.weight(.semibold)).foregroundStyle(sel ? .white : Tint.rose).padding(.horizontal, 12).frame(minHeight: 44).background(sel ? Tint.roseFill : Tint.blush, in: .capsule) }.buttonStyle(PressStyle()).accessibilityAddTraits(sel ? .isSelected : []).accessibilityIdentifier("size-" + k.rawValue)
+            Button { let n = sel ? on.filter { $0 != k } : SizeKind.allCases.filter { on.contains($0) || $0 == k }; withAnimation(.snappy) { stored = n.map(\.rawValue).joined(separator: ",") } } label: { HStack(spacing: 6) { Image(systemName: sel ? "checkmark" : "plus"); Text(k.title).lineLimit(1).fixedSize() }.font(.footnote.weight(.semibold)).foregroundStyle(sel ? .white : Tint.rose).padding(.horizontal, 12).frame(minHeight: 44).background(sel ? Tint.roseFill : Tint.blush, in: .capsule) }.buttonStyle(PressStyle()).accessibilityAddTraits(sel ? .isSelected : []).accessibilityIdentifier("size-" + k.rawValue)
         } }
     }
 }

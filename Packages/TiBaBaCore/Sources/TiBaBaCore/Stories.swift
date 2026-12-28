@@ -23,7 +23,7 @@ public struct Story: Equatable, Sendable, Identifiable {
 public enum Stories {
     public static func daily(for s: Pregnancy.Status) -> [Story] {
         let w = s.guideWeek, d = s.days, seed = max(0, s.elapsed)
-        var ids = ["bebe:\(w):\(d)", "conseil:\(w):\(d + 1)", d % 2 == 0 ? "maman:\(w)" : "table:\(w)"]
+        var ids = ["bebe:\(w):\(d)", "conseil:\(w):\(d + 1)", d % 2 == 0 || Library.tip(for: s)?.theme == "alimentation" ? "maman:\(w)" : "table:\(w)"]
         for (i, t) in [StoryTheme.prevention, .wellbeing, .prepare, .partner, .admin, .care].enumerated() where (seed + i) % 3 != 2 {
             let pool = articles(theme: t, week: w); if !pool.isEmpty { ids.append("art:" + pool[(seed / 2 + i) % pool.count].id) }
         }
@@ -37,7 +37,8 @@ public enum Stories {
         }
         return unique(ids)
     }
-    private static func unique(_ ids: [String]) -> [Story] { var seen = Set<String>(); return ids.filter { seen.insert($0).inserted }.compactMap(resolve) }
+    /// Une histoire par thème et par jour.
+    private static func unique(_ ids: [String]) -> [Story] { var seen = Set<String>(); var themes = Set<StoryTheme>(); return ids.filter { seen.insert($0).inserted }.compactMap(resolve).filter { themes.insert($0.theme).inserted } }
     private static func articles(theme: StoryTheme, week: Int) -> [Article] { Library.articles.filter { $0.fits(week: week) && $0.theme == theme } }
 
     public static func resolve(_ id: String) -> Story? {

@@ -137,7 +137,7 @@ struct RecoveryEditor: View {
     }
     private var empty: Bool { mood == nil && fatigue == nil && pain == nil && sleep == nil && flow == nil && chosen.isEmpty && note.isEmpty }
     var body: some View {
-        CareSheet(title: "Comment allez-vous ?", ready: !empty, save: save, delete: existing.map { e in { context.delete(e); context.commit(model, "Note supprimée") } }) {
+        CareSheet(title: "Ma note", ready: !empty, save: save, delete: existing.map { e in { context.delete(e); context.commit(model, "Note supprimée") } }) {
             Section {
                 DatePicker("Jour", selection: $date, in: ...max(model.now, date), displayedComponents: .date)
                 HStack(spacing: 6) { ForEach(1..<6) { i in Button { withAnimation(.bouncy) { mood = mood == i ? nil : i } } label: { VStack(spacing: 4) { MoodFace(value: i, selected: mood == nil || mood == i); Text(MoodFace.names[i - 1]).font(.caption2).lineLimit(1).minimumScaleFactor(0.6).ink().dynamicTypeSize(...DynamicTypeSize.xLarge) }.frame(maxWidth: .infinity) }.buttonStyle(.plain).accessibilityLabel(MoodFace.names[i - 1]).accessibilityAddTraits(mood == i ? .isSelected : []).accessibilityIdentifier("recoveryMood\(i)") } }.padding(.vertical, 4)

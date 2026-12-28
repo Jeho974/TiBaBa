@@ -70,7 +70,7 @@ struct CallButton: View {
     @Environment(\.openURL) private var open
     @Environment(AppModel.self) private var model
     var body: some View {
-        Button { if let u = URL(string: "tel:" + number.filter { $0.isNumber || $0 == "+" }) { open(u) { if !$0 { model.say("Cet appareil ne peut pas appeler. Composez le \(number).") } } } } label: { Label(label ?? number, systemImage: "phone.fill").font(.headline).foregroundStyle(.white).padding(.horizontal, 18).frame(minHeight: 46).background(Tint.alertFill, in: .capsule) }.buttonStyle(PressStyle()).accessibilityLabel("Appeler \(label ?? number)")
+        Button { if let u = URL(string: "tel:" + number.filter { $0.isNumber || $0 == "+" }) { open(u) { if !$0 { model.say("Cet appareil ne peut pas appeler. Composez le \(number).") } } } } label: { Label(label ?? Format.phone(number), systemImage: "phone.fill").font(.headline).foregroundStyle(.white).padding(.horizontal, 18).frame(minHeight: 46).background(Tint.alertFill, in: .capsule) }.buttonStyle(PressStyle()).accessibilityLabel("Appeler \(label ?? number)")
     }
 }
 

@@ -24,6 +24,8 @@ struct LiveCare: Codable, Equatable {
     private func change(_ child: String, _ f: (inout LiveCare) -> Void) {
         var c = self[child]; f(&c); all[child] = c.isIdle ? nil : c
         if all.isEmpty { defaults.removeObject(forKey: Self.key) } else if let d = try? JSONEncoder().encode(all) { defaults.set(d, forKey: Self.key) }
+        // Sans attendre l’écriture différée : l’app peut être fermée dans la seconde.
+        defaults.synchronize()
         CareActivityController.update(self[child])
     }
     func startBreast(_ side: BreastSide, child: String, now: Date = .now) { change(child) { $0.breast.start(side, at: now) } }

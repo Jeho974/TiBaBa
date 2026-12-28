@@ -60,6 +60,12 @@ public enum Format {
         let s = Int(max(0, seconds)); return s >= 3600 ? String(format: "%d:%02d:%02d", s / 3600, s % 3600 / 60, s % 60) : String(format: "%02d:%02d", s / 60, s % 60)
     }
     public static func plural(_ n: Int, _ one: String, _ many: String? = nil) -> String { "\(n) " + (abs(n) < 2 ? one : many ?? one + "s") }
+    /// Numéro français lisible : « 02 62 00 00 00 », « 0 800 00 34 56 ». Les autres formes sont laissées telles quelles.
+    public static func phone(_ n: String) -> String {
+        let d = Array(n.filter { !$0.isWhitespace }); guard d.count == 10, d.allSatisfy(\.isNumber) else { return n }
+        func group(_ r: Range<Int>) -> String { String(d[r]) }
+        return d[1] == "8" && d[0] == "0" ? [group(0..<1), group(1..<4), group(4..<6), group(6..<8), group(8..<10)].joined(separator: "\u{202F}") : stride(from: 0, to: 10, by: 2).map { group($0..<($0 + 2)) }.joined(separator: "\u{202F}")
+    }
     /// Forme de recherche : minuscules, sans accents ni ponctuation.
     public static func searchKey(_ s: String) -> String {
         s.replacingOccurrences(of: "œ", with: "oe").replacingOccurrences(of: "Œ", with: "oe").replacingOccurrences(of: "æ", with: "ae")

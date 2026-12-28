@@ -145,7 +145,7 @@ import XCTest
     }
     func testBreastTimerSurvivesClosing() {
         let a = born("repas"); let l = a.buttons["side-left"]; XCTAssertTrue(l.waitForExistence(timeout: 20)); l.tap(); sleep(2); a.buttons["side-right"].tap(); XCTAssertEqual(a.buttons["side-right"].value as? String, "En cours")
-        a.terminate(); a.launchArguments.append("-keepTimers"); a.launch()
+        sleep(1); a.terminate(); a.launchArguments.append("-keepTimers"); a.launch()
         XCTAssertTrue(a.buttons["side-right"].waitForExistence(timeout: 20)); XCTAssertEqual(a.buttons["side-right"].value as? String, "En cours")
         a.buttons["feedEnd"].tap(); XCTAssertTrue(a.buttons["feedEnd"].waitForNonExistence(timeout: 5)); XCTAssertTrue(any(a, "lastFeed").label.contains("instant"))
     }
@@ -164,7 +164,7 @@ import XCTest
     func testGrowthMeasure() {
         let a = born("croissance"); let b = a.buttons["addGrowth"]; XCTAssertTrue(b.waitForExistence(timeout: 20)); reach(a, b, 3); b.tap()
         let w = a.textFields["babyWeight"]; XCTAssertTrue(w.waitForExistence(timeout: 5)); w.tap(); w.typeText("45"); XCTAssertTrue(any(a, "careError").waitForExistence(timeout: 5)); XCTAssertFalse(a.buttons["saveCare"].isEnabled)
-        w.typeText(XCUIKeyboardKey.delete.rawValue + ",2"); a.buttons["saveCare"].tap(); XCTAssertTrue(has(a, "4,200 kg").waitForExistence(timeout: 5))
+        w.typeText(XCUIKeyboardKey.delete.rawValue + ",2"); a.buttons["saveCare"].tap(); XCTAssertTrue(has(a, "4,2 kg").waitForExistence(timeout: 5))
     }
     func testVaccineDose() {
         let a = born("vaccins"); let d = a.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'dose-'")).firstMatch; XCTAssertTrue(d.waitForExistence(timeout: 20)); reach(a, d); let id = d.identifier; d.tap()
