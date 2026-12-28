@@ -1,5 +1,20 @@
 # Journal des versions
 
+## 1.0.2
+
+Fiabilité d’abord, d’après une relecture indépendante de la 1.0.1.
+
+- **Sauvegarde complète** : photos, documents, rappels, réglages, datations précédentes et cœurs des prénoms sont désormais inclus. Les fichiers des versions 1.0.0 et 1.0.1 restent lisibles.
+- **Restauration sûre** : le fichier est contrôlé avant toute modification, puis tout est remplacé en une fois. En cas d’échec, rien ne change.
+- **Verrouillage** : l’écran Face ID recouvre aussi les feuilles ouvertes (réglages, page du journal, photo).
+- **Contractions** : une série terminée depuis plus de 30 minutes n’affiche plus d’alerte. Aucun message n’invite à attendre un rythme précis.
+- **Erreurs visibles** : un enregistrement impossible est signalé et annulé, au lieu d’être ignoré.
+- **Accueil** : jours restants, prochain rendez-vous et raccourcis passent en premier. Accès direct au deuxième parent.
+- **Bébé** : commandes nommées, comparaison de deux semaines, retour au terme actuel. Tailles identiques sur tous les écrans.
+- **Nouveau** : mesures d’échographie séparées des moyennes, résumé pour la consultation, favoris.
+- **Alimentation** : caris de poisson, achards et rougails ; davantage de synonymes et de modes de cuisson.
+- **Journal** : ressentis et symptômes repliés pour écrire plus vite.
+
 ## 1.0.1
 
 Bébé redessiné et contenus relus à partir des pages officielles.

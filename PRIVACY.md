@@ -16,7 +16,7 @@ Demandées uniquement à l’activation de la fonction : notifications, Calendri
 Les notifications ne contiennent aucun intitulé de rendez-vous. Le raccourci Siri « Mon terme » exige un iPhone déverrouillé.
 
 ## Sauvegardes et exports
-La base peut faire partie de la sauvegarde de l’iPhone, selon vos réglages Apple. Les exports JSON, CSV et PDF sont en clair : gardez-les dans un endroit sûr.
+La base peut faire partie de la sauvegarde de l’iPhone, selon vos réglages Apple. Les exports JSON, CSV et PDF sont en clair : gardez-les dans un endroit sûr. Depuis la 1.0.2, la sauvegarde JSON contient aussi les photos et les documents. Les copies préparées pour un partage sont chiffrées par iOS, puis effacées de l’app au retour après une heure ou au lancement suivant.
 
 ## Effacement
 « Effacer toutes mes données » supprime la base, les préférences, les fichiers temporaires, les rappels et l’activité en direct. Les éléments copiés dans Calendrier ou Santé se suppriment dans ces apps.

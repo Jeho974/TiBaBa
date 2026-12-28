@@ -19,11 +19,12 @@ Face ID, Santé, Calendrier, appareil photo, réception des notifications, activ
 ## Reste à faire
 - **Relecture par un professionnel de santé** avant toute diffusion publique.
 - Relire en entier les pages d’Ameli, de l’Anses, le calendrier vaccinal du ministère et la page « Chikungunya et grossesse » de l’ARS : ces sites refusent la lecture automatique (voir `SOURCES.md`).
+- **Audit du 28 décembre 2026, points non traités** : revue spécialisée des modèles 3D et revue clinique (personnes qualifiées requises), partage entre deux iPhone (compte Apple Developer payant), mode après la naissance et mode pause (à concevoir).
 - Signature et installation (voir README). La voie GitHub Actions signée n’a jamais été exécutée.
 - Synchronisation avec le deuxième parent : étudiée dans `ARCHITECTURE.md`, non activée. Elle demande un compte Apple Developer payant. Aujourd’hui, le partage se fait par un résumé envoyé à la main.
 
 ## Limites assumées
 - Le bébé 3D est une représentation artistique, pas une image médicale.
 - Tailles et poids sont des moyennes. Le développement semaine par semaine n’est pas rattaché à une source officielle unique.
-- L’export ne contient ni photos ni documents. L’album PDF conserve les photos.
+- Calendrier et Santé ne sont pas réactivés par une restauration : ils dépendent d’autorisations propres à chaque iPhone.
 - Les sens des prénoms sont donnés à titre indicatif et n’ont pas été vérifiés un par un.

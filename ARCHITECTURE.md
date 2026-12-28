@@ -30,7 +30,9 @@ Un écran sans logique propre n’a pas de vue-modèle dédié : la logique est 
 
 ## Données
 - Base SwiftData locale, dans un dossier protégé (`completeUnlessOpen`). CloudKit est désactivé explicitement.
-- Schéma versionné (`SchemaV1`, `TiBaBaMigrations`).
+- Schéma versionné (`SchemaV1`, `SchemaV2`, `TiBaBaMigrations`). `SchemaV2` ajoute `ScanMeasure` et `SavedItem` sans toucher aux modèles existants.
+- Restauration : `Backup.validate()`, puis un seul enregistrement, avec retour en arrière en cas d’échec. Le format 2 lit les fichiers du format 1.
+- Verrouillage : `Shield` affiche une fenêtre au-dessus de toute l’app, feuilles comprises.
 - Séance de mouvements et contraction en cours sont gardées dans `UserDefaults`, pour survivre à la fermeture de l’app.
 - Les widgets lisent un seul fichier du groupe d’apps. Sans groupe signé, l’app fonctionne et les widgets invitent à l’ouvrir.
 
@@ -46,4 +48,4 @@ Chemin retenu :
 3. Enregistrements identifiés par `uid`, date de modification et marqueur de suppression. Le changement le plus récent l’emporte, sauf pour les notes, conservées en double en cas de conflit.
 4. Invitation par `UICloudSharingController`, deuxième parent en lecture seule par défaut.
 5. Chiffrer les champs sensibles avec `encryptedValues`.
-6. Prérequis : identifiant d’équipe, conteneur `iCloud.fr.tibaba.app`, droits iCloud et notifications distantes, ajout d’un `uid` à tous les modèles (`SchemaV2`).
+6. Prérequis : identifiant d’équipe, conteneur `iCloud.fr.tibaba.app`, droits iCloud et notifications distantes, ajout d’un `uid` à tous les modèles (nouveau schéma).
