@@ -48,7 +48,7 @@ Un écran sans logique propre n’a pas de vue-modèle dédié : la logique est 
 ## 3D
 42 modèles USDZ originaux, un par semaine, sculptés par `Tools/sculpt.py`, munis d’un squelette par `Tools/rig.py` et exportés par `Tools/build_weeks.py`, qui répare aussi la texture de peau (`Tools/mend_skin.py`). 37 modèles d’organes (6 à 42 SA) viennent de `Tools/build_organs.py`.
 
-- `BabyScene` charge un modèle à la demande et garde les trois derniers. Si le chargement échoue, l’illustration 2D prend le relais.
+- `BabyScene` charge un modèle à la demande et garde les trois derniers. La lecture est directe, sur le fil principal : la lecture asynchrone de RealityKit arrêtait parfois l’app sur iOS 18. Si le chargement échoue, l’illustration 2D prend le relais.
 - Les mouvements sont calculés par `BabyMotion`, une fonction pure de la semaine et du temps, puis appliqués aux articulations. Ils sont bornés et testés.
 - La teinte, les yeux, les cheveux et la lumière modifient les matériaux : aucun fichier supplémentaire.
 

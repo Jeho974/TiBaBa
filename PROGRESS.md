@@ -1,6 +1,6 @@
 # Avancement
 
-État au 28 décembre 2026, version 2.0.0 (branche de travail ; dernière version publiée : 1.0.2).
+État au 29 décembre 2026, version 2.0.0 (dernière version publiée : 1.0.2).
 
 ## Les seize évolutions de la 2.0
 | Évolution | État |
@@ -27,8 +27,9 @@
 |---|---|
 | Moteur, contenus, migration, sauvegarde | 73 tests sous Linux |
 | Compilation, installation et lancement (iOS 26, simulateur) | `ios-ci.yml` |
-| Application et parcours, iOS 26 | `ios-tests.yml` : 42 tests unitaires et 35 parcours, aucun échec |
-| Application et parcours, iOS 18 | `ios-compat.yml` : 42 tests unitaires et 35 parcours, aucun échec |
+| Application et parcours, iOS 26 | `ios-tests.yml` : 43 tests unitaires et 35 parcours, aucun échec |
+| Application et parcours, iOS 18 | `ios-compat.yml` : 43 tests unitaires et 35 parcours, série finale en cours |
+| Chargements 3D en rafale, iOS 18 | 600 scènes de suite sans arrêt ; l’ancien code s’arrêtait avant la 60e |
 | Passage d’une base 1.0.2 à la 2.0 sans perte | `testMigrationFrom102KeepsEverything` |
 | Écrans en clair, sombre, petit écran et grand texte | Captures relues (`ios-screenshots.yml`) |
 | Archive et IPA non signés | `ios-release.yml` |
@@ -38,11 +39,12 @@ Mesurées sur les simulateurs de GitHub, en configuration Debug. Aucun iPhone r�
 
 | Mesure | 1.0.2 | 2.0.0 |
 |---|---|---|
-| Lancement, moyenne de trois | 4,36 s | 4,34 s |
+| Lancement, moyenne de trois | 4,36 s | 4,34 à 4,87 s selon les passages |
 | IPA non signé | 27 Mo | 48 Mo |
-| Chargement d’un modèle 3D (6, 12, 24, 40 SA) | non mesuré | 0,17 à 0,33 s selon les passages |
-| Mémoire avant puis après les 42 modèles | non mesuré | 159 puis 162 Mo |
-| Cinq recherches dans la bibliothèque | sans objet | 0,30 s (0,70 s avant optimisation) |
+| Chargement d’un modèle 3D (6, 12, 24, 40 SA) | non mesuré | 0,09 à 0,15 s |
+| Ouverture de l’écran Bébé jusqu’au modèle visible | non mesuré | 1,2 à 2,9 s |
+| Mémoire avant puis après les 42 modèles | non mesuré | 147 puis 151 Mo |
+| Cinq recherches dans la bibliothèque | sans objet | 0,25 à 0,30 s (0,70 s avant optimisation) |
 
 ## Fait, mais à vérifier sur un iPhone réel
 Face ID, Santé, Calendrier, appareil photo, réception des notifications, activités en direct et Dynamic Island, Siri, widgets sur l’écran d’accueil, fluidité et chauffe de la 3D. Aucun iPhone n’a été essayé.

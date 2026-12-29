@@ -31,7 +31,7 @@ L’app ne fait aucune requête réseau : tous les parcours sont donc des essais
 |---|---|---|
 | `ios-ci.yml` | push, pull request | Tests du moteur sous Linux, compilation, installation et lancement |
 | `ios-tests.yml` | push, pull request | Tests unitaires et parcours, rapports `.xcresult` |
-| `ios-compat.yml` | manuel, ou changement de version | Tests unitaires et parcours sur iOS 18 |
+| `ios-compat.yml` | manuel, ou changement de version | Tests unitaires et parcours sur iOS 18. `only` et `repeat` répètent un essai instable |
 | `ios-screenshots.yml` | push sur l’interface | Captures en clair, sombre, petit écran et grand texte |
 | `ios-release.yml` | tag `v*.*.*`, manuel | Archive, IPA non signé, release |
 
