@@ -88,7 +88,6 @@ extension Organ {
     private(set) var loading = false
     /// Vrai tant qu’aucun modèle n’a été affiché : l’illustration le remplace.
     private(set) var empty = true
-    @ObservationIgnored private var loads: [URL: Task<Entity?, Never>] = [:]
     @ObservationIgnored let root = Entity()
     @ObservationIgnored let spin = Entity()
     @ObservationIgnored private(set) var stage: Int?
@@ -145,13 +144,13 @@ extension Organ {
         }
         await loadOrgans(); dress(); if organ != nil { frame() }; apply(week: week)
     }
-    /// Un fichier n’est lu qu’une fois, même demandé deux fois en même temps, et la lecture survit à la fermeture de l’écran.
+    /// Lecture directe, sur le fil principal. La lecture asynchrone de RealityKit libère sa demande sur un autre fil
+    /// pendant que le moteur la parcourt : sur iOS 18, l’app s’arrêtait parfois (AssetManager::updateLoadRequests).
     private func model(_ name: String, week: Int) async -> Entity? {
         guard let url = Self.file(name, week: week) else { return nil }
-        if let running = loads[url] { return await running.value }
-        let load = Task { try? await Entity(contentsOf: url) }
-        loads[url] = load; defer { loads[url] = nil }
-        return await load.value
+        // Laisse d’abord l’illustration et la carte s’afficher.
+        try? await Task.sleep(for: .milliseconds(30))
+        return try? Entity.load(contentsOf: url)
     }
     private func keep(_ s: Int) {
         recent.removeAll { $0 == s }; recent.append(s)
