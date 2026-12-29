@@ -23,7 +23,7 @@ Le journal de *iOS Screenshots* contient chaque image réduite : une ligne `@@IM
 - Un travail « cancelled » sans étape lancée signifie qu’aucun Mac n’était libre. Relancer avec `gh api -X POST repos/Jeho974/TiBaBa/actions/runs/ID/rerun-failed-jobs`.
 - Après une modification de `Tools/content`, lancer `build_content.py` puis `audit.py` : le second refait le tableau de `SOURCES.md` et `docs/AUDIT.md`.
 - Bébé 3D : la semaine et l’organe se chargent en parallèle. `loadOrgans` revérifie le cache après l’attente, sinon deux modèles d’organes s’affichent, dont un non filtré. Le cadrage au-dessus de la carte dépend de `BabyScene.cover`.
-- Un simulateur qui vient de démarrer sature le Mac (charge de 200 relevée) : l’app met alors 15 s à s’ouvrir et le bébé 3D près de 30 s. `Tools/ci/calm.sh` attend donc que la charge redescende avant chaque série.
+- Sur un simulateur neuf, la première ouverture de l’app est très lente : 30,6 s mesurées sur l’accueil, sans 3D, puis 7 à 10 s. Le bébé 3D n’ajoute que 1,2 à 2,3 s. Une capture prise trop tôt montre donc une app figée. Attendre que la charge baisse ne sert à rien : elle reste élevée.
 - Un nombre et son unité sont liés par une espace insécable, ajoutée par `build_content.py` et `CareStats`. Un essai qui compare ces textes doit en tenir compte.
 
 ## Suite possible

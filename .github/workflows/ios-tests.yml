@@ -31,8 +31,6 @@ jobs:
         run: |
           set -o pipefail; mkdir -p build/logs
           xcodebuild build-for-testing -project TiBaBa.xcodeproj -scheme TiBaBa -destination "id=${{ steps.setup.outputs.udid }}" -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- > build/logs/build.log 2>&1 || { grep -E "error:" build/logs/build.log | sort -u | head -60; exit 1; }
-      - name: Attendre que le Mac soit calme
-        run: Tools/ci/calm.sh
       - name: Tests unitaires
         if: ${{ !inputs.only }}
         run: |
