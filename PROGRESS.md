@@ -29,7 +29,7 @@
 | Compilation, installation et lancement (iOS 26, simulateur) | `ios-ci.yml` |
 | Application et parcours, iOS 26 | `ios-tests.yml` : 43 tests unitaires et 35 parcours, aucun échec |
 | Application et parcours, iOS 18 | `ios-compat.yml` : 43 tests unitaires et 35 parcours, série finale en cours |
-| Chargements 3D en rafale, iOS 18 | 600 scènes de suite sans arrêt ; l’ancien code s’arrêtait avant la 60e |
+| Chargements 3D en rafale, iOS 18 | 600 scènes de suite sans arrêt. L’ancien code s’est arrêté lors d’une série sur deux : l’essai détecte le défaut, mais pas à coup sûr |
 | Passage d’une base 1.0.2 à la 2.0 sans perte | `testMigrationFrom102KeepsEverything` |
 | Écrans en clair, sombre, petit écran et grand texte | Captures relues (`ios-screenshots.yml`) |
 | Archive et IPA non signés | `ios-release.yml` |
