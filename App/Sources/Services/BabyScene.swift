@@ -148,8 +148,10 @@ extension Organ {
     /// pendant que le moteur la parcourt : sur iOS 18, l’app s’arrêtait parfois (AssetManager::updateLoadRequests).
     private func model(_ name: String, week: Int) async -> Entity? {
         guard let url = Self.file(name, week: week) else { return nil }
-        // Laisse d’abord l’illustration et la carte s’afficher.
+        // Laisse d’abord l’illustration et la carte s’afficher. Une semaine déjà dépassée, ou lue entre-temps, n’est pas relue.
         try? await Task.sleep(for: .milliseconds(30))
+        guard stage == week else { return nil }
+        if let ready = name == "bebe" ? bodies[week] : organs[week] { return ready }
         return try? Entity.load(contentsOf: url)
     }
     private func keep(_ s: Int) {
