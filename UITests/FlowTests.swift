@@ -205,6 +205,14 @@ import XCTest
         let a = demo("bebe/24/organes"); let o = a.buttons["organ-coeur"]; XCTAssertTrue(o.waitForExistence(timeout: 25), seen(a)); let stage = any(a, "organStage"); XCTAssertTrue(stage.waitForExistence(timeout: 5), seen(a)); let brain = stage.label; o.tap(); expectation(for: NSPredicate(format: "label != %@", brain), evaluatedWith: stage); waitForExpectations(timeout: 5); XCTAssertTrue(has(a, "Cœur").waitForExistence(timeout: 5), seen(a))
         let b = demo("bebe/22/galerie"); let e = b.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'echo-'")).firstMatch; XCTAssertTrue(e.waitForExistence(timeout: 20)); XCTAssertTrue(has(b, "synthèse").exists)
     }
+    /// Un seul toucher suffit à changer la teinte, même en grand texte et juste après l’arrivée du modèle.
+    func testSkinChoiceInLargeText() {
+        let a = launch(["-demo", "-demoWeek", "30", "-open", "bebe/30/apparence", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
+        for id in ["skin-brun", "skin-sable", "skin-ebene", "skin-rose"] {
+            let b = a.buttons[id]; XCTAssertTrue(b.waitForExistence(timeout: 30), seen(a)); let t = Date.now; b.tap()
+            expectation(for: NSPredicate(format: "isSelected == true"), evaluatedWith: b); waitForExpectations(timeout: 15) { if $0 != nil { print(self.seen(a)) } }; print("PERF teinte \(id) : \(Date.now.timeIntervalSince(t)) s")
+        }
+    }
     func testTwinsKeepSeparateCare() {
         let a = born("changes", ["-demoTwins"]); XCTAssertTrue(a.buttons["child-1"].waitForExistence(timeout: 20)); a.buttons["child-1"].tap(); XCTAssertTrue(has(a, "Rien de noté").waitForExistence(timeout: 8) || !any(a, "lastDiaper").exists); XCTAssertFalse(any(a, "lastDiaper").exists)
     }
