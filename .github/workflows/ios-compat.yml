@@ -50,4 +50,5 @@ jobs:
       - name: Expliquer un échec
         if: failure()
         run: |
-          grep -aB45 -A60 "FlowTests.swift:.*error" build/logs/test.log | cut -c1-190 | head -500 || true
+          sleep 20; python3 Tools/ci/crash.py || true
+          grep -aB20 -A70 "FlowTests.swift:.*error" build/logs/test.log | cut -c1-190 | head -500 || true
