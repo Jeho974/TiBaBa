@@ -88,6 +88,10 @@ extension Organ {
     private(set) var loading = false
     /// Vrai tant qu’aucun modèle n’a été affiché : l’illustration le remplace.
     private(set) var empty = true
+    /// Mouvement arrêté : « Réduire les animations », ou app en arrière-plan.
+    @ObservationIgnored var still = false
+    /// Abonnement gardé ici, et non par la vue : la vue et l’abonnement se retiendraient l’un l’autre.
+    @ObservationIgnored var updates: EventSubscription?
     @ObservationIgnored let root = Entity()
     @ObservationIgnored let spin = Entity()
     @ObservationIgnored private(set) var stage: Int?
@@ -246,14 +250,14 @@ struct BabyStage: View {
     @Environment(\.scenePhase) private var phase
     @State private var last: CGSize = .zero
     @State private var pinch: Float?
-    @State private var updates: EventSubscription?
     var body: some View {
         GeometryReader { g in RealityView { content in
             content.camera = .virtual
             scene.setUp(); content.add(scene.root)
-            updates = content.subscribe(to: SceneEvents.Update.self) { e in MainActor.assumeIsolated { scene.tick(e.deltaTime, still: reduce || phase != .active) } }
+            scene.updates = content.subscribe(to: SceneEvents.Update.self) { [weak scene] e in MainActor.assumeIsolated { if let scene { scene.tick(e.deltaTime, still: scene.still) } } }
         }.frame(width: g.size.width, height: g.size.height * CGFloat(BabyScene.bleed)).position(x: g.size.width / 2, y: g.size.height / 2) }
         .overlay { if scene.loading { ProgressView().tint(.white).controlSize(.large) } }
+        .onChange(of: reduce || phase != .active, initial: true) { _, s in scene.still = s }
         .task(id: week) { await scene.load(week: week) }
         .task(id: scene.organ) { if scene.stage != nil { await scene.loadOrgans(); scene.dress(); scene.frame(); scene.apply(week: week) } }
         .onChange(of: scene.look) { scene.dress() }.onChange(of: scene.isolated) { scene.dress() }

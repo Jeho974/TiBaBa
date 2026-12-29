@@ -247,12 +247,17 @@ import TiBaBaCore
     func testRapidLoadingInALiveScene() async throws {
         let ws = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first), w = UIWindow(windowScene: ws); defer { w.isHidden = true }
         let rounds = ProcessInfo.processInfo.environment["LOAD_ROUNDS"].flatMap(Int.init) ?? 12
+        var opened: [() -> BabyScene?] = []; let clock = ContinuousClock.now
         for i in 0..<rounds {
             let s = BabyScene(), week = 8 + (i * 5) % 34; s.organ = Organ.allCases[i % Organ.allCases.count]
             w.rootViewController = UIHostingController(rootView: BabyStage(scene: s, week: week)); w.makeKeyAndVisible()
             for _ in 0..<400 where s.empty || !s.spin.children.contains(where: { $0.name == "organes" }) { try await Task.sleep(for: .milliseconds(25)) }
             XCTAssertFalse(s.empty, "\(week) SA"); XCTAssertEqual(s.spin.children.count, week < (s.organ?.modelFrom ?? 0) ? 1 : 2, "\(week) SA")
+            opened.append { [weak s] in s }
         }
+        // Une scène fermée ne doit pas rester en mémoire.
+        w.rootViewController = UIViewController(); try await Task.sleep(for: .seconds(1))
+        let left = opened.count { $0() != nil }; print("PERF scènes : \(rounds) ouvertes en \(ContinuousClock.now - clock), \(left) encore en mémoire"); XCTAssertLessThanOrEqual(left, 1)
     }
     func testStillSceneReturnsToRest() async throws {
         let s = BabyScene(); await s.load(week: 30); let rig = try XCTUnwrap(BabyScene.rig(in: s.spin.children[0]))
