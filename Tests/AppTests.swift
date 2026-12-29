@@ -243,6 +243,17 @@ import TiBaBaCore
         for (j, r) in BabyMotion.reach { for w in [6, 8, 12, 24, 30, 42] { for i in 0..<400 { let a = BabyMotion.angles(j, at: Double(i) * 0.37, week: w); for k in 0..<3 { XCTAssertLessThanOrEqual(abs(a[k]), abs(r[k]) + 0.01); XCTAssertGreaterThanOrEqual(a[k] * r[k], -0.001) } } } }
         for i in 0..<200 { let t = Float(i) * 0.1; XCTAssertEqual(BabyMotion.eyelids(at: t, week: 25), 0) }; XCTAssertTrue((0..<140).contains { BabyMotion.eyelids(at: Float($0) * 0.1, week: 30) > 0.95 }); XCTAssertEqual(BabyMotion.angles("bras_g", at: 3, week: 6), .zero)
     }
+    /// Sur iOS 18, RealityKit plantait parfois quand des modèles arrivaient pendant l’affichage d’une scène.
+    func testRapidLoadingInALiveScene() async throws {
+        let ws = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first), w = UIWindow(windowScene: ws); defer { w.isHidden = true }
+        let rounds = ProcessInfo.processInfo.environment["LOAD_ROUNDS"].flatMap(Int.init) ?? 12
+        for i in 0..<rounds {
+            let s = BabyScene(), week = 8 + (i * 5) % 34; s.organ = Organ.allCases[i % Organ.allCases.count]
+            w.rootViewController = UIHostingController(rootView: BabyStage(scene: s, week: week)); w.makeKeyAndVisible()
+            for _ in 0..<400 where s.empty || !s.spin.children.contains(where: { $0.name == "organes" }) { try await Task.sleep(for: .milliseconds(25)) }
+            XCTAssertFalse(s.empty, "\(week) SA"); XCTAssertEqual(s.spin.children.count, week < (s.organ?.modelFrom ?? 0) ? 1 : 2, "\(week) SA")
+        }
+    }
     func testStillSceneReturnsToRest() async throws {
         let s = BabyScene(); await s.load(week: 30); let rig = try XCTUnwrap(BabyScene.rig(in: s.spin.children[0]))
         for _ in 0..<200 { s.tick(0.05, still: false) }; XCTAssertNotEqual(rig.model.jointTransforms, rig.rest); for _ in 0..<60 { s.tick(0.05, still: true) }; XCTAssertEqual(rig.model.jointTransforms, rig.rest)

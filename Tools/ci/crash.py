@@ -15,5 +15,6 @@ for path in sorted(glob.glob(os.path.expanduser("~/Library/Logs/DiagnosticReport
             print("  ", name, x.get("symbol", hex(x.get("imageOffset", 0)))[:170], x.get("sourceFile", ""), x.get("sourceLine", ""))
     for k, t in enumerate(d.get("threads", [])):
         if t.get("triggered"): print("fil fautif", k, t.get("queue", t.get("name", ""))); show(t["frames"], 45)
+        elif any("CoreRE" == images[x["imageIndex"]].get("name") or "RealityKit" in images[x["imageIndex"]].get("name", "") for x in t["frames"] if 0 <= x.get("imageIndex", -1) < len(images)): print("fil 3D", k, t.get("queue", t.get("name", ""))); show(t["frames"], 25)
         elif k == 0: print("fil principal"); show(t["frames"], 25)
     if d.get("lastExceptionBacktrace"): print("exception"); show(d["lastExceptionBacktrace"], 30)
