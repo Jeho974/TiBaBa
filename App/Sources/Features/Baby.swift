@@ -47,18 +47,23 @@ struct BabyView: View {
                 bottom
             }
         }
-        .onAppear { week = model.babyWeek ?? (week == 0 ? current : week); model.babyWeek = nil; scene.look = look; scene.moving = motion == "oui"; openRequested() }
-        .onChange(of: look) { scene.look = look }.onChange(of: motion) { scene.moving = motion == "oui" }.onChange(of: model.babyPanel) { openRequested() }
+        .onAppear { week = model.babyWeek ?? (week == 0 ? current : week); model.babyWeek = nil; scene.look = look; scene.moving = motion == "oui" }
+        .onChange(of: look) { scene.look = look }.onChange(of: motion) { scene.moving = motion == "oui" }.task(id: model.babyPanel) { await openRequested() }
         .onChange(of: cover, initial: true) { scene.cover = cover }
         .sheet(isPresented: $info) { about.tint(Tint.rose).presentationDetents([.medium, .large]) }
         .sheet(isPresented: $comparing) { WeekCompare(left: shown < current ? shown : max(5, current - 8), right: max(shown, current)).tint(Tint.rose) }
         .sheet(isPresented: $styling) { StyleSheet(scene: scene, week: shown, illustration: $illustration).tint(Tint.rose).presentationDetents([.medium, .large]).presentationBackgroundInteraction(.enabled(upThrough: .medium)) }
         .sheet(isPresented: $gallery) { NavigationStack { EchoGallery(week: shown).toolbar { ToolbarItem(placement: .confirmationAction) { Button("OK") { gallery = false }.accessibilityIdentifier("closeGallery") } } }.tint(Tint.rose) }
     }
-    /// Ouverture directe depuis un lien interne.
-    /// iOS ignore une feuille demandée avant que la fenêtre soit affichée.
-    private func present(_ f: @escaping () -> Void) { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6, execute: f) }
-    private func openRequested() { guard let p = model.babyPanel else { return }; model.babyPanel = nil; switch p { case "organes": present { if panel != .organs { select(.organs) } }; case "galerie": present { gallery = true }; case "apparence": present { styling = true }; case "taille": select(.size); default: select(.moves) } }
+    /// Ouverture directe depuis un lien interne. La demande n’est effacée qu’au moment d’être servie :
+    /// si l’écran est recréé entre-temps, le nouvel écran la reprend.
+    private func openRequested() async {
+        guard let p = model.babyPanel else { return }
+        // iOS ignore une feuille demandée avant que la fenêtre soit affichée.
+        if ["organes", "galerie", "apparence"].contains(p) { do { try await Task.sleep(for: .seconds(0.6)) } catch { return } }
+        model.babyPanel = nil
+        switch p { case "organes": if panel != .organs { select(.organs) }; case "galerie": gallery = true; case "apparence": styling = true; case "taille": select(.size); default: select(.moves) }
+    }
 
     private var top: some View {
         HStack(alignment: .top) {
