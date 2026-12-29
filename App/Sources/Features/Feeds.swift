@@ -56,7 +56,7 @@ private struct FeedsContent: View {
             TimelineView(.periodic(from: .now, by: 1)) { t in
                 VStack(spacing: 4) {
                     Text(Format.clock(live.seconds(at: t.date))).font(.system(size: 60, weight: .medium, design: .serif).monospacedDigit()).ink().accessibilityIdentifier("feedClock")
-                    Text(live.isEmpty ? next.map { "Dernière fois à \($0 == .left ? "droite" : "gauche"). Proposer \($0 == .left ? "la gauche" : "la droite") ?" } ?? "Touchez le côté pour commencer" : live.running == nil ? "En pause" : "Gauche \(Format.clock(live.seconds(.left, at: t.date))) · Droite \(Format.clock(live.seconds(.right, at: t.date)))").font(.subheadline).inkSoft().multilineTextAlignment(.center)
+                    Text(live.isEmpty ? next.map { "Dernière fois à \($0 == .left ? "droite" : "gauche"). Proposer \($0 == .left ? "la gauche" : "la droite") ?" } ?? "Touchez le côté pour commencer" : live.running == nil ? "En pause" : "Gauche\u{00A0}\(Format.clock(live.seconds(.left, at: t.date))) · Droite\u{00A0}\(Format.clock(live.seconds(.right, at: t.date)))").font(.subheadline).inkSoft().multilineTextAlignment(.center)
                     if live.forgotten(at: t.date) { Notice(text: "Ce chronomètre tourne depuis plus de quatre heures. La durée est arrêtée à quatre heures : vérifiez-la avant d’enregistrer.", icon: "exclamationmark.circle") }
                 }
             }

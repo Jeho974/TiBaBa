@@ -3,6 +3,7 @@ import TiBaBaCore
 
 /// Galerie pédagogique d’images de synthèse. Elle ne contient jamais les échographies personnelles, rangées dans « Mes échographies ».
 struct EchoGallery: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     var week = 0
     @State private var trimester: Trimester?
     @State private var kind = ""
@@ -28,7 +29,7 @@ struct EchoGallery: View {
                         Button { open = p } label: {
                             VStack(alignment: .leading, spacing: 6) {
                                 Image("echo-" + p.id).resizable().scaledToFill().frame(height: 128).frame(maxWidth: .infinity).clipShape(.rect(cornerRadius: 18, style: .continuous))
-                                Text(p.title).font(.subheadline.weight(.semibold)).ink().lineLimit(2, reservesSpace: true); Text("\(p.week) SA · \(p.kind)").font(.caption).inkSoft()
+                                Text(p.title).font(.subheadline.weight(.semibold)).ink().lineLimit(typeSize.isAccessibilitySize ? 4 : 2, reservesSpace: true); Text("\(p.week) SA · \(p.kind)").font(.caption).inkSoft()
                             }.multilineTextAlignment(.leading).contentShape(.rect)
                         }.buttonStyle(PressStyle()).accessibilityElement(children: .combine).accessibilityLabel("\(p.title), \(p.week) SA, image de synthèse \(p.kind)").accessibilityIdentifier("echo-" + p.id)
                     }

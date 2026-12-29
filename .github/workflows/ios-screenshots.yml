@@ -4,15 +4,17 @@ on:
     branches: [main, "claude/**"]
     paths: ["App/**", "Shared/**", "UITests/ScreenshotTests.swift", "Tools/ci/**", ".github/workflows/ios-screenshots.yml"]
   workflow_dispatch:
+    inputs:
+      only: { description: "Séries voulues, par exemple petit grand-texte", type: string, default: "" }
 permissions:
   contents: read
 concurrency:
-  group: shots-${{ github.ref }}
+  group: shots-${{ github.ref }}-${{ inputs.only }}
   cancel-in-progress: true
 jobs:
   shots:
     name: ${{ matrix.name }}
-    runs-on: macos-26
+    runs-on: ${{ (!inputs.only || contains(inputs.only, matrix.name)) && 'macos-26' || 'ubuntu-24.04' }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -29,9 +31,11 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with: { persist-credentials: false }
       - id: setup
+        if: ${{ !inputs.only || contains(inputs.only, matrix.name) }}
         uses: ./.github/actions/setup
         with: { device: "${{ matrix.device }}" }
       - name: Photographier
+        if: ${{ !inputs.only || contains(inputs.only, matrix.name) }}
         env:
           TEST_RUNNER_SHOT_ARGS: ${{ matrix.args }}
           ONLY: ${{ matrix.only }}
@@ -47,7 +51,7 @@ jobs:
           [ -d build/shots.xcresult ] && PRINT=1 Tools/ci/shots.sh build/shots.xcresult build/shots
           exit ${FAIL:-0}
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        if: always()
+        if: ${{ always() && (!inputs.only || contains(inputs.only, matrix.name)) }}
         with:
           name: captures-${{ matrix.name }}-${{ github.run_number }}
           path: |

@@ -4,6 +4,7 @@ import TiBaBaCore
 
 struct TodayView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     let profile: Profile, pregnancy: Pregnancy
     @Query(sort: \Appointment.date) private var appointments: [Appointment]
     @Query(sort: \ScanMeasure.date, order: .reverse) private var scans: [ScanMeasure]
@@ -132,16 +133,17 @@ struct TodayView: View {
         VStack(alignment: .leading, spacing: 14) {
             SectionTitle("Prochain rendez-vous", action: ("Agenda", { model.tab = .agenda }))
             if let a = next {
-                let days = a.date.day - model.today
+                let days = a.date.day - model.today, soon = days == 0 ? "Aujourd’hui" : days == 1 ? "Demain" : "Dans \(days) j"
                 Button { model.tab = .agenda } label: {
                     HStack(spacing: 16) {
                         VStack(spacing: 0) { Text("\(a.date.day.components.day)").font(.system(.largeTitle, design: .serif, weight: .semibold)); Text(a.date.day.formatted(.short).split(separator: " ").last.map(String.init) ?? "").font(.caption.weight(.semibold)) }.foregroundStyle(a.kind.color).frame(minWidth: 58)
                         VStack(alignment: .leading, spacing: 4) {
+                            if typeSize.isAccessibilitySize { Text(soon).font(.caption.weight(.semibold)).foregroundStyle(a.kind.color) }
                             Text(a.title).font(.headline).ink().multilineTextAlignment(.leading)
                             Text([a.date.timeText, a.place].filter { !$0.isEmpty }.joined(separator: " · ")).font(.subheadline).inkSoft().multilineTextAlignment(.leading)
                         }
                         Spacer(minLength: 0)
-                        Text(days == 0 ? "Aujourd’hui" : days == 1 ? "Demain" : "Dans \(days) j").font(.caption.weight(.semibold)).foregroundStyle(a.kind.color)
+                        if !typeSize.isAccessibilitySize { Text(soon).font(.caption.weight(.semibold)).foregroundStyle(a.kind.color) }
                     }.padding(18).surface()
                 }.buttonStyle(PressStyle()).accessibilityElement(children: .combine).accessibilityIdentifier("nextAppointment")
             } else {

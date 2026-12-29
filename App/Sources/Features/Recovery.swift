@@ -22,6 +22,10 @@ struct RecoveryView: View {
     @State private var metric = Metric.mood
     private var mode: BirthMode { journeys.first.flatMap { BirthMode(rawValue: $0.birthMode) } ?? .unspecified }
 
+    private var birthMode: some View {
+        Picker("Naissance", selection: Binding(get: { mode }, set: { journeys.first?.birthMode = $0.rawValue; context.commit(model) })) { ForEach(BirthMode.allCases) { Text($0.title).tag($0) } }.fixedSize().accessibilityIdentifier("birthMode")
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
@@ -30,7 +34,10 @@ struct RecoveryView: View {
                     Text("Il n’y a rien à réussir ici. Notez ce qui vous aide, passez le reste.").inkSoft()
                     Button { target = .new } label: { Label("Noter comment je vais", systemImage: "square.and.pencil") }.buttonStyle(MainButtonStyle(tint: Color(hex: 0x7A5796))).accessibilityIdentifier("addRecovery")
                 }
-                HStack { Text("Naissance").font(.headline).ink(); Spacer(); Picker("Naissance", selection: Binding(get: { mode }, set: { journeys.first?.birthMode = $0.rawValue; context.commit(model) })) { ForEach(BirthMode.allCases) { Text($0.title).tag($0) } }.fixedSize().accessibilityIdentifier("birthMode") }.padding(.horizontal, 18).padding(.vertical, 8).surface()
+                ViewThatFits(in: .horizontal) {
+                    HStack { Text("Naissance").font(.headline).ink().fixedSize(); Spacer(minLength: 12); birthMode }
+                    VStack(alignment: .leading, spacing: 4) { Text("Naissance").font(.headline).ink(); birthMode }.frame(maxWidth: .infinity, alignment: .leading)
+                }.padding(.horizontal, 18).padding(.vertical, 8).surface()
                 signs
                 if entries.count > 1 { chart }
                 visits
