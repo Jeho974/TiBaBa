@@ -9,7 +9,7 @@ struct EchoGallery: View {
     @State private var kind = ""
     @State private var onlyWeek = false
     @State private var open: EchoPlate?
-    private let columns = [GridItem(.adaptive(minimum: 158), spacing: 12)]
+    private let columns = [GridItem(.adaptive(minimum: 158), spacing: 12, alignment: .top)]
     private var near: Int { EchoPlate.all.map(\.week).min { abs($0 - week) < abs($1 - week) } ?? 22 }
     private var plates: [EchoPlate] { EchoPlate.all.filter { p in (trimester == nil || p.trimester == trimester) && (kind.isEmpty || p.kind == kind) && (!onlyWeek || p.week == near) } }
     var body: some View {
@@ -29,7 +29,7 @@ struct EchoGallery: View {
                         Button { open = p } label: {
                             VStack(alignment: .leading, spacing: 6) {
                                 Image("echo-" + p.id).resizable().scaledToFill().frame(height: 128).frame(maxWidth: .infinity).clipShape(.rect(cornerRadius: 18, style: .continuous))
-                                Text(p.title).font(.subheadline.weight(.semibold)).ink().lineLimit(typeSize.isAccessibilitySize ? 4 : 2, reservesSpace: true); Text("\(p.week) SA · \(p.kind)").font(.caption).inkSoft()
+                                Text(p.title).font(.subheadline.weight(.semibold)).ink().lineLimit(typeSize.isAccessibilitySize ? 4 : 2, reservesSpace: !typeSize.isAccessibilitySize); Text("\(p.week) SA · \(p.kind)").font(.caption).inkSoft()
                             }.multilineTextAlignment(.leading).contentShape(.rect)
                         }.buttonStyle(PressStyle()).accessibilityElement(children: .combine).accessibilityLabel("\(p.title), \(p.week) SA, image de synthèse \(p.kind)").accessibilityIdentifier("echo-" + p.id)
                     }
