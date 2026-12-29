@@ -141,7 +141,12 @@ import XCTest
     private func has(_ a: XCUIApplication, _ text: String) -> XCUIElement { a.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch }
 
     /// Ce que l’écran contient, pour expliquer un échec dans le journal.
-    private func seen(_ a: XCUIApplication) -> String { String(a.debugDescription.suffix(9000)) }
+    private func seen(_ a: XCUIApplication) -> String {
+        guard let root = try? a.snapshot() else { return "\(a.state.rawValue) : l’app ne répond pas" }
+        var lines: [String] = []
+        func walk(_ e: XCUIElementSnapshot) { if !e.identifier.isEmpty || !e.label.isEmpty { lines.append("\(e.identifier) | \(e.label.prefix(60))") }; e.children.forEach(walk) }
+        walk(root); return "état \(a.state.rawValue)\n" + lines.prefix(60).joined(separator: "\n")
+    }
 
     func testDeclareBirthThenUndo() {
         let a = launch(["-demo", "-demoWeek", "40", "-open", "naissance"]); let n = a.textFields["babyName"]; XCTAssertTrue(n.waitForExistence(timeout: 20)); reach(a, n, 3)
