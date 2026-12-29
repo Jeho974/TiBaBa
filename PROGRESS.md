@@ -1,6 +1,6 @@
 # Avancement
 
-État au 29 décembre 2026, version 2.0.0 (dernière version publiée : 1.0.2).
+État au 29 décembre 2026, version 2.0.0 publiée.
 
 ## Les seize évolutions de la 2.0
 | Évolution | État |
@@ -29,6 +29,7 @@
 | Compilation, installation et lancement (iOS 26, simulateur) | `ios-ci.yml` |
 | Application et parcours, iOS 26 | `ios-tests.yml` : 43 tests unitaires et 35 parcours, aucun échec |
 | Application et parcours, iOS 18 | `ios-compat.yml` : 43 tests unitaires et 35 parcours, aucun échec |
+| Choix de la teinte en très grand texte, iOS 26 | `testSkinChoiceInLargeText`, ajouté après la 2.0.0 : 80 choix sur 80 |
 | Ouverture des organes répétée, iOS 18 | 123 sur 123 depuis la correction d’un arrêt de l’app (deux arrêts sur environ 80 avant) |
 | Chargements 3D en rafale, iOS 18 | 600 scènes de suite sans arrêt, aucune ne reste en mémoire. L’ancien code s’est arrêté lors d’une série sur deux : l’essai détecte le défaut, mais pas à coup sûr |
 | Passage d’une base 1.0.2 à la 2.0 sans perte | `testMigrationFrom102KeepsEverything` |
