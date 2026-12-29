@@ -141,7 +141,7 @@ extension Organ {
             guard stage == s, let e = bodies[s] else { return }
             failed = false; keep(s)
             for c in Array(spin.children) { c.removeFromParent() }
-            spin.addChild(e); rig = Self.rig(in: e); blend = 0; loading = false; empty = false
+            rig = Self.rig(in: e); blend = 0; dress(body: e); spin.addChild(e); loading = false; empty = false
         }
         await loadOrgans(); dress(); if organ != nil { frame() }; apply(week: week)
     }
@@ -166,9 +166,9 @@ extension Organ {
     }
 
     /// Applique l’apparence, la transparence et l’organe choisi.
-    func dress() {
+    func dress(body incoming: Entity? = nil) {
         relight()
-        let body = spin.children.first { $0.name != "organes" }, inside = self.inside
+        let body = incoming ?? spin.children.first { $0.name != "organes" }, inside = self.inside
         let shown = organ.map { (stage ?? 0) >= $0.modelFrom } ?? false
         inside?.isEnabled = shown
         if let inside, let organ { for o in Organ.allCases { inside.findEntity(named: o.rawValue)?.isEnabled = o == organ } }
